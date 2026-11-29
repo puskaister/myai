@@ -28,7 +28,8 @@ try {
             $msg = 'Leiratkoztál, több levelet nem küldünk erre a címre.';
         } elseif ($do === 'delete') {
             kiber_q("DELETE FROM {leads} WHERE email = ?", [$lead['email']])->close();
-            $msg = 'Töröltük a címedet és az összes gyorsellenőrzés-eredményedet az adatbázisunkból.';
+            kiber_q("DELETE FROM {monitors} WHERE email = ?", [$lead['email']])->close();
+            $msg = 'Töröltük a címedet, az összes gyorsellenőrzés-eredményedet és a domain-figyelést az adatbázisunkból.';
             $lead = null;
         }
     }

@@ -1,0 +1,42 @@
+name: Napi kör – Kiberbiztonsági domain-figyelés
+
+# Naponta meghívja a figyelés végpontját (public/kiberbiztonsag/api/monitor-cron.php).
+# Minden megerősített domain hetente egyszer kerül sorra; egy hívás csak néhányat vizsgál
+# (PHP futási idő), ezért addig hívjuk, amíg a "remaining" el nem fogy.
+# A kulcsot a DB_PASS secretből számolja, ugyanúgy, mint a PHP (kiber_cron_key()).
+on:
+  schedule:
+    # Két időpont: a GitHub az ütemezett futásokat gyakran késlelteti vagy kihagyja.
+    # A dupla futás nem gond: ami nem esedékes, azt a végpont nem vizsgálja újra.
+    - cron: '15 6 * * *'
+    - cron: '45 9 * * *'   # tartalék
+  workflow_dispatch:   # kézzel is indítható (push-ra nem: akkor a végpont még nincs feltöltve)
+
+jobs:
+  monitor:
+    name: Domain-figyelés
+    runs-on: ubuntu-latest
+    steps:
+      - name: monitor-cron.php meghívása, amíg van esedékes domain
+        env:
+          DB_PASS: ${{ secrets.DB_PASS }}
+          SITE: https://my-ai.hu
+        run: |
+          key=$(php -r 'echo substr(hash_hmac("sha256", "cron|kiber_", getenv("DB_PASS")), 0, 32);')
+          echo "::add-mask::$key"
+          tot_checked=0; tot_alerts=0; tot_started=0; tot_summaries=0; tot_failed=0; active=0
+          for i in $(seq 1 40); do
+            if ! out=$(curl -fsS --max-time 180 "$SITE/kiberbiztonsag/api/monitor-cron.php?key=$key"); then
+              echo "::error::a figyelés végpontja hibát adott (${i}. hívás)"; exit 1
+            fi
+            echo "$out"
+            tot_checked=$((tot_checked + $(jq .checked <<<"$out")))
+            tot_alerts=$((tot_alerts + $(jq .alerts <<<"$out")))
+            tot_started=$((tot_started + $(jq .started <<<"$out")))
+            tot_summaries=$((tot_summaries + $(jq .summaries <<<"$out")))
+            tot_failed=$((tot_failed + $(jq .failed <<<"$out")))
+            active=$(jq .active <<<"$out")
+            [ "$(jq .remaining <<<"$out")" -gt 0 ] && [ "$(jq .checked <<<"$out")" -gt 0 ] || break
+          done
+          echo "::notice title=Domain-figyelés::$active aktív figyelés; most $tot_checked ellenőrizve: $tot_started indulás, $tot_alerts riasztás, $tot_summaries havi összefoglaló, $tot_failed sikertelen levél"
+          [ "$tot_failed" -eq 0 ]

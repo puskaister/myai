@@ -139,10 +139,77 @@ CSRF=$(grep -o 'name="csrf" value="[0-9a-f]*"' <<<"$P" | head -1 | grep -o '[0-9
 check "törlés CSRF-token nélkül nem megy" 'curl -s -b "$JAR" "$BASE/kiberbiztonsag/admin/" -d "do=delete&email=masik@example.com&csrf=x" | grep -q "Lejárt űrlap" && [ "$(sql "SELECT COUNT(*) FROM kibertest_leads WHERE email=\"masik@example.com\"")" = 1 ]'
 check "törlés tokennel" 'curl -s -b "$JAR" "$BASE/kiberbiztonsag/admin/" -d "do=delete&email=masik@example.com&csrf=$CSRF" | grep -q "1 bejegyzés törölve" && [ "$(sql "SELECT COUNT(*) FROM kibertest_leads WHERE email=\"masik@example.com\"")" = 0 ]'
 
+echo "== Admin jelszó"
+check "jelszó nélkül belépve: jelszó-beállítás ajánlat" 'curl -s -b "$JAR" "$BASE/kiberbiztonsag/admin/" | grep -q "Állíts be jelszót"'
+check "rövid jelszó elutasítva" 'curl -s -b "$JAR" "$BASE/kiberbiztonsag/admin/" -d "do=set-password&csrf=$CSRF&password=rovid&password2=rovid" | grep -q "legalább 10 karakter"'
+check "jelszó beállítása CSRF-token nélkül nem megy" 'curl -s -b "$JAR" "$BASE/kiberbiztonsag/admin/" -d "do=set-password&csrf=x&password=TesztJelszo-2026&password2=TesztJelszo-2026" | grep -q "Lejárt űrlap" && [ "$(sql "SELECT COUNT(*) FROM kibertest_settings WHERE k=\"admin_pass\"")" = 0 ]'
+check "belépés nélkül nem lehet jelszót beállítani" 'curl -s "$BASE/kiberbiztonsag/admin/" -d "do=set-password&csrf=$CSRF&password=TesztJelszo-2026&password2=TesztJelszo-2026" >/dev/null; [ "$(sql "SELECT COUNT(*) FROM kibertest_settings WHERE k=\"admin_pass\"")" = 0 ]'
+JAR_OLD=$(mktemp); cp "$JAR" "$JAR_OLD"
+P=$(curl -s -b "$JAR" -c "$JAR" "$BASE/kiberbiztonsag/admin/" -d "do=set-password&csrf=$CSRF&password=TesztJelszo-2026&password2=TesztJelszo-2026")
+check "jelszó elmentve, csak hash formában" 'grep -q "A jelszó elmentve" <<<"$P" && [ "$(sql "SELECT LEFT(v, 4) FROM kibertest_settings WHERE k=\"admin_pass\"")" = "\$2y\$" ]'
+check "ezen az eszközön belépve marad" 'curl -s -b "$JAR" "$BASE/kiberbiztonsag/admin/" | grep -q "különböző e-mail-cím"'
+check "a jelszócsere a többi eszköz sütijét érvényteleníti" '! curl -s -b "$JAR_OLD" "$BASE/kiberbiztonsag/admin/" | grep -q "különböző e-mail-cím"'
+check "kilépve jelszóűrlap és „elfelejtett jelszó” link" 'P=$(curl -s "$BASE/kiberbiztonsag/admin/"); grep -q "autocomplete=\"current-password\"" <<<"$P" && grep -q "Elfelejtetted a jelszót" <<<"$P"'
+check "hibás jelszó" 'curl -s "$BASE/kiberbiztonsag/admin/" -d "do=password-login&password=rossz-jelszo" | grep -q "Hibás jelszó"'
+J2=$(mktemp)
+code=$(curl -s -o /dev/null -w '%{http_code}' -c "$J2" "$BASE/kiberbiztonsag/admin/" -d "do=password-login&password=TesztJelszo-2026")
+check "belépés jelszóval (303, legalább 360 napig érvényes süti)" '[ "$code" = 303 ] && exp=$(awk "/kiber_admin/ {print \$5}" "$J2") && [ "${exp:-0}" -gt $(( $(date +%s) + 360 * 86400 )) ]'
+check "jelszóval belépve: lista" 'curl -s -b "$J2" "$BASE/kiberbiztonsag/admin/" | grep -q "különböző e-mail-cím"'
+
 echo "== Adatok törlése a levél linkjével"
 P=$(curl -s "$BASE/kiberbiztonsag/hirlevel/" -d "a=leiratkozas&t=$TOKEN&do=delete")
 check "minden bejegyzés törölve" 'grep -q "Töröltük" <<<"$P" && [ "$(sql "SELECT COUNT(*) FROM kibertest_leads WHERE email=\"$EMAIL\"")" = 0 ]'
 check "adatkezelési tájékoztató: gyorsellenőrzés és hírlevél szakasz" 'P=$(curl -s "$BASE/adatkezeles/"); grep -q "id=\"gyorsellenorzes\"" <<<"$P" && grep -q "Kiberbiztonsági hírlevél" <<<"$P"'
+check "adatkezelési tájékoztató: domain-figyelés szakasz" 'curl -s "$BASE/adatkezeles/" | grep -q "id=\"figyeles\""'
+
+echo "== Domain-figyelés"
+rm -f /tmp/myai-kiber-report-*   # az IP-nkénti teendőlista-korlát nullázása (a fenti tesztek kimerítették)
+MEMAIL=figyeles@example.com
+CKEY=$(php -r 'echo substr(hash_hmac("sha256", "cron|kibertest_", "tesztjelszo"), 0, 32);')
+cron() { curl -s -w '\n%{http_code}' --max-time 170 "$BASE/kiberbiztonsag/api/monitor-cron.php?key=$1"; }
+mon() { sql "SELECT $1 FROM kibertest_monitors WHERE token='$2'"; }
+r=$(report "{\"email\":\"$MEMAIL\",\"consent\":true,\"monitor\":true,\"answers\":$ANS}")
+check "figyelés domain nélkül → 400" '[ "$(status "$r")" = 400 ]'
+: > "$MAIL_LOG"
+r=$(report "{\"email\":\"$MEMAIL\",\"consent\":true,\"monitor\":true,\"answers\":$ANS,\"domain\":\"my-ai.hu\"}")
+check "figyelés kérése a teendőlistával (200)" '[ "$(status "$r")" = 200 ]'
+MT=$(sql "SELECT token FROM kibertest_monitors WHERE email='$MEMAIL' AND domain='my-ai.hu'")
+check "figyelés mentve, még nincs elindítva" '[ ${#MT} = 32 ] && [ "$(mon "confirmed_at IS NULL" "$MT")" = 1 ]'
+check "indító link a levélben, értesítés az adminnak" 'grep -q "DOMAIN-FIGYELÉS INDÍTÁSA" "$MAIL_LOG" && grep -q "figyeles/?a=megerosites&t=$MT" "$MAIL_LOG" && grep -q "Domain-figyelés: kérte" "$MAIL_LOG"'
+check "napi kör: hibás kulcs → 403" '[ "$(status "$(cron rossz)")" = 403 ]'
+r=$(cron "$CKEY"); check "megerősítés előtt nincs ellenőrzés ($(body "$r"))" '[ "$(status "$r")" = 200 ] && jq -e ".checked == 0 and .active == 0" <<<"$(body "$r")" >/dev/null'
+check "a link megnyitása csak gombot mutat" 'curl -s "$BASE/kiberbiztonsag/figyeles/?a=megerosites&t=$MT" | grep -q "Igen, indítsátok el" && [ "$(mon "confirmed_at IS NULL" "$MT")" = 1 ]'
+P=$(curl -s "$BASE/kiberbiztonsag/figyeles/" -d "a=megerosites&t=$MT&do=confirm")
+check "gombra elindítva" 'grep -q "Elindítottuk" <<<"$P" && [ "$(mon "confirmed_at IS NOT NULL" "$MT")" = 1 ]'
+: > "$MAIL_LOG"
+r=$(cron "$CKEY")
+check "első kör: kiinduló állapot és indulás-levél ($(body "$r"))" 'jq -e ".checked == 1 and .started == 1 and .remaining == 0 and .active == 1" <<<"$(body "$r")" >/dev/null && grep -q "Elindult a(z) my-ai.hu domain heti biztonsági figyelése" "$MAIL_LOG" && grep -q "figyeles/?a=leallitas&t=$MT" "$MAIL_LOG" && [ "$(mon "last_snapshot IS NOT NULL AND checks = 1" "$MT")" = 1 ]'
+r=$(cron "$CKEY"); check "újra hívva: nincs esedékes" 'jq -e ".checked == 0" <<<"$(body "$r")" >/dev/null'
+
+# változás szimulálása: a régi állapotban volt egy (most hiányzó) tétel és más SPF-rekord
+sql "UPDATE kibertest_monitors SET last_check_at = NOW() - INTERVAL 8 DAY, last_snapshot = JSON_SET(last_snapshot, '\$.items.xteszt', JSON_ARRAY('ok', 'Teszttétel'), '\$.spf', JSON_ARRAY('v=spf1 ip4:192.0.2.1 -all')) WHERE token='$MT'"
+: > "$MAIL_LOG"
+r=$(cron "$CKEY")
+check "változás → riasztás az ügyfélnek és az adminnak ($(body "$r"))" 'jq -e ".checked == 1 and .alerts == 1" <<<"$(body "$r")" >/dev/null && grep -q "Teszttétel: ezt a tételt most nem tudtuk ellenőrizni" "$MAIL_LOG" && grep -q "Megváltozott az SPF-rekord. Korábban: v=spf1 ip4:192.0.2.1 -all" "$MAIL_LOG" && grep -q "A domain-figyelés változást talált" "$MAIL_LOG" && [ "$(mon "alerts" "$MT")" = 1 ]'
+
+sql "UPDATE kibertest_monitors SET last_check_at = NOW() - INTERVAL 8 DAY, last_summary_at = NOW() - INTERVAL 31 DAY WHERE token='$MT'"
+: > "$MAIL_LOG"
+r=$(cron "$CKEY")
+check "nincs változás, 30 nap eltelt → havi összefoglaló ($(body "$r"))" 'jq -e ".checked == 1 and .summaries == 1 and .alerts == 0" <<<"$(body "$r")" >/dev/null && grep -q "nem találtunk romlást" "$MAIL_LOG"'
+
+# e-mail-címenként egy domain: egy új megerősítése a korábbit leállítja
+report "{\"email\":\"$MEMAIL\",\"consent\":true,\"monitor\":true,\"answers\":$ANS,\"domain\":\"google.com\"}" >/dev/null
+MT2=$(sql "SELECT token FROM kibertest_monitors WHERE email='$MEMAIL' AND domain='google.com'")
+curl -s "$BASE/kiberbiztonsag/figyeles/" -d "a=megerosites&t=$MT2&do=confirm" >/dev/null
+check "új domain megerősítése a régit leállítja" '[ ${#MT2} = 32 ] && [ "$(mon "stopped_at IS NOT NULL" "$MT")" = 1 ] && [ "$(mon "confirmed_at IS NOT NULL AND stopped_at IS NULL" "$MT2")" = 1 ]'
+check "admin: figyelések listája" 'P=$(curl -s -b "$JAR" "$BASE/kiberbiztonsag/admin/"); grep -q "Domain-figyelés" <<<"$P" && grep -q "google.com" <<<"$P" && grep -q "1 aktív figyelés" <<<"$P"'
+check "leállító link: csak gomb" 'curl -s "$BASE/kiberbiztonsag/figyeles/?a=leallitas&t=$MT2" | grep -q "Leállítom a figyelést" && [ "$(mon "stopped_at IS NULL" "$MT2")" = 1 ]'
+P=$(curl -s "$BASE/kiberbiztonsag/figyeles/" -d "a=leallitas&t=$MT2&do=stop")
+sql "UPDATE kibertest_monitors SET last_check_at = NOW() - INTERVAL 8 DAY WHERE email='$MEMAIL'"
+r=$(cron "$CKEY")
+check "leállítva: nincs több ellenőrzés" 'grep -q "Leállítottuk" <<<"$P" && jq -e ".checked == 0 and .active == 0" <<<"$(body "$r")" >/dev/null'
+P=$(curl -s "$BASE/kiberbiztonsag/figyeles/" -d "a=leallitas&t=$MT2&do=delete")
+check "figyelési adatok törlése" 'grep -q "töröltük" <<<"$P" && [ "$(sql "SELECT COUNT(*) FROM kibertest_monitors WHERE email=\"$MEMAIL\"")" = 0 ]'
 fi
 
 echo

@@ -58,7 +58,7 @@ function kiber_t(string $name): string {
 }
 
 function kiber_q(string $sql, array $params = []): mysqli_stmt {
-    $sql = preg_replace_callback('/\{(leads|logins)\}/', fn ($m) => kiber_t($m[1]), $sql);
+    $sql = preg_replace_callback('/\{(leads|logins|monitors|settings)\}/', fn ($m) => kiber_t($m[1]), $sql);
     $stmt = kiber_db()->prepare($sql);
     if (!$stmt) { error_log('[kiberbiztonsag] SQL: ' . kiber_db()->error); throw new KiberError('Adatbázis hiba.', 500); }
     if ($params) {
@@ -110,6 +110,29 @@ function kiber_schema(): void {
         mail_ok TINYINT(1) NOT NULL DEFAULT 0,
         KEY email (email), KEY created (created_at), UNIQUE KEY token (token)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $monitors = kiber_t('monitors');
+    $db->query("CREATE TABLE IF NOT EXISTS `$monitors` (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        created_at DATETIME NOT NULL,
+        email VARCHAR(190) NOT NULL,
+        domain VARCHAR(253) NOT NULL,
+        token CHAR(32) NOT NULL,
+        confirmed_at DATETIME NULL,
+        stopped_at DATETIME NULL,
+        last_check_at DATETIME NULL,
+        last_score TINYINT UNSIGNED NULL,
+        last_snapshot TEXT NULL,
+        last_alert_at DATETIME NULL,
+        last_summary_at DATETIME NULL,
+        checks INT UNSIGNED NOT NULL DEFAULT 0,
+        alerts INT UNSIGNED NOT NULL DEFAULT 0,
+        UNIQUE KEY token (token), UNIQUE KEY email_domain (email, domain), KEY due (confirmed_at, stopped_at, last_check_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $settings = kiber_t('settings');
+    $db->query("CREATE TABLE IF NOT EXISTS `$settings` (
+        k VARCHAR(64) PRIMARY KEY,
+        v TEXT NOT NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     $db->query("CREATE TABLE IF NOT EXISTS `$logins` (
         token_hash CHAR(64) PRIMARY KEY,
         expires_at DATETIME NOT NULL,
@@ -190,7 +213,7 @@ function kiber_evaluate(array $answers, ?array $domain): array {
     return ['score' => $score, 'q_score' => $qScore, 'd_score' => $dScore, 'answered' => count($answers), 'todos' => $todos];
 }
 
-function kiber_report_text(array $ev, ?array $domain, string $company, string $unsubUrl, ?string $confirmUrl): string {
+function kiber_report_text(array $ev, ?array $domain, string $company, string $unsubUrl, ?string $confirmUrl, ?string $monitorUrl = null, bool $monitorActive = false): string {
     $site = SITE_PHONE_EMAIL;
     $L = [];
     $L[] = 'Szia!';
@@ -225,6 +248,15 @@ function kiber_report_text(array $ev, ?array $domain, string $company, string $u
     $L[] = 'Ha nincs informatikusod, a teendők többségét szívesen beállítjuk helyetted. Válaszolj erre a levélre, vagy hívj: ' . $site['phone'] . '.';
     $L[] = '';
     $L[] = 'Újraellenőrzés bármikor: https://my-ai.hu/kiberbiztonsag/gyorsellenorzes/';
+    if ($monitorUrl !== null) {
+        $L[] = '';
+        $L[] = '== DOMAIN-FIGYELÉS INDÍTÁSA ==';
+        $L[] = 'Kérted, hogy hetente ellenőrizzük a(z) ' . ($domain['domain'] ?? '') . ' domaint, és szóljunk, ha valami elromlik (lejáró tanúsítvány, megváltozott vagy eltűnt SPF-, DKIM-, DMARC- vagy MX-rekord). Ingyenes, bármikor leállítható. Az indításhoz kattints ide:';
+        $L[] = $monitorUrl;
+    } elseif ($monitorActive) {
+        $L[] = '';
+        $L[] = 'A(z) ' . ($domain['domain'] ?? '') . ' domaint már figyeljük, hetente ellenőrizzük.';
+    }
     if ($confirmUrl !== null) {
         $L[] = '';
         $L[] = '== FELIRATKOZÁS MEGERŐSÍTÉSE ==';
@@ -294,11 +326,31 @@ function kiber_smtp(array $smtp, string $from, string $to, string $headers, stri
     return $ok;
 }
 
-// --- admin-belépés: aláírt süti (a tárhely munkamenet-törlése nem jelentkezteti ki)
+// --- beállítások (kulcs–érték)
+
+function kiber_setting(string $k): ?string {
+    $r = kiber_all("SELECT v FROM {settings} WHERE k = ?", [$k]);
+    return $r ? (string) $r[0]['v'] : null;
+}
+
+function kiber_setting_set(string $k, string $v): void {
+    kiber_q("INSERT INTO {settings} (k, v) VALUES (?, ?) ON DUPLICATE KEY UPDATE v = VALUES(v)", [$k, $v])->close();
+}
+
+// --- admin-belépés: jelszó (hash az adatbázisban) vagy belépőlink; aláírt süti, 1 évig érvényes,
+// minden látogatás meghosszabbítja. A jelszó cseréje minden korábbi sütit érvénytelenít.
 
 const KIBER_ADMIN_COOKIE = 'kiber_admin';
+const KIBER_ADMIN_DAYS = 365;
 
-function kiber_admin_sign(int $exp): string { return $exp . '.' . hash_hmac('sha256', "admin|$exp", kiber_secret()); }
+// A jelszó-hash ujjlenyomata: a sütik és a CSRF-token ehhez kötődnek, jelszócserekor mind érvénytelen lesz.
+function kiber_admin_fp(): string {
+    try { return substr(hash('sha256', (string) kiber_setting('admin_pass')), 0, 16); } catch (KiberError $e) { return 'nodb'; }
+}
+
+function kiber_admin_sign(int $exp): string {
+    return $exp . '.' . hash_hmac('sha256', "admin|$exp|" . kiber_admin_fp(), kiber_secret());
+}
 
 function kiber_is_admin(): bool {
     $c = (string) ($_COOKIE[KIBER_ADMIN_COOKIE] ?? '');
@@ -306,4 +358,99 @@ function kiber_is_admin(): bool {
     return hash_equals(kiber_admin_sign((int) $m[1]), $c);
 }
 
-function kiber_csrf(): string { return substr(hash_hmac('sha256', 'csrf|' . ($_COOKIE[KIBER_ADMIN_COOKIE] ?? ''), kiber_secret()), 0, 32); }
+// Csak belépve használt (minden űrlap-művelet kiber_is_admin()-t is ellenőriz); a süti megújítása nem érvényteleníti.
+function kiber_csrf(): string { return substr(hash_hmac('sha256', 'csrf|' . kiber_admin_fp(), kiber_secret()), 0, 32); }
+
+// --- domain-figyelés (kiberbiztonsag/figyeles/, api/monitor-cron.php)
+
+const KIBER_MON_RANK = ['ok' => 0, 'info' => 0, 'warn' => 1, 'bad' => 2];
+
+// A napi kör kulcsa: ugyanúgy a DB-jelszóból, mint az appok cron-kulcsa (.github/workflows/kiber-figyeles-cron.yml).
+function kiber_cron_key(): string {
+    $c = kiber_config();
+    return substr(hash_hmac('sha256', 'cron|' . kiber_t(''), (string) ($c['db']['pass'] ?? '')), 0, 32);
+}
+
+// A figyelt állapot: tételenként a státusz és a felirat, valamint a nyers MX-, SPF- és DMARC-rekordok
+// (ezek változása akkor is érdekes, ha a pontszám nem változik: pl. eltérített levelezés).
+function kiber_mon_snapshot(array $res): array {
+    $d = $res['domain'];
+    $items = [];
+    foreach ($res['items'] as $it) $items[$it['id']] = [$it['status'], $it['label']];
+    $mx = [];
+    foreach ((array) @dns_get_record($d, DNS_MX) as $r) if (!empty($r['target'])) $mx[] = strtolower((string) $r['target']);
+    sort($mx);
+    $spf = array_values(array_filter(dc_txt($d), fn ($t) => stripos(ltrim($t), 'v=spf1') === 0));
+    $dmarc = array_values(array_filter(dc_txt("_dmarc.$d"), fn ($t) => stripos(ltrim($t), 'v=DMARC1') === 0));
+    sort($spf); sort($dmarc);
+    return ['score' => $res['score'], 'items' => $items, 'mx' => array_values(array_unique($mx)), 'spf' => $spf, 'dmarc' => $dmarc];
+}
+
+// Mi romlott vagy változott a legutóbbi ellenőrzés óta? ['worse' => [...], 'better' => [...]] (szöveges sorok)
+function kiber_mon_diff(array $old, array $new, array $res): array {
+    $worse = []; $better = [];
+    $detail = [];
+    foreach ($res['items'] as $it) $detail[$it['id']] = $it['detail'];
+    $label = ['ok' => 'rendben', 'info' => 'info', 'warn' => 'figyelmeztetés', 'bad' => 'hiba'];
+    foreach ((array) ($old['items'] ?? []) as $id => [$st, $lab]) {
+        if (!isset($new['items'][$id])) {
+            if (($st ?? '') !== 'info') $worse[] = "$lab: ezt a tételt most nem tudtuk ellenőrizni (korábban: " . ($label[$st] ?? $st) . ').';
+            continue;
+        }
+        $ns = $new['items'][$id][0];
+        $r0 = KIBER_MON_RANK[$st] ?? 0; $r1 = KIBER_MON_RANK[$ns] ?? 0;
+        if ($r1 > $r0) $worse[] = "$lab: " . ($label[$st] ?? $st) . ' → ' . ($label[$ns] ?? $ns) . '. ' . ($detail[$id] ?? '');
+        elseif ($r1 < $r0) $better[] = "$lab: " . ($label[$st] ?? $st) . ' → ' . ($label[$ns] ?? $ns) . '.';
+    }
+    $fmt = fn (array $v) => $v ? implode(' | ', $v) : '(nincs)';
+    foreach (['mx' => 'Megváltoztak a levelezőszerverek (MX)', 'spf' => 'Megváltozott az SPF-rekord', 'dmarc' => 'Megváltozott a DMARC-rekord'] as $k => $txt) {
+        $a = (array) ($old[$k] ?? []); $b = (array) ($new[$k] ?? []);
+        if ($a !== $b) $worse[] = "$txt. Korábban: " . dc_short($fmt($a), 300) . ' Most: ' . dc_short($fmt($b), 300) . ' Ha ezt nem ti változtattátok, azonnal nézzétek meg!';
+    }
+    return ['worse' => $worse, 'better' => $better];
+}
+
+function kiber_mon_items_text(array $res): array {
+    $st = ['ok' => 'Rendben', 'warn' => 'Figyelmeztetés', 'bad' => 'Hiba', 'info' => 'Info'];
+    $L = ['Pontszám: ' . ($res['score'] ?? '–') . '/100'];
+    foreach ($res['items'] as $it) $L[] = '  [' . ($st[$it['status']] ?? 'Info') . '] ' . $it['label'] . ': ' . $it['detail'];
+    $fixes = array_values(array_filter($res['items'], fn ($it) => !empty($it['fix'])));
+    if ($fixes) {
+        $L[] = '';
+        $L[] = 'Teendők:';
+        foreach ($fixes as $i => $it) {
+            $L[] = ($i + 1) . '. ' . $it['fix']['title'] . ' [' . (KIBER_PRIO[$it['fix']['prio']] ?? '') . ']';
+            foreach ($it['fix']['steps'] as $j => $s) $L[] = '   ' . chr(97 + $j) . ') ' . $s;
+        }
+    }
+    return $L;
+}
+
+function kiber_mon_mail(string $kind, array $mon, array $res, array $diff, string $stopUrl): array {
+    $d = $mon['domain'];
+    $L = ['Szia!', ''];
+    if ($kind === 'start') {
+        $subject = "A domain-figyelés elindult: $d";
+        $L[] = "Elindult a(z) $d domain heti biztonsági figyelése. Ez a kiinduló állapot, ehhez képest jelezzük, ha valami romlik vagy megváltozik. Havonta egyszer akkor is küldünk egy rövid összefoglalót, ha minden rendben.";
+    } elseif ($kind === 'alert') {
+        $subject = "Figyelem: változás a(z) $d biztonsági beállításaiban";
+        $L[] = "A heti ellenőrzés változást talált a(z) $d domainen:";
+        $L[] = '';
+        foreach ($diff['worse'] as $w) $L[] = '- ' . $w;
+        if ($diff['better']) { $L[] = ''; $L[] = 'Javult:'; foreach ($diff['better'] as $b) $L[] = '- ' . $b; }
+    } else {
+        $subject = "Havi összefoglaló: $d – " . ($res['score'] ?? '–') . '/100';
+        $L[] = "Az elmúlt hónapban hetente ellenőriztük a(z) $d domaint, és nem találtunk romlást." . ($diff['better'] ? ' Ami javult: ' . implode(' ', $diff['better']) : '');
+    }
+    $L[] = '';
+    $L[] = '== JELENLEGI ÁLLAPOT ==';
+    array_push($L, ...kiber_mon_items_text($res));
+    $L[] = '';
+    $L[] = '== SEGÍTSÉG ==';
+    $L[] = 'Ha nem tudod, mit kell tenni, válaszolj erre a levélre, vagy hívj: ' . SITE_PHONE_EMAIL['phone'] . '. Szívesen beállítjuk helyetted.';
+    $L[] = '';
+    $L[] = '--';
+    $L[] = 'my-ai.hu – Immobilis Partners Kft. · ' . SITE_PHONE_EMAIL['email'] . ' · ' . SITE_PHONE_EMAIL['phone'];
+    $L[] = "Ezt a levelet azért kaptad, mert a(z) $d domain ingyenes figyelését kérted a my-ai.hu-n. Leállítás vagy az adatok törlése: $stopUrl";
+    return [$subject, implode("\n", $L)];
+}

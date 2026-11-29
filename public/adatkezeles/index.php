@@ -72,7 +72,7 @@ header('Content-Type: text/html; charset=utf-8');
   <h1>Adatkezelési tájékoztató</h1>
   <p class="muted">Hatályos: <?= $e($updated) ?></p>
 
-  <p>Ez a tájékoztató leírja, milyen személyes adatokat kezelünk a my-ai.hu weboldalon és az itt működő alkalmazásokban (időpontfoglaló, chatbot, kiberbiztonsági gyorsellenőrzés), milyen célból, mennyi ideig, és milyen jogaid vannak. A tájékoztató az Európai Unió általános adatvédelmi rendelete (GDPR) és az információs önrendelkezési jogról szóló 2011. évi CXII. törvény alapján készült.</p>
+  <p>Ez a tájékoztató leírja, milyen személyes adatokat kezelünk a my-ai.hu weboldalon és az itt működő alkalmazásokban (időpontfoglaló, chatbot, kiberbiztonsági gyorsellenőrzés és domain-figyelés), milyen célból, mennyi ideig, és milyen jogaid vannak. A tájékoztató az Európai Unió általános adatvédelmi rendelete (GDPR) és az információs önrendelkezési jogról szóló 2011. évi CXII. törvény alapján készült.</p>
 
   <h2>1. Az adatkezelő</h2>
   <table>
@@ -138,6 +138,13 @@ header('Content-Type: text/html; charset=utf-8');
     <tr><th>Cél</th><td>Időnként levél a kiscégeket érintő kiberveszélyekről és a my-ai.hu új kiberbiztonsági eszközeiről.</td></tr>
     <tr><th>Jogalap</th><td>A hozzájárulásod (GDPR 6. cikk (1) a) pont; a gazdasági reklámtevékenységről szóló 2008. évi XLVIII. törvény 6. §). Csak akkor küldünk ilyen levelet, ha a gyorsellenőrzésnél külön bejelölted, és a kapott levélben lévő linkkel meg is erősítetted.</td></tr>
     <tr><th>Időtartam</th><td>A leiratkozásig. Minden levél alján található leiratkozó link, és a hozzájárulást az info@my-ai.hu címen is visszavonhatod. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét.</td></tr>
+  </table>
+  <h3 id="figyeles">2.8. Kiberbiztonsági domain-figyelés</h3>
+  <table>
+    <tr><th>Adatok</th><td>E-mail-cím, a figyelt domain, a kérés és a megerősítés időpontja, az ellenőrzések időpontja és eredménye (a domain nyilvános DNS-rekordjai, a tanúsítvány állapota és a weboldal biztonsági fejlécei), valamint a kiküldött értesítések száma és időpontja.</td></tr>
+    <tr><th>Cél</th><td>A domain hetenkénti ellenőrzése, és értesítés küldése, ha egy biztonsági beállítás romlik vagy megváltozik; havonta egy rövid összefoglaló.</td></tr>
+    <tr><th>Jogalap</th><td>A hozzájárulásod (GDPR 6. cikk (1) a) pont). A figyelés csak akkor indul el, ha a gyorsellenőrzésnél kérted, és a kapott levélben lévő linkkel meg is erősítetted.</td></tr>
+    <tr><th>Időtartam</th><td>A figyelés leállításáig; a meg nem erősített kéréseket 30 nap után töröljük. Minden értesítés alján található link a leállításhoz és az adatok törléséhez.</td></tr>
   </table>
 
   <h2>3. Kik férhetnek hozzá az adatokhoz? (adatfeldolgozók)</h2>

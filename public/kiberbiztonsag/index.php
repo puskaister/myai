@@ -121,16 +121,16 @@ page_start(
   <section class="kb-soon">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow">Fejlesztés alatt</span>
-        <h2>Hamarosan: folyamatos védelem</h2>
-        <p class="lead">A gyorsellenőrzés az első lépés. Ezeken az eszközökön dolgozunk. Ha érdekel valamelyik, írj, és szólunk, amikor kipróbálható.</p>
+        <span class="eyebrow">Figyelés és eszközök</span>
+        <h2>Folyamatos védelem</h2>
+        <p class="lead">A gyorsellenőrzés az első lépés. A domain-figyelés már működik, a másik kettőn dolgozunk. Ha érdekel valamelyik, írj, és szólunk, amikor kipróbálható.</p>
       </div>
       <div class="grid three">
         <div class="card">
-          <span class="badge">Hamarosan</span>
-          <h3>Havi biztonsági figyelés</h3>
-          <p>Hetente újravizsgáljuk a domaint, és szólunk, ha lejár a tanúsítvány, elromlik a DMARC, vagy egy céges cím megjelenik egy adatszivárgásban.</p>
-          <p style="margin-top:14px"><a href="<?= e($mail('Érdekel: havi biztonsági figyelés')) ?>">Érdekel →</a></p>
+          <span class="badge kb-badge-live">Ingyenes, már indítható</span>
+          <h3>Heti domain-figyelés</h3>
+          <p>Hetente újravizsgáljuk a domaint, és szólunk, ha lejár a tanúsítvány, vagy megváltozik, eltűnik az SPF-, DKIM-, DMARC- vagy MX-rekord. Havonta rövid összefoglalót is küldünk.</p>
+          <p style="margin-top:14px"><a href="/kiberbiztonsag/gyorsellenorzes/#kb-mail-form">Indítás a gyorsellenőrzés végén →</a></p>
         </div>
         <div class="card">
           <span class="badge">Hamarosan</span>

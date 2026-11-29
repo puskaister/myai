@@ -72,6 +72,9 @@
       : ['now', 'soon', 'later'].map(function (p) {
           return '<li><span class="kb-pill ' + p + '">' + PRIO[p] + '</span><b>' + c[p] + '</b></li>';
         }).join(''));
+    $('kb-monitor-hint').textContent = state.domain
+      ? '(' + state.domain.domain + ', bármikor leállítható)'
+      : '(előbb vizsgáld meg a domaint a 2. lépésben; bármikor leállítható)';
     $('kb-report-summary').textContent = !started
       ? 'Válaszolj legalább egy kérdésre, vagy vizsgáld meg a domaint, és összeállítjuk a teendőidet.'
       : (n === 0 ? 'Eddig nem találtunk teendőt. A teljes eredményt így is elküldjük, ha kéred.'
@@ -134,6 +137,7 @@
     var qs = questionnaireScore();
     if (!qs.answered && !state.domain) { setMsg('Előbb válaszolj legalább egy kérdésre, vagy vizsgáld meg a domaint.', 'err'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setMsg('Adj meg egy érvényes e-mail-címet.', 'err'); $('kb-email').focus(); return; }
+    if ($('kb-monitor').checked && !state.domain) { setMsg('A domain-figyeléshez előbb vizsgáld meg a domaint (2. lépés), vagy vedd ki a pipát.', 'err'); return; }
     if (!$('kb-consent').checked) { setMsg('A küldéshez jelöld be, hogy elolvastad az adatkezelési tájékoztatót.', 'err'); return; }
     sendBtn.disabled = true; sendBtn.textContent = 'Küldés…'; setMsg('', '');
     fetch(API + 'report.php', {
@@ -141,7 +145,7 @@
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         email: email, company: $('kb-company').value.trim(), website: $('kb-website').value,
-        consent: true, newsletter: $('kb-newsletter').checked,
+        consent: true, newsletter: $('kb-newsletter').checked, monitor: $('kb-monitor').checked,
         answers: state.answers, domain: state.domain ? state.domain.domain : ''
       })
     })
@@ -150,7 +154,8 @@
         if (!res.ok) throw new Error(res.error || 'A küldés nem sikerült.');
         state.sentTo = email; save();
         setMsg('Elküldtük a teendőlistát ide: ' + email + '. Ha pár percen belül nem érkezik meg, nézd meg a spam mappát is.' +
-          ($('kb-newsletter').checked ? ' A feliratkozást a levélben lévő linkkel tudod megerősíteni.' : ''), 'ok');
+          ($('kb-newsletter').checked ? ' A feliratkozást a levélben lévő linkkel tudod megerősíteni.' : '') +
+          ($('kb-monitor').checked ? ' A domain-figyelést is a levélben lévő linkkel tudod elindítani.' : ''), 'ok');
       })
       .catch(function (err) { setMsg(err && err.message ? err.message : 'Hálózati hiba, próbáld újra.', 'err'); })
       .then(function () { sendBtn.disabled = false; sendBtn.textContent = 'Kérem a teendőlistát'; });

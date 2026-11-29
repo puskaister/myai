@@ -100,6 +100,7 @@ page_start(
           <label class="kb-hp" aria-hidden="true">Weboldal<input type="text" name="website" id="kb-website" tabindex="-1" autocomplete="off"></label>
           <label class="kb-check"><input type="checkbox" id="kb-consent" required><span>Elolvastam az <a href="/adatkezeles/#gyorsellenorzes" target="_blank">adatkezelési tájékoztatót</a>, és kérem a teendőlistát erre a címre.</span></label>
           <label class="kb-check"><input type="checkbox" id="kb-newsletter"><span>Időnként írhattok a kiscégeket érintő kiberveszélyekről és az új eszközeitekről. <span class="kb-opt-label">(nem kötelező, bármikor leiratkozhatok)</span></span></label>
+          <label class="kb-check"><input type="checkbox" id="kb-monitor"><span><b>Ingyenes heti domain-figyelés:</b> szóljatok, ha lejár a tanúsítvány, vagy megváltozik, eltűnik az SPF-, DKIM-, DMARC- vagy MX-rekord. <span class="kb-opt-label" id="kb-monitor-hint">(a 2. lépésben vizsgált domainre, bármikor leállítható)</span></span></label>
           <button class="btn btn-primary" type="submit" id="kb-send">Kérem a teendőlistát</button>
           <p class="kb-form-msg" id="kb-form-msg" aria-live="polite"></p>
         </form>

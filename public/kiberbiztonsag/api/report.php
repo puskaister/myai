@@ -1,5 +1,5 @@
 <?php
-// Teendőlista e-mailben: POST JSON {email, company, consent, newsletter, answers, domain, website}
+// Teendőlista e-mailben: POST JSON {email, company, consent, newsletter, monitor, answers, domain, website}
 // → a pontszámot és a teendőket a szerver számolja újra (a levélbe csak a saját szövegeink
 // kerülnek, így az űrlap nem használható tetszőleges tartalmú levelek küldésére), elmenti az
 // érdeklődőt (kiber_leads), elküldi a levelet, és értesíti az info@my-ai.hu-t.
@@ -40,6 +40,8 @@ try {
     $answers = kiber_clean_answers($in['answers'] ?? []);
     $domainName = trim((string) ($in['domain'] ?? '')) !== '' ? dc_normalize_domain((string) $in['domain']) : null;
     if (!$answers && $domainName === null) throw new KiberError('Előbb válaszolj legalább egy kérdésre, vagy vizsgáld meg a domaint.');
+    $monitor = ($in['monitor'] ?? false) === true;
+    if ($monitor && $domainName === null) throw new KiberError('A domain-figyeléshez előbb vizsgáld meg a domaint (2. lépés).');
 
     if (!kiber_rate_limit('report', 5, 3600)) throw new KiberError('Túl sok kérés rövid idő alatt. Próbáld újra egy óra múlva.', 429);
     $recent = kiber_all("SELECT COUNT(*) AS n FROM {leads} WHERE email = ? AND created_at > NOW() - INTERVAL 1 DAY", [$email]);
@@ -58,8 +60,22 @@ try {
     ])->close();
     $id = (int) kiber_db()->insert_id;
 
+    // Domain-figyelés kérése: e-mail + domain páronként egy sor; megerősítésig nem csinál semmit.
+    $monitorUrl = null; $monitorActive = false;
+    if ($monitor) {
+        $m = kiber_all("SELECT id, token, confirmed_at, stopped_at FROM {monitors} WHERE email = ? AND domain = ?", [$email, $domainName])[0] ?? null;
+        if ($m && $m['confirmed_at'] && !$m['stopped_at']) {
+            $monitorActive = true;
+        } else {
+            $mt = bin2hex(random_bytes(16));
+            if ($m) kiber_q("UPDATE {monitors} SET token = ?, confirmed_at = NULL, stopped_at = NULL, created_at = NOW() WHERE id = ?", [$mt, (int) $m['id']])->close();
+            else kiber_q("INSERT INTO {monitors} (created_at, email, domain, token) VALUES (NOW(), ?, ?, ?)", [$email, $domainName, $mt])->close();
+            $monitorUrl = kiber_site_url() . '/kiberbiztonsag/figyeles/?a=megerosites&t=' . $mt;
+        }
+    }
+
     $base = kiber_site_url() . '/kiberbiztonsag/hirlevel/';
-    $body = kiber_report_text($ev, $domain, $company, $base . '?a=leiratkozas&t=' . $token, $newsletter ? $base . '?a=megerosites&t=' . $token : null);
+    $body = kiber_report_text($ev, $domain, $company, $base . '?a=leiratkozas&t=' . $token, $newsletter ? $base . '?a=megerosites&t=' . $token : null, $monitorUrl, $monitorActive);
     $subject = 'Kiberbiztonsági teendőlistád' . ($ev['score'] !== null ? ' – ' . $ev['score'] . '/100' : '');
     $notify = (string) (kiber_config()['notify'] ?? 'info@my-ai.hu');
     $ok = kiber_mail($email, $subject, $body, $notify);
@@ -73,6 +89,7 @@ try {
             . 'Pontszám: ' . ($ev['score'] ?? '–') . '/100 (kérdőív: ' . ($ev['q_score'] ?? '–') . ', domain: ' . ($ev['d_score'] ?? '–') . ")\n"
             . 'Teendők: ' . count($ev['todos']) . " (ebből azonnali: $nowCount)\n"
             . 'Hírlevél: ' . ($newsletter ? 'kérte (megerősítésre vár)' : 'nem kérte') . "\n"
+            . 'Domain-figyelés: ' . ($monitor ? ($monitorActive ? 'már aktív' : 'kérte (megerősítésre vár)') : 'nem kérte') . "\n"
             . 'Levél kiküldve: ' . ($ok ? 'igen' : 'NEM – a levelezés hibát adott') . "\n\n"
             . 'Az összes érdeklődő: ' . kiber_site_url() . "/kiberbiztonsag/admin/\n", $email);
     }

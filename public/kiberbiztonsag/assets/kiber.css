@@ -138,3 +138,4 @@
 .kb-form-msg.ok { background: color-mix(in srgb, var(--kb-good) 12%, var(--card)); color: var(--kb-good); padding: 12px 14px; border-radius: 10px; }
 .kb-form-msg.err { background: color-mix(in srgb, var(--kb-bad) 12%, var(--card)); color: var(--kb-bad); padding: 12px 14px; border-radius: 10px; }
 .kb-linkbtn { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+.kb-soon .badge.kb-badge-live { background: color-mix(in srgb, var(--kb-good) 16%, transparent); color: var(--kb-good); }
