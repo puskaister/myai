@@ -6,7 +6,7 @@ require dirname(__DIR__, 2) . '/_inc/layout.php';
 
 $dl = download_info('bevasarlolista');
 
-page_start('Bevásárlólista – szóbeli bevitellel – my-ai.hu', 'Közös bevásárlólista magyar szóbeli bevitellel: mondd be, hogy „kenyér, tej meg két kiló alma”, és felírja. Bolti sorrendben, a családdal megosztva, telefonra telepíthető. Ingyenesen letölthető.', 'appok');
+page_start('Bevásárlólista – szóbeli bevitellel – my-ai.hu', 'Közös bevásárlólista magyar szóbeli bevitellel: mondd be, hogy „kenyér, tej meg két kiló alma”, és felírja. Bolti sorrendben, a családdal megosztva, telefonra telepíthető. Ingyenesen letölthető.', 'ingyenes');
 app_hero('bevasarlolista', 'Ingyenesen letölthető · szóbeli bevitel',
     'Mondd be, és felírja: „kenyér, tej meg két kiló alma”. A tételek bolti sorrendbe kerülnek, a családdal közösen használhatod, és gyenge térerőnél is működik.',
     [['/bevasarlas/', 'App megnyitása →'], $dl['size'] !== '' ? [$dl['url'], $dl['button']] : ['#letoltes', 'Letöltés'], ['#hogyan-mukodik', 'Hogyan működik?']]);

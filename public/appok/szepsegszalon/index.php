@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__, 2) . '/_inc/layout.php';
 
-page_start('Szépségszalon időpontfoglaló – my-ai.hu', 'Online időpontfoglaló szépségszalonoknak: a vendég a telefonjáról foglal, csak a szabad időpontok választhatók, email visszaigazolás. Nálunk üzemeltetve 29 990 Ft + ÁFA beállítás és 2 990 Ft + ÁFA / hó, vagy önálló változat egyszeri 29 990 Ft + ÁFA.', 'appok');
+page_start('Szépségszalon időpontfoglaló – my-ai.hu', 'Online időpontfoglaló szépségszalonoknak: a vendég a telefonjáról foglal, csak a szabad időpontok választhatók, email visszaigazolás. Nálunk üzemeltetve 29 990 Ft + ÁFA beállítás és 2 990 Ft + ÁFA / hó, vagy önálló változat egyszeri 29 990 Ft + ÁFA.', 'termekek');
 app_hero('szepsegszalon', '29 990 Ft + ÁFA · havidíjjal nálunk, vagy a saját tárhelyedre · szépségszalonoknak',
     'Szépségszalonoknak: a vendégeid akkor foglalnak, amikor eszükbe jut — este a kanapéról is —, te pedig nem a telefont nyomkodod vendég közben.',
     [['#arak', 'Árak és változatok'], ['#kapcsolat', 'Ajánlatot kérek']]);

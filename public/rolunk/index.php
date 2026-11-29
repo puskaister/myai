@@ -37,7 +37,7 @@ page_start('Rólunk és impresszum – my-ai.hu', 'Az Immobilis Partners Kft. 19
     <div class="wrap about">
       <h2>Mivel foglalkozunk?</h2>
       <p>Fő profilunk az informatikai szolgáltatás: kis- és középvállalkozásoknak üzemeltetünk rendszereket, és készítünk egyedi weboldalakat, webes rendszereket és appokat. Több mint huszonöt év alatt megtanultuk, hogy egy vállalkozásnak nem a legbonyolultabb megoldás kell, hanem az, amelyik megbízhatóan működik, és amit szívesen használnak.</p>
-      <p>A saját termékeink is ebből születtek: az <a href="/appok/">appjaink</a> (például az online időpontfoglaló), és a <a href="https://followup.hu/hu/">Followup</a>, az egyszerű ügyfél-, számla- és teendőkezelő kisvállalkozóknak.</p>
+      <p>A saját termékeink is ebből születtek: az <a href="/termekek/">appjaink</a> (például az online időpontfoglaló), és a <a href="https://followup.hu/hu/">Followup</a>, az egyszerű ügyfél-, számla- és teendőkezelő kisvállalkozóknak.</p>
 
       <h2>Hogyan dolgozunk?</h2>
       <ul>

@@ -7,7 +7,7 @@ declare(strict_types=1);
 require dirname(__DIR__, 2) . '/_inc/layout.php';
 
 $order = 'mailto:info@my-ai.hu?subject=' . rawurlencode('Önálló időpontfoglaló megrendelése');
-page_start('Önálló időpontfoglaló a saját weboldaladra – my-ai.hu', 'Az online időpontfoglaló teljes rendszere a saját tárhelyedre: egyszeri 29 990 Ft + ÁFA, havidíj nélkül. Egy sorral beépíthető a weboldaladba (WordPress is).', 'appok');
+page_start('Önálló időpontfoglaló a saját weboldaladra – my-ai.hu', 'Az online időpontfoglaló teljes rendszere a saját tárhelyedre: egyszeri 29 990 Ft + ÁFA, havidíj nélkül. Egy sorral beépíthető a weboldaladba (WordPress is).', 'termekek');
 app_hero('onallo-idopontfoglalo', 'Egyszeri 29 990 Ft + ÁFA · a saját tárhelyedre',
     'Megveszed, elviszed, és a saját weboldaladon fut: az ügyfeleid ott foglalnak időpontot, ahol eddig is kerestek — a foglalások és az ügyféladatok nálad maradnak.',
     [[$order, 'Megrendelem'], ['#mire-van-szukseg', 'Mire van szükség?']]);

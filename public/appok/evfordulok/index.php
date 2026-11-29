@@ -6,7 +6,7 @@ require dirname(__DIR__, 2) . '/_inc/layout.php';
 
 $dl = download_info('evfordulok');
 
-page_start('Évfordulók – ingyenes letöltés – my-ai.hu', 'Születésnapok, névnapok, évfordulók egy helyen: előtte napon emailben szól, a telefonodon mindig látod, mi következik. Telefonra telepíthető app, ingyenesen letölthető a saját tárhelyedre.', 'appok');
+page_start('Évfordulók – ingyenes letöltés – my-ai.hu', 'Születésnapok, névnapok, évfordulók egy helyen: előtte napon emailben szól, a telefonodon mindig látod, mi következik. Telefonra telepíthető app, ingyenesen letölthető a saját tárhelyedre.', 'ingyenes');
 app_hero('evfordulok', 'Ingyenesen letölthető · telefonra telepíthető',
     'Születésnapok, névnapok, évfordulók és minden fontos dátum egy helyen — előtte napon emailben szólunk, a telefonodon pedig mindig látod, mi következik.',
     [['/evfordulok/', 'App megnyitása →'], $dl['size'] !== '' ? [$dl['url'], $dl['button']] : ['#letoltes', 'Letöltés'], ['#hogyan-telepit', 'Telepítés a telefonra']]);

@@ -46,7 +46,7 @@ function has_contact(): bool {
     return SITE['email'] !== '' || SITE['phone'] !== '';
 }
 
-// $active: a menüpont kulcsa, ami aktívként jelenik meg (fejlesztes, appok, kiberbiztonsag, hogyan, kapcsolat, adatkezeles)
+// $active: a menüpont kulcsa, ami aktívként jelenik meg (termekek, ingyenes, kiberbiztonsag, fejlesztes, rolunk)
 function page_start(string $title, string $description, string $active = '', array $og = []): void {
     header('Content-Type: text/html; charset=utf-8');
     // Biztonsági fejlécek a saját oldalakon (az appok widgetjei a saját mappájukat ágyazzák be, azt ez nem érinti).
@@ -55,14 +55,12 @@ function page_start(string $title, string $description, string $active = '', arr
     header('Referrer-Policy: strict-origin-when-cross-origin');
     $css = '/assets/site.css?v=' . @filemtime(dirname(__DIR__) . '/assets/site.css');
     $nav = [
-        'fejlesztes' => ['/#fejlesztes', 'Egyedi fejlesztés'],
-        'appok'      => ['/appok/', 'Appok'],
+        'termekek'   => ['/termekek/', 'Termékeink'],
+        'ingyenes'   => ['/ingyenes/', 'Ingyenes'],
         'kiberbiztonsag' => ['/kiberbiztonsag/', 'Kiberbiztonság'],
-        'hogyan'     => ['/#hogyan', 'Hogyan működik'],
-        'kapcsolat'  => ['/#kapcsolat', 'Kapcsolat'],
-        'adatkezeles'=> ['/adatkezeles/', 'Adatkezelés'],
+        'fejlesztes' => ['/fejlesztes/', 'Egyedi fejlesztés'],
+        'rolunk'     => ['/rolunk/', 'Rólunk'],
     ];
-    if (!has_contact()) unset($nav['kapcsolat']);
     ?>
 <!DOCTYPE html>
 <html lang="hu">
@@ -91,6 +89,7 @@ function page_start(string $title, string $description, string $active = '', arr
         <?php foreach ($nav as $key => [$href, $label]): ?>
           <a href="<?= e($href) ?>"<?= $key === $active ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
         <?php endforeach; ?>
+        <?php if (has_contact()): ?><a class="btn btn-primary nav-cta" href="/#kapcsolat">Kapcsolat</a><?php endif; ?>
       </nav>
       <button type="button" class="menu-btn" aria-controls="nav-links" aria-expanded="false" aria-label="Menü">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -128,8 +127,10 @@ function page_end(): void { ?>
   <div class="wrap">
     <span>© <?= date('Y') ?> <?= e(SITE['name']) ?></span>
     <span class="footer-links">
-      <a href="/appok/">Appok</a>
+      <a href="/termekek/">Termékeink</a>
+      <a href="/ingyenes/">Ingyenes</a>
       <a href="/kiberbiztonsag/">Kiberbiztonság</a>
+      <a href="/fejlesztes/">Egyedi fejlesztés</a>
       <a href="/adatkezeles/">Adatkezelési tájékoztató</a>
       <a href="/aszf/">ÁSZF</a>
       <a href="/rolunk/">Rólunk és impresszum</a>
@@ -152,6 +153,11 @@ function page_end(): void { ?>
     btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  })();
+  // Kapcsolat gomb: ha az oldalon van kapcsolat-sáv, oda görget, különben a főoldaléra visz.
+  (function () {
+    var cta = document.querySelector('.nav-cta'), box = document.getElementById('kapcsolat');
+    if (cta && box) cta.setAttribute('href', '#kapcsolat');
   })();
 </script>
 </body>

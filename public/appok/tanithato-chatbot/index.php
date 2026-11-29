@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__, 2) . '/_inc/layout.php';
 
-page_start('Tanítható chatbot – ügyfélszolgálati chatbot a weboldaladra – my-ai.hu', 'Chatbot a weboldaladra, ami a te kérdéseidből és válaszaidból felel — éjjel-nappal, AI-díj nélkül. 5 000 Ft + ÁFA / hó, a beállítást és a beépítést mi végezzük.', 'appok');
+page_start('Tanítható chatbot – ügyfélszolgálati chatbot a weboldaladra – my-ai.hu', 'Chatbot a weboldaladra, ami a te kérdéseidből és válaszaidból felel — éjjel-nappal, AI-díj nélkül. 5 000 Ft + ÁFA / hó, a beállítást és a beépítést mi végezzük.', 'termekek');
 app_hero('tanithato-chatbot', '5 000 Ft + ÁFA / hó · nincs AI-díj',
     'Éjjel-nappal válaszol az érdeklődők kérdéseire a weboldaladon: árajánlat, határidő, szolgáltatások, elérhetőség. Kulcsszavak alapján, a te válaszaidból felel — pontosan azt mondja, amit te írtál bele.',
     [['#megrendeles', 'Megrendelem →'], ['/ugyintezes/', 'Demó kipróbálása']]);

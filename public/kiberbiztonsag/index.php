@@ -1,9 +1,11 @@
 <?php
-// Kiberbiztonság kiscégeknek (my-ai.hu/kiberbiztonsag/): a témakör bemutató oldala,
-// az ingyenes gyorsellenőrzés (gyorsellenorzes/) és a készülő eszközök.
+// Kiberbiztonság kiscégeknek (my-ai.hu/kiberbiztonsag/): a témakör bemutató oldala, belső
+// menüvel (gyorsellenorzes/, domain-figyeles/), a fizetős „Beállítjuk helyetted” árlistával
+// (#szolgaltatas) és a készülő eszközökkel.
 declare(strict_types=1);
 
 require dirname(__DIR__) . '/_inc/layout.php';
+require dirname(__DIR__) . '/_inc/kiber-nav.php';
 
 $css = '/kiberbiztonsag/assets/kiber.css?v=' . @filemtime(__DIR__ . '/assets/kiber.css');
 $mail = fn (string $subject) => 'mailto:' . SITE['email'] . '?subject=' . rawurlencode($subject);
@@ -16,6 +18,7 @@ page_start(
 );
 ?>
   <link rel="stylesheet" href="<?= e($css) ?>">
+<?php kiber_subnav('attekintes'); ?>
 
   <section class="hero">
     <div class="wrap">
@@ -25,7 +28,7 @@ page_start(
         <p class="lead">A kiscégeket ritkán célzott támadás éri. Sokkal gyakoribb egy átverős levél, egy hamis számla vagy egy régóta nem frissített gép. Ezek ellen néhány egyszerű beállítás is sokat véd, és megmutatjuk, melyikkel kezdd.</p>
         <div class="cta">
           <a class="btn btn-primary" href="/kiberbiztonsag/gyorsellenorzes/">Ingyenes gyorsellenőrzés →</a>
-          <a class="btn btn-ghost" href="#mit-vizsgalunk">Mit vizsgálunk?</a>
+          <a class="btn btn-ghost" href="#szolgaltatas">Beállítjuk helyetted</a>
         </div>
         <div class="platforms">
           <span class="chip">10 perc</span>
@@ -118,7 +121,29 @@ page_start(
     </div>
   </section>
 
-  <section class="kb-soon">
+  <section id="szolgaltatas">
+    <div class="wrap">
+      <div class="kb-service">
+        <div>
+          <span class="eyebrow">Fizetős szolgáltatás</span>
+          <h2>Nincs informatikusod? Beállítjuk helyetted.</h2>
+          <p>A gyorsellenőrzés teendőinek többségét egy délután alatt elvégezzük, és elmagyarázzuk, mit miért csináltunk. Külön felmérés nem kell: abból indulunk ki, amit a gyorsellenőrzés talált.</p>
+          <div class="cta"><a class="btn" href="<?= e($mail('Kiberbiztonsági beállítás')) ?>">Ajánlatot kérek →</a></div>
+        </div>
+        <div>
+          <ul class="kb-prices">
+            <li><span>SPF + DKIM + DMARC beállítás<small>a 3–4 hét utáni DMARC-szigorítással együtt</small></span><b>19 900 Ft / domain</b></li>
+            <li><span>Kétlépcsős azonosítás<small>legalább 3 fiók</small></span><b>4 990 Ft / fiók</b></li>
+            <li><span>Mentés beállítása és visszaállítási próba<small>a felhőtárhely díja külön</small></span><b>29 900 Ft</b></li>
+            <li class="pkg"><span><strong>Csomag: a teljes teendőlista</strong><small>legfeljebb 5 fő, távolról · helyszínen +20 000 Ft</small></span><b>79 900 Ft</b></li>
+          </ul>
+          <p class="kb-service-note">Az árak az ÁFA-t nem tartalmazzák.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kb-soon" style="padding-top:16px">
     <div class="wrap">
       <div class="center">
         <span class="eyebrow">Figyelés és eszközök</span>
@@ -130,7 +155,7 @@ page_start(
           <span class="badge kb-badge-live">Ingyenes, már indítható</span>
           <h3>Heti domain-figyelés</h3>
           <p>Hetente újravizsgáljuk a domaint, és szólunk, ha lejár a tanúsítvány, vagy megváltozik, eltűnik az SPF-, DKIM-, DMARC- vagy MX-rekord. Havonta rövid összefoglalót is küldünk.</p>
-          <p style="margin-top:14px"><a href="/kiberbiztonsag/gyorsellenorzes/#kb-mail-form">Indítás a gyorsellenőrzés végén →</a></p>
+          <p style="margin-top:14px"><a href="/kiberbiztonsag/domain-figyeles/">Hogyan működik? →</a></p>
         </div>
         <div class="card">
           <span class="badge">Hamarosan</span>
@@ -148,6 +173,6 @@ page_start(
     </div>
   </section>
 
-<?php contact_section('Nincs informatikusod? Beállítjuk helyetted.', 'SPF, DKIM, DMARC, kétlépcsős azonosítás, mentés, frissítések: a gyorsellenőrzés teendőinek többségét egy délután alatt elvégezzük, és elmagyarázzuk, mit miért csináltunk.'); ?>
+<?php contact_section('Kérdésed van a kiberbiztonságról?', 'Írj vagy hívj: átnézzük veled a gyorsellenőrzés eredményét, és megmondjuk, mivel érdemes kezdeni.'); ?>
 <?php
 page_end();

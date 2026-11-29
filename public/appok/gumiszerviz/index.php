@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require dirname(__DIR__, 2) . '/_inc/layout.php';
 
-page_start('Gumiszerviz időpontfoglaló – my-ai.hu', 'Online időpontfoglaló gumiszervizeknek, nálunk üzemeltetve 29 990 Ft + ÁFA beállítás és 2 990 Ft + ÁFA / hó, vagy önálló változat a saját tárhelyre egyszeri 29 990 Ft + ÁFA: az ügyfél pár koppintással foglal, csak a szabad időpontok választhatók, email visszaigazolás, admin felület. Saját arculattal, telefonon is.', 'appok');
+page_start('Gumiszerviz időpontfoglaló – my-ai.hu', 'Online időpontfoglaló gumiszervizeknek, nálunk üzemeltetve 29 990 Ft + ÁFA beállítás és 2 990 Ft + ÁFA / hó, vagy önálló változat a saját tárhelyre egyszeri 29 990 Ft + ÁFA: az ügyfél pár koppintással foglal, csak a szabad időpontok választhatók, email visszaigazolás, admin felület. Saját arculattal, telefonon is.', 'termekek');
 app_hero('gumiszerviz', '29 990 Ft + ÁFA · havidíjjal nálunk, vagy a saját tárhelyedre · gumiszervizeknek',
     'Az ügyfél pár koppintással foglal gumicserére, centírozásra vagy defektjavításra, te pedig egy helyen látsz mindent.',
     [[SITE['demoUrl'], 'Élő demó megnyitása →'], ['#arak', 'Árak és változatok']]);

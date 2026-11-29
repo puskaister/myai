@@ -5,6 +5,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__, 2) . '/_inc/layout.php';
+require dirname(__DIR__, 2) . '/_inc/kiber-nav.php';
 require dirname(__DIR__, 2) . '/_inc/kiber-questions.php';
 
 $v = fn (string $f) => $f . '?v=' . @filemtime(dirname(__DIR__) . '/assets/' . basename($f));
@@ -16,6 +17,7 @@ page_start(
 );
 ?>
   <link rel="stylesheet" href="<?= e($v('/kiberbiztonsag/assets/kiber.css')) ?>">
+<?php kiber_subnav('gyorsellenorzes'); ?>
 
   <section class="page-head">
     <div class="wrap">

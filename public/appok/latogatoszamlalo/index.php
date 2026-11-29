@@ -8,7 +8,7 @@ require dirname(__DIR__, 2) . '/_inc/layout.php';
 
 $dl = download_info('latogatoszamlalo');
 
-page_start('Látogatószámláló – ingyenes letöltés – my-ai.hu', 'Saját webstatisztika a weboldaladra: látogatók, eltöltött idő, kattintások, böngészők — külső szolgáltatás nélkül, a saját tárhelyeden. Ingyenesen letölthető.', 'appok');
+page_start('Látogatószámláló – ingyenes letöltés – my-ai.hu', 'Saját webstatisztika a weboldaladra: látogatók, eltöltött idő, kattintások, böngészők — külső szolgáltatás nélkül, a saját tárhelyeden. Ingyenesen letölthető.', 'ingyenes');
 app_hero('latogatoszamlalo', 'Ingyenesen letölthető',
     'Lásd, hányan jönnek, honnan érkeznek, mennyi időt töltenek az oldaladon és mire kattintanak — külső szolgáltatás nélkül, minden adat a saját tárhelyeden marad.',
     $dl['size'] !== '' ? [[$dl['url'], $dl['button']], ['#telepites', 'Telepítés']] : [['#telepites', 'Telepítés']]);

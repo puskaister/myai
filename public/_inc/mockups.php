@@ -164,3 +164,57 @@ function mockup_gumiszerviz(): void { ?>
 <img src="/assets/gumiszerviz.jpg" width="1200" height="669" alt="" loading="lazy"
   style="display:block;width:100%;max-width:620px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 24px 50px -24px rgba(4,12,20,.6)">
 <?php }
+
+// Kiberbiztonsági gyorsellenőrzés: pontszám-mérő és néhány tétel.
+function mockup_kiber(): void { ?>
+<div aria-hidden="true">
+  <div class="browser">
+    <div class="browser-bar"><i></i><i></i><i></i><span>my-ai.hu/kiberbiztonsag/gyorsellenorzes</span></div>
+    <div class="dash-top">Kiberbiztonsági gyorsellenőrzés<small>cegem.hu</small></div>
+    <div class="dash-body" style="grid-template-columns:150px 1fr;align-items:center">
+      <div style="width:130px;height:130px;border-radius:50%;background:conic-gradient(#d97706 62%,#e5e7eb 0);display:grid;place-items:center;margin:auto">
+        <div style="width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;line-height:1.1"><span><b style="font-size:2rem">62</b><br><small style="color:#6b7280">/ 100</small></span></div>
+      </div>
+      <div style="display:grid;gap:7px;font-size:.72rem">
+        <p style="margin:0;display:flex;gap:7px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:#dc2626;flex:none"></i>Nincs DMARC-rekord</p>
+        <p style="margin:0;display:flex;gap:7px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:#dc2626;flex:none"></i>Nincs kétlépcsős azonosítás</p>
+        <p style="margin:0;display:flex;gap:7px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:#d97706;flex:none"></i>A mentést nem próbálták vissza</p>
+        <p style="margin:0;display:flex;gap:7px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:#16a34a;flex:none"></i>Érvényes HTTPS-tanúsítvány</p>
+        <p style="margin:0;display:flex;gap:7px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:#16a34a;flex:none"></i>SPF rendben</p>
+      </div>
+    </div>
+  </div>
+</div>
+<?php }
+
+// Heti domain-figyelés: egy figyelmeztető levél.
+function mockup_figyeles(): void { ?>
+<div aria-hidden="true">
+  <div class="browser">
+    <div class="browser-bar"><i></i><i></i><i></i><span>Beérkezett levelek</span></div>
+    <div class="dash-top">Figyelem: változás a(z) cegem.hu beállításaiban<small>my-ai.hu domain-figyelés · hétfő 7:15</small></div>
+    <div class="dash-body" style="font-size:.74rem;gap:8px">
+      <p style="margin:0;color:#6b7280">A heti ellenőrzés változást talált:</p>
+      <p style="margin:0;display:flex;gap:7px"><i style="width:9px;height:9px;border-radius:50%;background:#d97706;flex:none;margin-top:4px"></i>HTTPS-tanúsítvány: még 14 napig érvényes</p>
+      <p style="margin:0;display:flex;gap:7px"><i style="width:9px;height:9px;border-radius:50%;background:#dc2626;flex:none;margin-top:4px"></i>Megváltozott a DMARC-rekord. Ha nem ti változtattátok, nézzétek meg!</p>
+      <p style="margin:0;display:flex;gap:7px"><i style="width:9px;height:9px;border-radius:50%;background:#16a34a;flex:none;margin-top:4px"></i>SPF, DKIM, MX: nem változott</p>
+      <p style="margin:4px 0 0;background:#eef0ff;color:#3730a3;border-radius:8px;padding:7px 9px">Teendők lépésenként · Segítség kell? Válaszolj erre a levélre.</p>
+    </div>
+  </div>
+</div>
+<?php }
+
+// Kiberbiztonsági beállítás: kipipált teendőlista.
+function mockup_kiberbeallitas(): void { ?>
+<div aria-hidden="true">
+  <div class="browser">
+    <div class="browser-bar"><i></i><i></i><i></i><span>Teendőlista · cegem.hu</span></div>
+    <div class="dash-top">Elvégezve: 5 / 5<small>Beállítottuk helyetted</small></div>
+    <div class="dash-body" style="font-size:.76rem;gap:8px">
+      <?php foreach (['SPF-, DKIM- és DMARC-rekord', 'DMARC szigorítás (p=quarantine)', 'Kétlépcsős azonosítás minden fiókon', 'Automatikus mentés + visszaállítási próba', 'Frissítések bekapcsolva'] as $t): ?>
+      <p style="margin:0;display:flex;gap:8px;align-items:center;background:#fff;border-radius:8px;padding:7px 9px"><b style="width:16px;height:16px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:.6rem;flex:none">✓</b><?= $t ?></p>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</div>
+<?php }
