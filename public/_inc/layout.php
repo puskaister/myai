@@ -38,6 +38,28 @@ const SITE = [
     'demoUrl' => '/foglalas/',
 ];
 
+// Strukturált adatok (schema.org, JSON-LD) a keresőknek: a cég (a főoldalon) és morzsamenü.
+function site_schema(): array {
+    return [
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => 'my-ai.hu – Immobilis Partners Kft.',
+        'url' => 'https://my-ai.hu/',
+        'email' => SITE['email'],
+        'telephone' => SITE['phone'],
+        'foundingDate' => '1999',
+        'sameAs' => [SITE['linkedin']],
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Molnár utca 65/b', 'postalCode' => '1238', 'addressLocality' => 'Budapest', 'addressCountry' => 'HU'],
+    ];
+}
+
+// $items: [[név, útvonal], …] a főoldal után; az utolsó az aktuális oldal.
+function breadcrumb_schema(array $items): array {
+    $list = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Főoldal', 'item' => 'https://my-ai.hu/']];
+    foreach ($items as $i => [$name, $path]) $list[] = ['@type' => 'ListItem', 'position' => $i + 2, 'name' => $name, 'item' => 'https://my-ai.hu' . $path];
+    return ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list];
+}
+
 function e(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
@@ -72,7 +94,23 @@ function page_start(string $title, string $description, string $active = '', arr
 <link rel="canonical" href="<?= e(canonical_url()) ?>">
 <meta property="og:title" content="<?= e($og['title'] ?? $title) ?>">
 <meta property="og:description" content="<?= e($og['description'] ?? $description) ?>">
-<meta property="og:type" content="website">
+<meta property="og:type" content="<?= e($og['type'] ?? 'website') ?>">
+<meta property="og:url" content="<?= e(canonical_url()) ?>">
+<meta property="og:site_name" content="my-ai.hu">
+<meta property="og:locale" content="hu_HU">
+<?php if (!empty($og['image'])): ?><meta property="og:image" content="<?= e($og['image']) ?>">
+<?php endif; ?>
+<meta name="twitter:card" content="summary">
+<?php if (!empty($og['published'])): ?><meta property="article:published_time" content="<?= e($og['published']) ?>">
+<meta property="article:modified_time" content="<?= e($og['modified'] ?? $og['published']) ?>">
+<?php endif; ?>
+<?php if (!empty($og['rss'])): ?><link rel="alternate" type="application/rss+xml" title="my-ai.hu kiberbiztonsági blog" href="https://my-ai.hu/kiberbiztonsag/blog/rss.php">
+<?php endif; ?>
+<?php if (!empty($og['noindex'])): ?><meta name="robots" content="noindex">
+<?php endif; ?>
+<?php foreach (array_merge($active === '' && canonical_url() === 'https://my-ai.hu/' ? [site_schema()] : [], $og['jsonld'] ?? []) as $ld): ?>
+<script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?php endforeach; ?>
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Crect x='20' y='10' width='24' height='44' rx='6' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='32' cy='46' r='2.5' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="<?= e($css) ?>">

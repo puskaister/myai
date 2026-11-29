@@ -6,16 +6,16 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/_inc/layout.php';
 require dirname(__DIR__) . '/_inc/kiber-nav.php';
+require dirname(__DIR__) . '/_inc/kiber-blog.php';
 
 $css = '/kiberbiztonsag/assets/kiber.css?v=' . @filemtime(__DIR__ . '/assets/kiber.css');
 $mail = fn (string $subject) => 'mailto:' . SITE['email'] . '?subject=' . rawurlencode($subject);
 
 page_start(
-    'Kiberbiztonság kiscégeknek – ingyenes gyorsellenőrzés | my-ai.hu',
-    'Védd meg a vállalkozásodat az adathalászattól, a hamis számláktól és a zsarolóvírustól, informatikus nélkül is. Ingyenes 10 perces gyorsellenőrzés pontszámmal és teendőlistával.',
+    'Kiberbiztonság kiscégeknek | my-ai.hu',
+    'Védd meg a vállalkozásodat az adathalászattól, a hamis számláktól és a zsarolóvírustól, informatikus nélkül is. Ingyenes 10 perces gyorsellenőrzés.',
     'kiberbiztonsag',
-    ['title' => 'Mennyire védett a vállalkozásod? – ingyenes gyorsellenőrzés', 'description' => '15 kérdés és a céges domain automatikus vizsgálata. Az eredmény egy pontszám és egy egyszerű teendőlista.']
-);
+    ['title' => 'Mennyire védett a vállalkozásod? – ingyenes gyorsellenőrzés', 'description' => '15 kérdés és a céges domain automatikus vizsgálata. Az eredmény egy pontszám és egy egyszerű teendőlista.', 'jsonld' => [breadcrumb_schema([['Kiberbiztonság', '/kiberbiztonsag/']])]]);
 ?>
   <link rel="stylesheet" href="<?= e($css) ?>">
 <?php kiber_subnav('attekintes'); ?>
@@ -173,6 +173,18 @@ page_start(
     </div>
   </section>
 
+<?php $latest = array_slice(blog_published(), 0, 3); if ($latest): ?>
+  <section class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Legfrissebb cikkek</h2>
+        <p>gyakorlati tanácsok, hetente kétszer</p>
+        <a href="/kiberbiztonsag/blog/">Összes cikk →</a>
+      </div>
+<?php blog_cards($latest); ?>
+    </div>
+  </section>
+<?php endif; ?>
 <?php contact_section('Kérdésed van a kiberbiztonságról?', 'Írj vagy hívj: átnézzük veled a gyorsellenőrzés eredményét, és megmondjuk, mivel érdemes kezdeni.'); ?>
 <?php
 page_end();

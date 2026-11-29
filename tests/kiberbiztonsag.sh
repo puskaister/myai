@@ -71,6 +71,60 @@ codes=""
 for i in $(seq 1 13); do codes="$codes $(curl -s -o /dev/null -w '%{http_code}' --max-time 90 "$BASE/kiberbiztonsag/api/domain.php?d=nemletezo-$i-teszt-8f3k2.hu")"; done
 check "15 vizsgálat után 429 (kapott: $codes)" '[ "$(tr " " "\n" <<<"$codes" | grep -c 200)" = 12 ] && [ "${codes##* }" = 429 ]'
 
+echo "== Keresőoptimalizálás (cím, leírás, canonical, h1, Open Graph, JSON-LD)"
+seo_check() {  # $1 = útvonal
+  python3 - "$1" "$BASE" <<'PY'
+import sys, re, json, urllib.request
+path, base = sys.argv[1], sys.argv[2]
+html = urllib.request.urlopen(base + path).read().decode('utf-8')
+err = []
+t = re.search(r'<title>(.*?)</title>', html, re.S); t = t.group(1).strip() if t else ''
+d = re.search(r'<meta name="description" content="([^"]*)"', html); d = d.group(1) if d else ''
+import html as H
+t, d = H.unescape(t), H.unescape(d)
+if not 10 <= len(t) <= 60: err.append(f'cím {len(t)} karakter (10–60 kell): {t}')
+if not 50 <= len(d) <= 160: err.append(f'leírás {len(d)} karakter (50–160 kell)')
+if f'<link rel="canonical" href="https://my-ai.hu{path}">' not in html: err.append('hiányzó/hibás canonical')
+if f'<meta property="og:url" content="https://my-ai.hu{path}">' not in html: err.append('hiányzó og:url')
+if len(re.findall(r'<h1[\s>]', html)) != 1: err.append(f'{len(re.findall(r"<h1[\s>]", html))} db h1 (1 kell)')
+if 'name="robots" content="noindex"' in html: err.append('noindex egy nyilvános oldalon')
+for ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+    try: json.loads(ld)
+    except Exception as e: err.append(f'hibás JSON-LD: {e}')
+print('; '.join(err))
+sys.exit(1 if err else 0)
+PY
+}
+for u in / /termekek/ /ingyenes/ /fejlesztes/ /rolunk/ /kiberbiztonsag/ /kiberbiztonsag/gyorsellenorzes/ /kiberbiztonsag/domain-figyeles/ /kiberbiztonsag/blog/ \
+         /appok/gumiszerviz/ /appok/szepsegszalon/ /appok/onallo-idopontfoglalo/ /appok/tanithato-chatbot/ /appok/evfordulok/ /appok/bevasarlolista/ /appok/latogatoszamlalo/; do
+  out=$(seo_check "$u"); check "$u keresőoptimalizált ${out:+($out)}" '[ -z "$out" ]'
+done
+check "főoldal: Organization JSON-LD" 'curl -s "$BASE/" | grep -q "\"@type\":\"Organization\""'
+check "termékoldal: BreadcrumbList JSON-LD" 'curl -s "$BASE/appok/gumiszerviz/" | grep -q "\"@type\":\"BreadcrumbList\""'
+
+echo "== Blog (időzített cikkek)"
+check "minden cikkfájlhoz van oldal, és fordítva" '[ "$(ls public/_inc/kiber-blog/ | sed "s/\.php$//" | sort)" = "$(cd public/kiberbiztonsag/blog && ls -d */ | tr -d / | sort)" ]'
+PUB=$(php -r 'require "public/_inc/kiber-blog.php"; foreach (blog_all() as $p) echo $p["slug"], " ", $p["published"] ? 1 : 0, "\n";')
+check "legalább egy cikk már megjelent" 'grep -q " 1$" <<<"$PUB"'
+B=$(curl -s "$BASE/kiberbiztonsag/blog/")
+while read -r slug pub; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/kiberbiztonsag/blog/$slug/")
+  if [ "$pub" = 1 ]; then
+    check "megjelent cikk: /$slug/ (200, listában, keresőoptimalizált)" '[ "$code" = 200 ] && grep -q "href=\"/kiberbiztonsag/blog/$slug/\"" <<<"$B" && [ -z "$(seo_check "/kiberbiztonsag/blog/$slug/")" ]'
+  else
+    check "időzített cikk: /$slug/ még 404, nincs a listában" '[ "$code" = 404 ] && ! grep -q "blog/$slug/" <<<"$B" && ! curl -s "$BASE/kiberbiztonsag/blog/sitemap.php" | grep -q "$slug"'
+  fi
+done <<<"$PUB"
+FIRST=$(grep " 1$" <<<"$PUB" | tail -1 | cut -d" " -f1)
+P=$(curl -s "$BASE/kiberbiztonsag/blog/$FIRST/")
+check "cikk: BlogPosting + morzsamenü, og:type article, megjelenési idő" 'grep -q "\"@type\":\"BlogPosting\"" <<<"$P" && grep -q "\"@type\":\"BreadcrumbList\"" <<<"$P" && grep -q "property=\"og:type\" content=\"article\"" <<<"$P" && grep -q "article:published_time" <<<"$P"'
+check "cikk: belső linkek a gyorsellenőrzésre, nincs PHP-hiba" 'grep -q "href=\"/kiberbiztonsag/gyorsellenorzes/\"" <<<"$P" && ! grep -qiE "fatal error|warning:|notice:" <<<"$P"'
+check "cikkekben csak korábbi cikkre mutató link van" '( for f in public/_inc/kiber-blog/*.php; do me=$(basename $f .php); for l in $(grep -o "/kiberbiztonsag/blog/[a-z0-9-]*/" $f | cut -d/ -f4 | sort -u); do [ "$(php -r "require \"public/_inc/kiber-blog.php\"; \$a=blog_all(); echo \$a[\"$l\"][\"at\"] <= \$a[\"$me\"][\"at\"] ? 1 : 0;")" = 1 ] || { echo "  $me → $l (később jelenik meg)"; exit 1; }; done; done )'
+check "ismeretlen cikk → 404, noindex" 'P=$(curl -s -w "\n%{http_code}" "$BASE/kiberbiztonsag/blog/nincs-ilyen/"); [ "$(status "$P")" = 404 ] && grep -q "noindex" <<<"$P"'
+check "RSS: érvényes XML, benne a megjelent cikk" 'curl -s "$BASE/kiberbiztonsag/blog/rss.php" | python3 -c "import sys,xml.dom.minidom as m; d=m.parseString(sys.stdin.buffer.read()); sys.exit(0 if d.getElementsByTagName(\"item\") else 1)" && curl -s "$BASE/kiberbiztonsag/blog/rss.php" | grep -q "blog/$FIRST/"'
+check "blog oldaltérkép: érvényes XML, a robots.txt hivatkozik rá" 'curl -s "$BASE/kiberbiztonsag/blog/sitemap.php" | python3 -c "import sys,xml.dom.minidom as m; m.parseString(sys.stdin.buffer.read())" && curl -s "$BASE/kiberbiztonsag/blog/sitemap.php" | grep -q "blog/$FIRST/" && grep -q "^Sitemap: https://my-ai.hu/kiberbiztonsag/blog/sitemap.php" public/robots.txt'
+check "kiberbiztonsági főoldal: legfrissebb cikkek, belső menüben Blog" 'P=$(curl -s "$BASE/kiberbiztonsag/"); grep -q "Legfrissebb cikkek" <<<"$P" && grep -q "href=\"/kiberbiztonsag/blog/\"" <<<"$P"'
+
 # ---------------------------------------------------------------------------
 # Teendőlista e-mailben, érdeklődők, hírlevél, admin (MySQL + naplófájlba írt levelek)
 if [ -n "${MAIL_LOG:-}" ] && [ -n "${DB_PASS:-}" ]; then

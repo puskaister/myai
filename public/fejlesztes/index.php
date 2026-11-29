@@ -6,11 +6,10 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/_inc/layout.php';
 
 page_start(
-    'Egyedi fejlesztés – weboldalak, appok, üzleti rendszerek | my-ai.hu',
-    'Egyedi webes és alkalmazásfejlesztés rövid határidővel. A vállalkozásodra szabott weboldalak, appok és üzleti rendszerek, amelyek telefonon és weben is működnek, App Store nélkül.',
+    'Egyedi weboldal- és appfejlesztés | my-ai.hu',
+    'Egyedi weboldalak, appok és üzleti rendszerek rövid határidővel, a vállalkozásodra szabva. Telefonon és weben is működnek, App Store nélkül.',
     'fejlesztes',
-    ['title' => 'Egyedi fejlesztés – my-ai.hu', 'description' => 'Egyedi weboldalak, appok és üzleti rendszerek rövid határidővel, telefonon és weben, a vállalkozásod arculatával.']
-);
+    ['title' => 'Egyedi fejlesztés – my-ai.hu', 'description' => 'Egyedi weboldalak, appok és üzleti rendszerek rövid határidővel, telefonon és weben, a vállalkozásod arculatával.', 'jsonld' => [breadcrumb_schema([['Egyedi fejlesztés', '/fejlesztes/']])]]);
 ?>
   <section class="hero">
     <div class="wrap">

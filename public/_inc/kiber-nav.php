@@ -1,6 +1,6 @@
 <?php
 // A kiberbiztonsági oldalak belső menüje (a fő menü alatt): Áttekintés · Gyorsellenőrzés ·
-// Domain-figyelés · Beállítjuk helyetted. Stílus: kiberbiztonsag/assets/kiber.css (.kb-subnav).
+// Domain-figyelés · Beállítjuk helyetted · Blog. Stílus: kiberbiztonsag/assets/kiber.css (.kb-subnav).
 declare(strict_types=1);
 
 function kiber_subnav(string $active): void {
@@ -9,6 +9,7 @@ function kiber_subnav(string $active): void {
         'gyorsellenorzes' => ['/kiberbiztonsag/gyorsellenorzes/', 'Gyorsellenőrzés', true],
         'domain-figyeles' => ['/kiberbiztonsag/domain-figyeles/', 'Domain-figyelés', true],
         'szolgaltatas'    => ['/kiberbiztonsag/#szolgaltatas', 'Beállítjuk helyetted', false],
+        'blog'            => ['/kiberbiztonsag/blog/', 'Blog', false],
     ]; ?>
   <nav class="kb-subnav" aria-label="Kiberbiztonság">
     <div class="wrap">

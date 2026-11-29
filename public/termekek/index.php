@@ -5,7 +5,7 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/_inc/layout.php';
 $free = array_filter(APPS, fn ($a) => $a['tier'] === 'free');
 $paid = array_filter(APPS, fn ($a) => $a['tier'] === 'paid');
-page_start('Termékeink – időpontfoglaló, chatbot, kiberbiztonság | my-ai.hu', 'Kész megoldások vállalkozásoknak a te arculatoddal: időpontfoglaló, tanítható chatbot, Followup, kiberbiztonsági beállítás. Mellettük ingyenes eszközök.', 'termekek');
+page_start('Termékeink vállalkozásoknak | my-ai.hu', 'Kész megoldások vállalkozásoknak a te arculatoddal: időpontfoglaló, tanítható chatbot, Followup, kiberbiztonsági beállítás. Mellettük ingyenes eszközök.', 'termekek', ['jsonld' => [breadcrumb_schema([['Termékeink', '/termekek/']])]]);
 ?>
   <section class="page-head">
     <div class="wrap">

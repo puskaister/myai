@@ -11,9 +11,16 @@ require dirname(__DIR__, 2) . '/_inc/kiber-questions.php';
 $v = fn (string $f) => $f . '?v=' . @filemtime(dirname(__DIR__) . '/assets/' . basename($f));
 
 page_start(
-    'Ingyenes kiberbiztonsági gyorsellenőrzés kiscégeknek – my-ai.hu',
-    '10 perces ingyenes ellenőrzés: 15 kérdés és a céges domain automatikus vizsgálata (SPF, DKIM, DMARC, HTTPS). Az eredmény egy pontszám és egy fontossági sorrendbe tett teendőlista.',
-    'kiberbiztonsag'
+    'Ingyenes kiberbiztonsági gyorsellenőrzés | my-ai.hu',
+    '10 perces ingyenes ellenőrzés: 15 kérdés és a céges domain vizsgálata (SPF, DKIM, DMARC, HTTPS). Pontszám azonnal, teendőlista e-mailben.',
+    'kiberbiztonsag',
+    ['jsonld' => [
+        breadcrumb_schema([['Kiberbiztonság', '/kiberbiztonsag/'], ['Gyorsellenőrzés', '/kiberbiztonsag/gyorsellenorzes/']]),
+        ['@context' => 'https://schema.org', '@type' => 'WebApplication', 'name' => 'Kiberbiztonsági gyorsellenőrzés', 'url' => 'https://my-ai.hu/kiberbiztonsag/gyorsellenorzes/',
+         'applicationCategory' => 'SecurityApplication', 'operatingSystem' => 'Web', 'inLanguage' => 'hu',
+         'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'HUF'],
+         'provider' => ['@type' => 'Organization', 'name' => 'my-ai.hu', 'url' => 'https://my-ai.hu/']],
+    ]]
 );
 ?>
   <link rel="stylesheet" href="<?= e($v('/kiberbiztonsag/assets/kiber.css')) ?>">

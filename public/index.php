@@ -9,7 +9,7 @@ require __DIR__ . '/_inc/layout.php';
 
 page_start(
     'my-ai.hu – Appok és kiberbiztonság kisvállalkozásoknak',
-    'Kész appok a vállalkozásod arculatával (időpontfoglaló, tanítható chatbot, Followup), ingyenes eszközök és ingyenes kiberbiztonsági gyorsellenőrzés. Telefonon és weben, informatikus nélkül is.',
+    'Kész appok a vállalkozásod arculatával, ingyenes eszközök és ingyenes kiberbiztonsági gyorsellenőrzés. Telefonon és weben, informatikus nélkül is.',
     '',
     ['title' => 'my-ai.hu – Appok és kiberbiztonság kisvállalkozásoknak', 'description' => 'Kész appok, ingyenes eszközök és kiberbiztonsági gyorsellenőrzés kisvállalkozásoknak.']
 );

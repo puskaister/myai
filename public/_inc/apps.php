@@ -129,7 +129,9 @@ function apps_grid(?string $tier = null, ?array $only = null): void {
 
 // A részletes oldalak fejléce: cím, bevezető, gombok, makett.
 function app_hero(string $slug, string $eyebrow, string $lead, array $buttons): void {
-    $app = APPS[$slug]; ?>
+    $app = APPS[$slug];
+    $crumb = $app['tier'] === 'free' ? ['Ingyenes', '/ingyenes/'] : ['Termékeink', '/termekek/']; ?>
+  <script type="application/ld+json"><?= json_encode(breadcrumb_schema([$crumb, [$app['name'], "/appok/$slug/"]]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
   <section class="app-hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Morzsamenü"><?= $app['tier'] === 'free' ? '<a href="/ingyenes/">Ingyenes</a>' : '<a href="/termekek/">Termékeink</a>' ?> <span aria-hidden="true">›</span> <?= e($app['name']) ?></nav>

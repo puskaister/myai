@@ -9,10 +9,9 @@ require dirname(__DIR__, 2) . '/_inc/kiber-nav.php';
 
 $css = '/kiberbiztonsag/assets/kiber.css?v=' . @filemtime(dirname(__DIR__) . '/assets/kiber.css');
 page_start(
-    'Ingyenes heti domain-figyelés – SPF, DKIM, DMARC, tanúsítvány | my-ai.hu',
-    'Hetente újravizsgáljuk a céged domainjét, és e-mailben szólunk, ha lejár a HTTPS-tanúsítvány, vagy megváltozik, eltűnik az SPF-, DKIM-, DMARC- vagy MX-rekord. Ingyenes, bármikor leállítható.',
-    'kiberbiztonsag'
-);
+    'Ingyenes domain-figyelés: SPF, DKIM, DMARC | my-ai.hu',
+    'Hetente megvizsgáljuk a céged domainjét, és szólunk, ha lejár a tanúsítvány, vagy megváltozik az SPF-, DKIM-, DMARC- vagy MX-rekord. Ingyenes.',
+    'kiberbiztonsag', ['jsonld' => [breadcrumb_schema([['Kiberbiztonság', '/kiberbiztonsag/'], ['Domain-figyelés', '/kiberbiztonsag/domain-figyeles/']])]]);
 ?>
   <link rel="stylesheet" href="<?= e($css) ?>">
 <?php kiber_subnav('domain-figyeles'); ?>

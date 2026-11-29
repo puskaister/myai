@@ -2,7 +2,7 @@
 // Ingyenes (my-ai.hu/ingyenes/): az online kiberbiztonsági eszközök és a letölthető appok.
 declare(strict_types=1);
 require dirname(__DIR__) . '/_inc/layout.php';
-page_start('Ingyenes eszközök – kiberbiztonsági ellenőrzés, letölthető appok | my-ai.hu', 'Ingyenes kiberbiztonsági gyorsellenőrzés és heti domain-figyelés, valamint letölthető appok a saját tárhelyedre: Évfordulók, Bevásárlólista, Látogatószámláló.', 'ingyenes');
+page_start('Ingyenes eszközök kisvállalkozásoknak | my-ai.hu', 'Ingyenes kiberbiztonsági gyorsellenőrzés és heti domain-figyelés, valamint letölthető appok a saját tárhelyedre: Évfordulók, Bevásárlólista, Látogatószámláló.', 'ingyenes', ['jsonld' => [breadcrumb_schema([['Ingyenes', '/ingyenes/']])]]);
 ?>
   <section class="page-head">
     <div class="wrap">

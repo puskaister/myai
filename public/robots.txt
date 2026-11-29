@@ -88,3 +88,4 @@ User-agent: YouBot
 Disallow: /
 
 Sitemap: https://my-ai.hu/sitemap.xml
+Sitemap: https://my-ai.hu/kiberbiztonsag/blog/sitemap.php
