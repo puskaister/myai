@@ -112,7 +112,7 @@ while read -r slug pub; do
   if [ "$pub" = 1 ]; then
     check "megjelent cikk: /$slug/ (200, listában, keresőoptimalizált)" '[ "$code" = 200 ] && grep -q "href=\"/kiberbiztonsag/blog/$slug/\"" <<<"$B" && [ -z "$(seo_check "/kiberbiztonsag/blog/$slug/")" ]'
   else
-    check "időzített cikk: /$slug/ még 404, nincs a listában" '[ "$code" = 404 ] && ! grep -q "blog/$slug/" <<<"$B" && ! curl -s "$BASE/kiberbiztonsag/blog/sitemap.php" | grep -q "$slug"'
+    check "időzített cikk: /$slug/ még 404 (noindex), nincs a listában" '[ "$code" = 404 ] && curl -s "$BASE/kiberbiztonsag/blog/$slug/" | grep -q "name=\"robots\" content=\"noindex\"" && ! grep -q "blog/$slug/" <<<"$B" && ! curl -s "$BASE/kiberbiztonsag/blog/sitemap.php" | grep -q "$slug"'
   fi
 done <<<"$PUB"
 FIRST=$(grep " 1$" <<<"$PUB" | tail -1 | cut -d" " -f1)
@@ -120,7 +120,6 @@ P=$(curl -s "$BASE/kiberbiztonsag/blog/$FIRST/")
 check "cikk: BlogPosting + morzsamenü, og:type article, megjelenési idő" 'grep -q "\"@type\":\"BlogPosting\"" <<<"$P" && grep -q "\"@type\":\"BreadcrumbList\"" <<<"$P" && grep -q "property=\"og:type\" content=\"article\"" <<<"$P" && grep -q "article:published_time" <<<"$P"'
 check "cikk: belső linkek a gyorsellenőrzésre, nincs PHP-hiba" 'grep -q "href=\"/kiberbiztonsag/gyorsellenorzes/\"" <<<"$P" && ! grep -qiE "fatal error|warning:|notice:" <<<"$P"'
 check "cikkekben csak korábbi cikkre mutató link van" '( for f in public/_inc/kiber-blog/*.php; do me=$(basename $f .php); for l in $(grep -o "/kiberbiztonsag/blog/[a-z0-9-]*/" $f | cut -d/ -f4 | sort -u); do [ "$(php -r "require \"public/_inc/kiber-blog.php\"; \$a=blog_all(); echo \$a[\"$l\"][\"at\"] <= \$a[\"$me\"][\"at\"] ? 1 : 0;")" = 1 ] || { echo "  $me → $l (később jelenik meg)"; exit 1; }; done; done )'
-check "ismeretlen cikk → 404, noindex" 'P=$(curl -s -w "\n%{http_code}" "$BASE/kiberbiztonsag/blog/nincs-ilyen/"); [ "$(status "$P")" = 404 ] && grep -q "noindex" <<<"$P"'
 check "RSS: érvényes XML, benne a megjelent cikk" 'curl -s "$BASE/kiberbiztonsag/blog/rss.php" | python3 -c "import sys,xml.dom.minidom as m; d=m.parseString(sys.stdin.buffer.read()); sys.exit(0 if d.getElementsByTagName(\"item\") else 1)" && curl -s "$BASE/kiberbiztonsag/blog/rss.php" | grep -q "blog/$FIRST/"'
 check "blog oldaltérkép: érvényes XML, a robots.txt hivatkozik rá" 'curl -s "$BASE/kiberbiztonsag/blog/sitemap.php" | python3 -c "import sys,xml.dom.minidom as m; m.parseString(sys.stdin.buffer.read())" && curl -s "$BASE/kiberbiztonsag/blog/sitemap.php" | grep -q "blog/$FIRST/" && grep -q "^Sitemap: https://my-ai.hu/kiberbiztonsag/blog/sitemap.php" public/robots.txt'
 check "kiberbiztonsági főoldal: legfrissebb cikkek, belső menüben Blog" 'P=$(curl -s "$BASE/kiberbiztonsag/"); grep -q "Legfrissebb cikkek" <<<"$P" && grep -q "href=\"/kiberbiztonsag/blog/\"" <<<"$P"'
