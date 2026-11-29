@@ -113,7 +113,7 @@ page_start(
       </div>
       <div class="center" style="margin-top:32px">
         <a class="btn btn-primary" href="/kiberbiztonsag/gyorsellenorzes/">Elkezdem az ellenőrzést →</a>
-        <p class="kb-muted" style="margin-top:12px">Az eredményhez nem kell e-mail-cím. A domain-vizsgálat csak nyilvános adatokat néz.</p>
+        <p class="kb-muted" style="margin-top:12px">A pontszámot e-mail-cím nélkül, azonnal látod. A részletes teendőlistát kérésre e-mailben küldjük. A domain-vizsgálat csak nyilvános adatokat néz.</p>
       </div>
     </div>
   </section>
