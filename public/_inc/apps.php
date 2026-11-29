@@ -90,6 +90,15 @@ const APPS = [
         'for'     => 'Kisvállalkozások',
         'url'     => '/kiberbiztonsag/gyorsellenorzes/',
     ],
+    'szamla-figyelo' => [
+        'name'    => 'Hamis számla figyelő',
+        'short'   => 'Utalás előtt húzd be a számlát: jelez, ha a bankszámlaszám eltér attól, amit a partnernél korábban ellenőriztél. A számla nem hagyja el a gépedet.',
+        'badge'   => 'Ingyenes · a böngészőben fut',
+        'tier'    => 'free',
+        'mockup'  => 'mockup_szamla',
+        'for'     => 'Aki számlát fizet',
+        'url'     => '/kiberbiztonsag/szamla-figyelo/',
+    ],
     'domain-figyeles' => [
         'name'    => 'Heti domain-figyelés',
         'short'   => 'Hetente újravizsgáljuk a domaint, és szólunk, ha lejár a tanúsítvány, vagy megváltozik, eltűnik az SPF-, DKIM-, DMARC- vagy MX-rekord.',

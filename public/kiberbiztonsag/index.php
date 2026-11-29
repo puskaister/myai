@@ -148,7 +148,7 @@ page_start(
       <div class="center">
         <span class="eyebrow">Figyelés és eszközök</span>
         <h2>Folyamatos védelem</h2>
-        <p class="lead">A gyorsellenőrzés az első lépés. A domain-figyelés már működik, a másik kettőn dolgozunk. Ha érdekel valamelyik, írj, és szólunk, amikor kipróbálható.</p>
+        <p class="lead">A gyorsellenőrzés az első lépés. A domain-figyelés és a hamis számla figyelő már működik, az adathalász-tréningen dolgozunk. Ha érdekel valamelyik, írj, és szólunk, amikor kipróbálható.</p>
       </div>
       <div class="grid three">
         <div class="card">
@@ -158,10 +158,10 @@ page_start(
           <p style="margin-top:14px"><a href="/kiberbiztonsag/domain-figyeles/">Hogyan működik? →</a></p>
         </div>
         <div class="card">
-          <span class="badge">Hamarosan</span>
+          <span class="badge kb-badge-live">Ingyenes, már használható</span>
           <h3>Hamis számla figyelő</h3>
-          <p>Jelez, ha egy ismert szállító levelében vagy számláján új bankszámlaszám jelenik meg, és visszahívást javasol az utalás előtt.</p>
-          <p style="margin-top:14px"><a href="<?= e($mail('Érdekel: hamis számla figyelő')) ?>">Érdekel →</a></p>
+          <p>Utalás előtt húzd be a számlát: jelez, ha a bankszámlaszám eltér attól, amit a partnernél korábban ellenőriztél. A számla nem hagyja el a gépedet.</p>
+          <p style="margin-top:14px"><a href="/kiberbiztonsag/szamla-figyelo/">Kipróbálom →</a></p>
         </div>
         <div class="card">
           <span class="badge">Hamarosan</span>

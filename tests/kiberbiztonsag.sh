@@ -95,7 +95,7 @@ print('; '.join(err))
 sys.exit(1 if err else 0)
 PY
 }
-for u in / /termekek/ /ingyenes/ /fejlesztes/ /rolunk/ /kiberbiztonsag/ /kiberbiztonsag/gyorsellenorzes/ /kiberbiztonsag/domain-figyeles/ /kiberbiztonsag/blog/ \
+for u in / /termekek/ /ingyenes/ /fejlesztes/ /rolunk/ /kiberbiztonsag/ /kiberbiztonsag/gyorsellenorzes/ /kiberbiztonsag/domain-figyeles/ /kiberbiztonsag/szamla-figyelo/ /kiberbiztonsag/blog/ \
          /appok/gumiszerviz/ /appok/szepsegszalon/ /appok/onallo-idopontfoglalo/ /appok/tanithato-chatbot/ /appok/evfordulok/ /appok/bevasarlolista/ /appok/latogatoszamlalo/; do
   out=$(seo_check "$u"); check "$u keresőoptimalizált ${out:+($out)}" '[ -z "$out" ]'
 done

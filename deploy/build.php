@@ -83,7 +83,7 @@ copy_tree("$root/public", $dist);
 require "$root/public/_inc/apps.php";
 $pages = ['/' => '1.0', '/termekek/' => '0.9', '/ingyenes/' => '0.9'];
 foreach (APPS as $slug => $a) if (empty($a['url'])) $pages["/appok/$slug/"] = '0.8';
-$pages += ['/kiberbiztonsag/' => '0.8', '/kiberbiztonsag/gyorsellenorzes/' => '0.8', '/kiberbiztonsag/domain-figyeles/' => '0.7',
+$pages += ['/kiberbiztonsag/' => '0.8', '/kiberbiztonsag/gyorsellenorzes/' => '0.8', '/kiberbiztonsag/domain-figyeles/' => '0.7', '/kiberbiztonsag/szamla-figyelo/' => '0.8',
            '/fejlesztes/' => '0.8', '/rolunk/' => '0.5', '/aszf/' => '0.3', '/adatkezeles/' => '0.3'];
 $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
 foreach ($pages as $path => $prio) {

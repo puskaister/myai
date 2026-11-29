@@ -202,3 +202,51 @@
 .kb-related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .kb-related a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .kb-related a:hover { text-decoration: underline; }
+
+/* Hamis számla figyelő */
+.sz-layout { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 960px) { .sz-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.sz-input, .sz-result { display: grid; gap: 12px; min-width: 0; }
+.sz-input h2, .sz-result h2 { font-size: 1.2rem; }
+.sz-drop { display: grid; place-items: center; gap: 4px; text-align: center; padding: 28px 16px; border: 2px dashed var(--border); border-radius: 14px; cursor: pointer; background: var(--bg-soft); transition: border-color .15s, background .15s; }
+.sz-drop:hover, .sz-drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.sz-drop span { color: var(--muted); font-size: .9rem; }
+.sz-drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sz-or { color: var(--muted); font-size: .9rem; }
+.sz-input textarea, .sz-save input, .sz-partners-bar input, .sz-add-grid input:not([type=checkbox]) { width: 100%; font: inherit; font-size: .95rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; box-sizing: border-box; }
+.sz-input textarea { resize: vertical; min-height: 140px; font-family: ui-monospace, Menlo, monospace; font-size: .85rem; }
+.sz-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.sz-actions .btn { border: 0; cursor: pointer; font: inherit; font-weight: 650; }
+.sz-status { min-height: 1.2em; }
+.sz-verdict { border-radius: 14px; padding: 16px 18px; display: grid; gap: 4px; }
+.sz-verdict b { font-size: 1.15rem; }
+.sz-verdict.ok { background: color-mix(in srgb, var(--kb-good) 14%, var(--card)); color: var(--kb-good); }
+.sz-verdict.warn { background: color-mix(in srgb, var(--kb-mid) 14%, var(--card)); color: var(--kb-mid); }
+.sz-verdict.bad { background: color-mix(in srgb, var(--kb-bad) 14%, var(--card)); color: var(--kb-bad); }
+.sz-verdict.info { background: var(--bg-soft); }
+.sz-verdict p { color: var(--text); }
+.sz-partner { font-size: .95rem; }
+.sz-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sz-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.sz-item > div { display: grid; gap: 2px; min-width: 0; }
+.sz-item code { font-size: .95rem; overflow-wrap: anywhere; }
+.sz-item small { color: var(--muted); }
+.sz-item.ok .kb-dot { background: var(--kb-good); } .sz-item.warn .kb-dot { background: var(--kb-mid); } .sz-item.bad .kb-dot { background: var(--kb-bad); }
+.sz-item.bad b { color: var(--kb-bad); }
+.sz-steps { background: var(--bg-soft); border-radius: 12px; padding: 14px 16px; font-size: .95rem; }
+.sz-steps ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.sz-save { display: grid; gap: 10px; }
+.sz-save label, .sz-partners-bar label, .sz-add-grid label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+.sz-save .btn, .sz-add-grid .btn { border: 0; cursor: pointer; font: inherit; font-weight: 650; justify-self: start; }
+.sz-add-grid .btn-ghost { border: 1px solid var(--border); }
+.sz-partners-bar { max-width: 520px; margin-bottom: 16px; }
+.sz-table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+.sz-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.sz-table th, .sz-table td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.sz-table th { color: var(--muted); font-weight: 600; font-size: .82rem; }
+.sz-table code { overflow-wrap: anywhere; }
+.sz-table small { color: var(--muted); }
+.sz-add { margin-top: 16px; }
+.sz-add summary { cursor: pointer; font-weight: 600; }
+.sz-add-grid { display: grid; gap: 12px; margin-top: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: end; }
+.sz-io { margin: 16px 0 6px; }

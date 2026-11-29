@@ -60,8 +60,8 @@ page_start(
         <a class="card door" href="/ingyenes/">
           <span class="badge">Ingyenes</span>
           <h3>Ingyenes eszközök</h3>
-          <p>Letölthető appok a saját tárhelyedre, valamint a kiberbiztonsági gyorsellenőrzés és a heti domain-figyelés.</p>
-          <span class="door-more">5 eszköz · Megnézem →</span>
+          <p>Letölthető appok a saját tárhelyedre, valamint a kiberbiztonsági gyorsellenőrzés, a hamis számla figyelő és a heti domain-figyelés.</p>
+          <span class="door-more">6 eszköz · Megnézem →</span>
         </a>
         <a class="card door" href="/kiberbiztonsag/">
           <span class="badge">Kiberbiztonság</span>

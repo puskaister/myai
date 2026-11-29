@@ -8,7 +8,7 @@ page_start('Ingyenes eszközök kisvállalkozásoknak | my-ai.hu', 'Ingyenes kib
     <div class="wrap">
       <span class="eyebrow">Ingyenes</span>
       <h1>Ingyenes eszközök, regisztráció nélkül</h1>
-      <p class="lead">Két online kiberbiztonsági eszköz és hasznos kis appok, amiket a saját tárhelyedre letölthetsz. Azért adjuk őket ingyen, hogy kipróbáld, hogyan dolgozunk.</p>
+      <p class="lead">Három online kiberbiztonsági eszköz és hasznos kis appok, amiket a saját tárhelyedre letölthetsz. Azért adjuk őket ingyen, hogy kipróbáld, hogyan dolgozunk.</p>
     </div>
   </section>
 
@@ -18,7 +18,7 @@ page_start('Ingyenes eszközök kisvállalkozásoknak | my-ai.hu', 'Ingyenes kib
         <h2>Online, azonnal használható</h2>
         <p>kiberbiztonság kisvállalkozásoknak</p>
       </div>
-<?php apps_grid(null, ['gyorsellenorzes', 'domain-figyeles']); ?>
+<?php apps_grid(null, ['gyorsellenorzes', 'szamla-figyelo', 'domain-figyeles']); ?>
     </div>
   </section>
 

@@ -195,13 +195,13 @@ jobs:
             fi
             echo "ok $u"
           done
-          # Termékeink: 6 fizetős + 5 ingyenes kártya, két szekcióban; Ingyenes: 5 kártya
+          # Termékeink: 6 fizetős + 6 ingyenes kártya, két szekcióban; Ingyenes: 6 kártya
           P=$(curl -s http://127.0.0.1:8009/termekek/)
-          test "$(grep -c 'Tovább →' <<<"$P")" = 11 || { echo "::error::a Termékeink oldalon nem 11 kártya van"; exit 1; }
+          test "$(grep -c 'Tovább →' <<<"$P")" = 12 || { echo "::error::a Termékeink oldalon nem 12 kártya van"; exit 1; }
           grep -q 'id="vallalkozasoknak"' <<<"$P" && grep -q 'id="ingyenes"' <<<"$P" || { echo "::error::a Termékeink oldalon hiányzik a két szekció"; exit 1; }
           grep -q 'href="https://followup.hu/hu/rend.php"' <<<"$P" || { echo "::error::a Followup kártya nem a followup.hu/hu/rend.php-ra visz"; exit 1; }
           grep -q 'href="/kiberbiztonsag/#szolgaltatas"' <<<"$P" && grep -q '19 900 Ft' <<<"$P" || { echo "::error::a Termékeink oldalon nincs kiberbiztonsági beállítás kártya"; exit 1; }
-          test "$(curl -s http://127.0.0.1:8009/ingyenes/ | grep -c 'Tovább →')" = 5 || { echo "::error::az Ingyenes oldalon nem 5 kártya van"; exit 1; }
+          test "$(curl -s http://127.0.0.1:8009/ingyenes/ | grep -c 'Tovább →')" = 6 || { echo "::error::az Ingyenes oldalon nem 6 kártya van"; exit 1; }
           # menü: az új menüpontok, az aktív jelölés és a Kapcsolat gomb
           P=$(curl -s http://127.0.0.1:8009/termekek/)
           for h in /termekek/ /ingyenes/ /kiberbiztonsag/ /fejlesztes/ /rolunk/; do grep -q "href=\"$h\"" <<<"$P" || { echo "::error::a menüből hiányzik: $h"; exit 1; }; done
@@ -497,6 +497,8 @@ jobs:
         run: |
           for f in public/_inc/*.php public/kiberbiztonsag/*.php public/kiberbiztonsag/*/*.php public/adatkezeles/index.php; do php -l "$f"; done
           node --check public/kiberbiztonsag/assets/gyorsellenorzes.js
+          node --check public/kiberbiztonsag/assets/szamla-figyelo.js
+          node tests/szamla-core.test.js
 
       - name: Szerver indítása
         run: |
@@ -522,6 +524,10 @@ jobs:
           grep -q 'data-kb="ready"' dom.html || { echo "::error::a gyorsellenőrzés szkriptje nem futott le"; head -c 3000 dom.html; exit 1; }
           if grep -qE "\[object [A-Z]|>null<|>undefined<|NaN" dom.html; then echo "::error::megjelenítési hiba a gyorsellenőrzésen"; exit 1; fi
           echo "A gyorsellenőrzés oldala hibátlanul renderelődik."
+          "$CHROME" --headless=new --disable-gpu --no-sandbox --virtual-time-budget=5000 --dump-dom http://127.0.0.1:8010/kiberbiztonsag/szamla-figyelo/ > dom2.html 2>/dev/null
+          grep -q 'data-sz="ready"' dom2.html || { echo "::error::a hamis számla figyelő szkriptje nem futott le"; head -c 3000 dom2.html; exit 1; }
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8010/kiberbiztonsag/assets/vendor/pdfjs/pdf.worker.min.js)" = 200 || { echo "::error::hiányzik a pdf.js worker"; exit 1; }
+          echo "A hamis számla figyelő oldala betölt, a szkript lefut."
 
       - name: Napló (hiba esetén)
         if: failure()

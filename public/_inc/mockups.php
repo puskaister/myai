@@ -218,3 +218,19 @@ function mockup_kiberbeallitas(): void { ?>
   </div>
 </div>
 <?php }
+
+// Hamis számla figyelő: egy figyelmeztető eredmény.
+function mockup_szamla(): void { ?>
+<div aria-hidden="true">
+  <div class="browser">
+    <div class="browser-bar"><i></i><i></i><i></i><span>my-ai.hu/kiberbiztonsag/szamla-figyelo</span></div>
+    <div class="dash-top">Hamis számla figyelő<small>Minta Szállító Kft. · MSZ-2026/0457</small></div>
+    <div class="dash-body" style="font-size:.76rem;gap:8px">
+      <p style="margin:0;background:#fde8e8;color:#b91c1c;border-radius:8px;padding:9px 10px"><b style="display:block;font-size:.86rem">Ne utalj, amíg nem ellenőrizted!</b>A bankszámlaszám eltér attól, amit ennél a partnernél ismersz.</p>
+      <p style="margin:0;display:flex;gap:7px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:#dc2626;flex:none"></i><code>LT40 7330 0000 0009 8765</code>&nbsp;új, külföldi számla</p>
+      <p style="margin:0;display:flex;gap:7px;align-items:center"><i style="width:9px;height:9px;border-radius:50%;background:#16a34a;flex:none"></i>Ismert: <code>11773016-00456786</code>&nbsp;(ellenőrizve)</p>
+      <p style="margin:2px 0 0;color:#6b7280">Hívd fel a partnert egy korábbról ismert számon.</p>
+    </div>
+  </div>
+</div>
+<?php }

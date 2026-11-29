@@ -29,6 +29,10 @@ return [
   <li><strong>Az első utalás legyen kicsi.</strong> Ha egy új partnernek nagyobb összeget utalsz, egy kisebb tételt előre is küldhetsz, és telefonon visszaigazoltathatod, hogy megérkezett.</li>
 </ol>
 
+<div class="kb-tip">
+  <p><strong>Segít a figyelő is:</strong> az ingyenes <a href="/kiberbiztonsag/szamla-figyelo/">hamis számla figyelőbe</a> utalás előtt behúzhatod a számlát, és szól, ha a bankszámlaszám eltér attól, amit a partnernél korábban visszahívással ellenőriztél. A számla nem hagyja el a gépedet.</p>
+</div>
+
 <h2>Árulkodó jelek a levélben</h2>
 <p>A visszahívás a fő védelem, de ezek a jelek segítenek gyanút fogni:</p>
 <ul>
