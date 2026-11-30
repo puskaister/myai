@@ -148,6 +148,17 @@ check "mentve: kisbetűs e-mail, cég, normalizált domain, 4 válasz, hírlevé
 r=$(report "{\"email\":\"robot@example.com\",\"consent\":true,\"answers\":$ANS,\"website\":\"http://spam\"}")
 check "robotcsapda: látszólag ok, de nincs mentés" '[ "$(status "$r")" = 200 ] && [ "$(sql "SELECT COUNT(*) FROM kibertest_leads WHERE email=\"robot@example.com\"")" = 0 ]'
 check "a levél a teendőkkel megérkezett" 'grep -q "Itt a teendőlistád" "$MAIL_LOG" && grep -q "Kétlépcsős azonosítás bekapcsolása az e-mail-fiókokon" "$MAIL_LOG" && grep -q "Először derítsd ki" "$MAIL_LOG" && grep -q "Részben már megvan" "$MAIL_LOG"'
+check "HTML-változat is van: pontszám, teendők prioritásonként, gomb, leiratkozás" 'python3 - "$MAIL_LOG" <<"PY"
+import sys, re, base64
+log = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+assert "multipart/alternative" in log, "nincs multipart"
+m = re.search(r"Content-Type: text/html; charset=UTF-8\r?\nContent-Transfer-Encoding: base64\r?\n\r?\n(.*?)\r?\n--", log, re.S)
+assert m, "nincs HTML-rész"
+h = base64.b64decode("".join(m.group(1).split())).decode("utf-8")
+for need in ["A teendőlistád", "Teszt Kft.", "/ 100", "Azonnal · ", "Kétlépcsős azonosítás bekapcsolása az e-mail-fiókokon", "Először derítsd ki", "A domain vizsgálata · my-ai.hu", "Domain-figyelés indítása" if "figyeles/?a=megerosites" in log else "A teendőlistád", "Leiratkozás vagy az adataid törlése", "kiberbiztonsag/hirlevel/?a=megerosites"]:
+    assert need in h, "hiányzik a HTML-ből: " + need
+assert "<script" not in h.lower()
+PY'
 check "a „rendben” válasz nem teendő" '! grep -q "Szabály: új bankszámlaszámot" "$MAIL_LOG"'
 check "a domain-eredmény is a levélben (gyorsítótárból)" 'grep -q "Domain (my-ai.hu)" "$MAIL_LOG"'
 check "megerősítő és leiratkozó link a levélben" 'grep -q "/kiberbiztonsag/hirlevel/?a=megerosites&t=" "$MAIL_LOG" && grep -q "/kiberbiztonsag/hirlevel/?a=leiratkozas&t=" "$MAIL_LOG"'

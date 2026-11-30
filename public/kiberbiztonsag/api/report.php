@@ -78,7 +78,8 @@ try {
     $body = kiber_report_text($ev, $domain, $company, $base . '?a=leiratkozas&t=' . $token, $newsletter ? $base . '?a=megerosites&t=' . $token : null, $monitorUrl, $monitorActive);
     $subject = 'Kiberbiztonsági teendőlistád' . ($ev['score'] !== null ? ' – ' . $ev['score'] . '/100' : '');
     $notify = (string) (kiber_config()['notify'] ?? 'info@my-ai.hu');
-    $ok = kiber_mail($email, $subject, $body, $notify);
+    $html = kiber_report_html($ev, $domain, $company, $base . '?a=leiratkozas&t=' . $token, $newsletter ? $base . '?a=megerosites&t=' . $token : null, $monitorUrl, $monitorActive);
+    $ok = kiber_mail($email, $subject, $body, $notify, $html);
     kiber_q("UPDATE {leads} SET mail_ok = ? WHERE id = ?", [$ok ? 1 : 0, $id])->close();
 
     // Értesítés nekünk az új érdeklődőről (válasz gombbal közvetlenül neki lehet írni).

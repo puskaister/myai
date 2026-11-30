@@ -272,16 +272,131 @@ function kiber_report_text(array $ev, ?array $domain, string $company, string $u
 
 const SITE_PHONE_EMAIL = ['email' => 'info@my-ai.hu', 'phone' => '+36 30 584 5937'];
 
+// A teendőlista HTML-levélként: levelezőbarát (táblázatos elrendezés, beágyazott stílusok, 600 px széles),
+// a szöveges változattal azonos tartalommal (kiber_report_text). Színek: azonnal piros, 30 napon belül
+// borostyán, később szürke; a pontszám színe a szinttől függ.
+function kiber_report_html(array $ev, ?array $domain, string $company, string $unsubUrl, ?string $confirmUrl, ?string $monitorUrl = null, bool $monitorActive = false): string {
+    $h = fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
+    $site = SITE_PHONE_EMAIL;
+    $font = "font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
+    $score = $ev['score'];
+    $scoreColor = $score === null ? '#64748b' : ($score >= 75 ? '#15803d' : ($score >= 50 ? '#b45309' : '#dc2626'));
+    $prio = ['now' => ['Azonnal', '#dc2626', '#fef2f2'], 'soon' => ['30 napon belül', '#b45309', '#fffbeb'], 'later' => ['Később', '#475569', '#f1f5f9']];
+    $counts = ['now' => 0, 'soon' => 0, 'later' => 0];
+    foreach ($ev['todos'] as $t) $counts[$t['prio']]++;
+    $btn = fn ($url, $label, $bg = '#4f46e5') => '<a href="' . $h($url) . '" style="display:inline-block;background:' . $bg . ';color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px;' . $font . '">' . $h($label) . '</a>';
+
+    $o = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Kiberbiztonsági teendőlista</title></head>';
+    $o .= '<body style="margin:0;padding:0;background:#f1f3f8;' . $font . 'color:#0f172a;">';
+    $o .= '<div style="display:none;max-height:0;overflow:hidden;">' . $h(($score ?? '–') . '/100 · ' . count($ev['todos']) . ' teendő, ebből ' . $counts['now'] . ' azonnali') . '</div>';
+    $o .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f3f8;"><tr><td align="center" style="padding:24px 12px;">';
+    $o .= '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;">';
+
+    // fejléc + pontszám
+    $o .= '<tr><td style="background:#0f172a;padding:24px 28px;color:#ffffff;">'
+        . '<div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#a5b4fc;font-weight:700;">my-ai.hu · Kiberbiztonsági gyorsellenőrzés</div>'
+        . '<div style="font-size:24px;font-weight:800;margin-top:6px;">A teendőlistád' . ($company !== '' ? ': ' . $h($company) : '') . '</div></td></tr>';
+    $o .= '<tr><td style="padding:24px 28px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+        . '<td width="120" valign="middle" style="width:120px;"><div style="width:104px;height:104px;border-radius:52px;border:8px solid ' . $scoreColor . ';text-align:center;box-sizing:border-box;">'
+        . '<div style="font-size:34px;font-weight:800;line-height:1;padding-top:22px;color:' . $scoreColor . ';">' . $h($score ?? '–') . '</div><div style="font-size:12px;color:#64748b;">/ 100</div></div></td>'
+        . '<td valign="middle" style="padding-left:12px;"><div style="font-size:18px;font-weight:800;color:' . $scoreColor . ';">' . $h(kiber_level($score)) . '</div>'
+        . '<div style="font-size:14px;color:#475569;margin-top:6px;line-height:1.5;">Kérdőív: <b>' . $h($ev['q_score'] ?? '–') . '/100</b> (' . (int) $ev['answered'] . '/' . count(KIBER_QUESTIONS) . ' kérdés)'
+        . ($domain ? '<br>Domain (' . $h($domain['domain']) . '): <b>' . $h($domain['score']) . '/100</b>' : '') . '</div></td></tr></table></td></tr>';
+
+    // teendők száma
+    $o .= '<tr><td style="padding:12px 28px 4px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>';
+    foreach ($prio as $k => [$label, $c, $bg]) {
+        $o .= '<td width="33%" style="padding:4px;"><div style="background:' . $bg . ';border-radius:10px;padding:10px 12px;text-align:center;">'
+            . '<div style="font-size:24px;font-weight:800;color:' . $c . ';">' . $counts[$k] . '</div><div style="font-size:12px;color:#475569;font-weight:600;">' . $h($label) . '</div></div></td>';
+    }
+    $o .= '</tr></table></td></tr>';
+
+    // teendők prioritásonként
+    if (!$ev['todos']) {
+        $o .= '<tr><td style="padding:16px 28px;font-size:16px;">A megadott válaszok alapján nincs teendő. Szép munka!</td></tr>';
+    }
+    foreach ($prio as $k => [$label, $c, $bg]) {
+        $group = array_values(array_filter($ev['todos'], fn ($t) => $t['prio'] === $k));
+        if (!$group) continue;
+        $o .= '<tr><td style="padding:20px 28px 4px;"><div style="font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:' . $c . ';border-bottom:2px solid ' . $c . ';padding-bottom:6px;">'
+            . $h($label) . ' · ' . count($group) . ' teendő</div></td></tr>';
+        foreach ($group as $i => $t) {
+            $steps = '';
+            foreach ($t['steps'] as $j => $st) {
+                $steps .= '<tr><td valign="top" style="width:22px;font-size:14px;color:#64748b;font-weight:700;padding:3px 0;">' . chr(97 + $j) . ')</td><td style="font-size:14px;line-height:1.55;color:#334155;padding:3px 0;">' . $h($st) . '</td></tr>';
+            }
+            $o .= '<tr><td style="padding:10px 28px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc;border-radius:12px;"><tr>'
+                . '<td valign="top" width="44" style="width:44px;padding:14px 0 14px 14px;"><div style="width:28px;height:28px;border-radius:14px;background:' . $c . ';color:#ffffff;font-weight:800;font-size:14px;line-height:28px;text-align:center;">' . ($i + 1) . '</div></td>'
+                . '<td valign="top" style="padding:14px 16px 12px 8px;"><div style="font-size:16px;font-weight:700;line-height:1.35;">' . $h($t['title']) . '</div>'
+                . '<div style="font-size:12px;color:#64748b;margin:3px 0 8px;">' . $h($t['src']) . '</div>'
+                . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $steps . '</table></td></tr></table></td></tr>';
+        }
+    }
+
+    // domain-eredmény
+    if ($domain) {
+        $dot = ['ok' => '#15803d', 'warn' => '#d97706', 'bad' => '#dc2626', 'info' => '#94a3b8'];
+        $st = ['ok' => 'Rendben', 'warn' => 'Figyelmeztetés', 'bad' => 'Hiba', 'info' => 'Info'];
+        $o .= '<tr><td style="padding:24px 28px 4px;"><div style="font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#4f46e5;border-bottom:2px solid #4f46e5;padding-bottom:6px;">'
+            . 'A domain vizsgálata · ' . $h($domain['domain']) . '</div></td></tr><tr><td style="padding:4px 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
+        foreach ($domain['items'] as $it) {
+            $c = $dot[$it['status']] ?? '#94a3b8';
+            $o .= '<tr><td valign="top" width="20" style="width:20px;padding:10px 0;"><div style="width:10px;height:10px;border-radius:5px;background:' . $c . ';margin-top:5px;"></div></td>'
+                . '<td style="padding:10px 0;border-bottom:1px solid #e2e8f0;"><div style="font-size:14px;font-weight:700;">' . $h($it['label']) . ' <span style="font-weight:600;color:' . $c . ';">· ' . $h($st[$it['status']] ?? 'Info') . '</span></div>'
+                . '<div style="font-size:13px;color:#475569;line-height:1.5;margin-top:2px;word-break:break-word;">' . $h($it['detail']) . '</div></td></tr>';
+        }
+        $o .= '</table></td></tr>';
+    }
+
+    // domain-figyelés és hírlevél megerősítése
+    if ($monitorUrl !== null) {
+        $o .= '<tr><td style="padding:24px 28px 4px;"><div style="background:#eef0ff;border-radius:12px;padding:18px 20px;">'
+            . '<div style="font-size:16px;font-weight:800;">Domain-figyelés indítása</div>'
+            . '<div style="font-size:14px;color:#334155;line-height:1.55;margin:6px 0 14px;">Kérted, hogy hetente ellenőrizzük a(z) <b>' . $h($domain['domain'] ?? '') . '</b> domaint, és szóljunk, ha valami elromlik. Ingyenes, bármikor leállítható.</div>'
+            . $btn($monitorUrl, 'Domain-figyelés indítása') . '</div></td></tr>';
+    } elseif ($monitorActive) {
+        $o .= '<tr><td style="padding:16px 28px 4px;font-size:14px;color:#334155;">A(z) <b>' . $h($domain['domain'] ?? '') . '</b> domaint már figyeljük, hetente ellenőrizzük.</td></tr>';
+    }
+    if ($confirmUrl !== null) {
+        $o .= '<tr><td style="padding:16px 28px 4px;"><div style="background:#f8fafc;border-radius:12px;padding:18px 20px;">'
+            . '<div style="font-size:16px;font-weight:800;">Feliratkozás megerősítése</div>'
+            . '<div style="font-size:14px;color:#334155;line-height:1.55;margin:6px 0 14px;">Kérted, hogy időnként írjunk a kiscégeket érintő kiberveszélyekről és az új eszközeinkről. Ha nem kattintasz, nem küldünk ilyen levelet.</div>'
+            . $btn($confirmUrl, 'Feliratkozás megerősítése', '#0f172a') . '</div></td></tr>';
+    }
+
+    // segítség
+    $o .= '<tr><td style="padding:24px 28px;"><div style="border:2px solid #e2e8f0;border-radius:12px;padding:18px 20px;">'
+        . '<div style="font-size:16px;font-weight:800;">Nincs informatikusod? Beállítjuk helyetted.</div>'
+        . '<div style="font-size:14px;color:#334155;line-height:1.55;margin:6px 0 14px;">A teendők többségét egy délután alatt elvégezzük, és elmagyarázzuk, mit miért csináltunk. Válaszolj erre a levélre, vagy hívj: <b>' . $h($site['phone']) . '</b>.</div>'
+        . $btn('https://my-ai.hu/kiberbiztonsag/#szolgaltatas', 'Árak és csomagok') . ' &nbsp; <a href="https://my-ai.hu/kiberbiztonsag/gyorsellenorzes/" style="color:#4f46e5;font-size:14px;font-weight:600;">Újraellenőrzés</a></div></td></tr>';
+
+    // lábléc
+    $o .= '<tr><td style="background:#f8fafc;padding:18px 28px;font-size:12px;color:#64748b;line-height:1.6;">my-ai.hu – Immobilis Partners Kft. · ' . $h($site['email']) . ' · ' . $h($site['phone'])
+        . '<br>Ezt a levelet azért kaptad, mert a my-ai.hu gyorsellenőrzésén ezt a címet adtad meg. <a href="' . $h($unsubUrl) . '" style="color:#64748b;">Leiratkozás vagy az adataid törlése</a></td></tr>';
+    $o .= '</table></td></tr></table></body></html>';
+    return $o;
+}
+
 // --- levélküldés (az appok SMTP-kliensének egyszerűsített változata: apps/*/api/lib/mailer.php)
 
-function kiber_mail(string $to, string $subject, string $body, string $replyTo = ''): bool {
+// $html: ha megadod, a levél multipart/alternative lesz (szöveges + HTML rész; a levelező a HTML-t mutatja).
+function kiber_mail(string $to, string $subject, string $body, string $replyTo = '', string $html = ''): bool {
     $smtp = kiber_config()['smtp'] ?? [];
     $host = preg_replace('/^www\./', '', explode(':', (string) ($_SERVER['HTTP_HOST'] ?? 'my-ai.hu'))[0]);
     $from = !empty($smtp['from']) ? (string) $smtp['from'] : (!empty($smtp['username']) && strpos((string) $smtp['username'], '@') ? (string) $smtp['username'] : "no-reply@$host");
     $msgId = '<' . bin2hex(random_bytes(12)) . '@' . (strpos($from, '@') ? substr($from, strpos($from, '@') + 1) : 'my-ai.hu') . '>';
     $headers = 'From: my-ai.hu <' . $from . ">\r\n"
         . ($replyTo !== '' ? "Reply-To: $replyTo\r\n" : '')
-        . 'Date: ' . date('r') . "\r\nMessage-ID: $msgId\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n";
+        . 'Date: ' . date('r') . "\r\nMessage-ID: $msgId\r\nMIME-Version: 1.0\r\n";
+    if ($html !== '') {
+        $b = 'b' . bin2hex(random_bytes(12));
+        $headers .= "Content-Type: multipart/alternative; boundary=\"$b\"\r\n";
+        $body = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" . $body
+            . "\r\n--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . rtrim(chunk_split(base64_encode($html), 76, "\r\n"))
+            . "\r\n--$b--\r\n";
+    } else {
+        $headers .= "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n";
+    }
     $subj = mb_encode_mimeheader($subject, 'UTF-8', 'B');
 
     if (!empty($smtp['host']) && !empty($smtp['username']) && !empty($smtp['password'])) {
