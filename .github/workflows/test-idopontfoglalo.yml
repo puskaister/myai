@@ -210,7 +210,7 @@ jobs:
           done
           # menü: az új menüpontok, az aktív jelölés és a Kapcsolat gomb
           P=$(curl -s http://127.0.0.1:8009/termekek/)
-          for h in /termekek/ /ingyenes/ /kiberbiztonsag/ /fejlesztes/ /rolunk/; do grep -q "href=\"$h\"" <<<"$P" || { echo "::error::a menüből hiányzik: $h"; exit 1; }; done
+          for h in /termekek/ /karbantartas/ /ingyenes/ /kiberbiztonsag/ /fejlesztes/ /rolunk/; do grep -q "href=\"$h\"" <<<"$P" || { echo "::error::a menüből hiányzik: $h"; exit 1; }; done
           grep -q 'href="/termekek/" aria-current="page"' <<<"$P" || { echo "::error::a Termékeink menüpont nem aktív a saját oldalán"; exit 1; }
           curl -s http://127.0.0.1:8009/appok/evfordulok/ | grep -q 'href="/ingyenes/" aria-current="page"' || { echo "::error::ingyenes app oldalán nem az Ingyenes menüpont aktív"; exit 1; }
           curl -s http://127.0.0.1:8009/appok/gumiszerviz/ | grep -q '<a href="/termekek/">Termékeink</a> <span' || { echo "::error::a fizetős app morzsamenüje nem a Termékeinkre mutat"; exit 1; }

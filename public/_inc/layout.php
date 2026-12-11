@@ -68,7 +68,7 @@ function has_contact(): bool {
     return SITE['email'] !== '' || SITE['phone'] !== '';
 }
 
-// $active: a menüpont kulcsa, ami aktívként jelenik meg (termekek, ingyenes, kiberbiztonsag, fejlesztes, rolunk)
+// $active: a menüpont kulcsa, ami aktívként jelenik meg (termekek, karbantartas, ingyenes, kiberbiztonsag, fejlesztes, rolunk)
 function page_start(string $title, string $description, string $active = '', array $og = []): void {
     header('Content-Type: text/html; charset=utf-8');
     // Biztonsági fejlécek a saját oldalakon (az appok widgetjei a saját mappájukat ágyazzák be, azt ez nem érinti).
@@ -78,6 +78,7 @@ function page_start(string $title, string $description, string $active = '', arr
     $css = '/assets/site.css?v=' . @filemtime(dirname(__DIR__) . '/assets/site.css');
     $nav = [
         'termekek'   => ['/termekek/', 'Termékeink'],
+        'karbantartas' => ['/karbantartas/', 'Karbantartás'], // kiemelt (nav-hot)
         'ingyenes'   => ['/ingyenes/', 'Ingyenes'],
         'kiberbiztonsag' => ['/kiberbiztonsag/', 'Kiberbiztonság'],
         'fejlesztes' => ['/fejlesztes/', 'Egyedi fejlesztés'],
@@ -125,7 +126,7 @@ function page_start(string $title, string $description, string $active = '', arr
     <div class="nav-right">
       <nav class="nav-links" id="nav-links" aria-label="Fő navigáció">
         <?php foreach ($nav as $key => [$href, $label]): ?>
-          <a href="<?= e($href) ?>"<?= $key === $active ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+          <a<?= $key === 'karbantartas' ? ' class="nav-hot"' : '' ?> href="<?= e($href) ?>"<?= $key === $active ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
         <?php endforeach; ?>
         <?php if (has_contact()): ?><a class="btn btn-primary nav-cta" href="/#kapcsolat">Kapcsolat</a><?php endif; ?>
       </nav>

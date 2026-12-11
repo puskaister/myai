@@ -26,7 +26,7 @@ $losses = [
 page_start(
     'Weboldal-karbantartás havi 20 000 Ft + ÁFA-tól | my-ai.hu',
     'Biztonsági mentés, frissítés, figyelés és kisebb módosítások havi vagy éves előfizetéssel. Nézd meg, mennyibe kerül, ha leáll a weboldalad, és rendeld meg online.',
-    'termekek',
+    'karbantartas',
     ['title' => 'Weboldal-karbantartás – my-ai.hu', 'jsonld' => [breadcrumb_schema([['Termékeink', '/termekek/'], ['Weboldal-karbantartás', '/karbantartas/']])]]
 );
 ?>
