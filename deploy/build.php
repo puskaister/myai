@@ -81,7 +81,7 @@ copy_tree("$root/public", $dist);
 // + gyorsellenőrzés + domain-figyelés, Egyedi fejlesztés, Rólunk, ÁSZF, adatkezelés. Az átirányító régi címek
 // (pl. /appok/) és a belépős app-oldalak (noindex) nincsenek benne.
 require "$root/public/_inc/apps.php";
-$pages = ['/' => '1.0', '/termekek/' => '0.9', '/ingyenes/' => '0.9'];
+$pages = ['/' => '1.0', '/termekek/' => '0.9', '/karbantartas/' => '0.9', '/ingyenes/' => '0.9'];
 foreach (APPS as $slug => $a) if (empty($a['url'])) $pages["/appok/$slug/"] = '0.8';
 $pages += ['/kiberbiztonsag/' => '0.8', '/kiberbiztonsag/gyorsellenorzes/' => '0.8', '/kiberbiztonsag/domain-figyeles/' => '0.7', '/kiberbiztonsag/szamla-figyelo/' => '0.8',
            '/fejlesztes/' => '0.8', '/rolunk/' => '0.5', '/aszf/' => '0.3', '/adatkezeles/' => '0.3'];

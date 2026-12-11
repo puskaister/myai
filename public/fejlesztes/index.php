@@ -35,7 +35,7 @@ page_start(
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span><b>Appfejlesztés</b>iPhone, Android és web egyetlen fejlesztéssel</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h15l-1.5 8H7.5z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span><b>Webshopok</b>online értékesítés, rendeléskezelés</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><b>Üzleti rendszerek</b>nyilvántartás, admin felületek, ügyfélkapuk</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Üzemeltetés</b>tárhely, frissítés, karbantartás</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Üzemeltetés</b>tárhely, frissítés, <a href="/karbantartas/">karbantartás</a></span></li>
         </ul>
       </div>
     </div>

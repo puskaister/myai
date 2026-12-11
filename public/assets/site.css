@@ -358,3 +358,71 @@ a.card.door h3 { font-size: 1.35rem; }
 .kb-band-gauge span { width: 150px; height: 150px; border-radius: 50%; background: #0f172a; display: grid; place-content: center; text-align: center; line-height: 1.1; }
 .kb-band-gauge b { font-size: 2.8rem; }
 .kb-band-gauge small { color: #c3c9d6; font-size: .85rem; }
+
+/* Weboldal-karbantartás (/karbantartas/) */
+.care-hero { background: #0f172a; color: #fff; padding: 64px 0; }
+.care-hero .wrap { display: grid; gap: 40px; align-items: center; }
+.care-hero h1 { font-size: clamp(2.2rem, 5.6vw, 3.4rem); line-height: 1.06; text-wrap: balance; }
+.care-hero p { color: #c9cfdc; font-size: 1.08rem; margin-top: 16px; max-width: 34em; }
+.care-hero .cta { margin-top: 26px; }
+.care-hero .btn { background: #fff; color: #0f172a; }
+.care-hero .care-ghost { background: transparent; color: #fff; border-color: #475069; }
+.care-calc { background: #fff; color: #0f172a; border-radius: 24px; padding: 26px; display: grid; gap: 8px; }
+.care-calc label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; font-size: .95rem; font-weight: 600; }
+.care-calc output { font-weight: 800; white-space: nowrap; }
+.care-calc input { width: 100%; height: 32px; margin: 0 0 8px; accent-color: #dc2626; cursor: pointer; }
+.care-calc p.care-loss { background: #fdeaea; color: #991b1b; border-radius: 16px; padding: 14px 18px; margin: 0; font-size: 1rem; font-weight: 600; }
+.care-loss b { display: block; font-size: clamp(2.2rem, 7vw, 3.1rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; white-space: nowrap; }
+.care-calc p.care-vs { color: #0f172a; font-size: 1rem; margin: 6px 0 0; }
+.care-calc small { color: #5b6477; font-size: .84rem; line-height: 1.45; }
+.care-risk { display: flex; flex-direction: column; }
+.care-risk h3 { color: #b91c1c; }
+.care-fix { margin-top: auto; padding-top: 16px; }
+.card.care-risk .care-fix { color: var(--text); }
+.care-fix b { color: #15803d; }
+.care-fix span { display: block; color: var(--muted); font-size: .86rem; margin-top: 4px; }
+#vesztesegek .meta { margin: 28px auto 0; max-width: 46em; font-size: 1rem; }
+.care-switch { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-top: 22px; }
+.care-switch button { font: inherit; font-weight: 650; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
+.care-switch button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+.care-switch span { font-size: .82rem; font-weight: 600; opacity: .85; margin-left: 4px; }
+.care-switch button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.care-plans { display: grid; gap: 16px; margin-top: 30px; }
+.care-plan { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px 22px; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+.care-plan h3 { font-size: 1.35rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.care-tag { font-size: .8rem; font-weight: 700; letter-spacing: 0; background: #5eead4; color: #0f172a; border-radius: 99px; padding: 4px 10px; }
+.care-who { color: var(--muted); font-size: .94rem; line-height: 1.4; margin: 4px 0 14px; }
+.care-price { display: block; font-size: 2.1rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; white-space: nowrap; }
+.care-m span, .care-y span { color: var(--muted); font-size: .9rem; }
+.care-y, .yearly .care-m { display: none; }
+.yearly .care-y { display: block; }
+.care-hours { display: flex; gap: 4px; margin: 16px 0 6px; }
+.care-hours i { flex: 1; height: 9px; border-radius: 9px; background: var(--border); }
+.care-hours i.on { background: var(--accent); }
+.care-h { font-size: .94rem; }
+.care-plan ul { list-style: none; margin: 14px 0 22px; padding: 14px 0 0; border-top: 1px solid var(--border); display: grid; gap: 9px; font-size: .95rem; line-height: 1.4; }
+.care-plan li { position: relative; padding-left: 24px; }
+.care-plan li::before { content: ""; position: absolute; left: 4px; top: 4px; width: 5px; height: 10px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.care-plan li.plus { padding-left: 0; font-weight: 700; }
+.care-plan li.plus::before { display: none; }
+.care-plan .btn { margin-top: auto; }
+.care-plan.is-top { background: #0f172a; color: #fff; border-color: #0f172a; --muted: #c3c9d6; --border: #36405a; --accent: #5eead4; }
+.care-plan .care-cta-top { background: #5eead4; color: #0f172a; }
+.care-know { display: grid; gap: 24px; margin-top: 40px; }
+.care-know h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.care-know p { color: var(--muted); font-size: .98rem; }
+.care-order { display: grid; gap: 36px; align-items: start; }
+.care-pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.care-pick legend { font-weight: 600; font-size: .94rem; padding: 0; margin-bottom: 6px; }
+.card.form .care-pick label { display: block; position: relative; flex: 1 1 90px; cursor: pointer; }
+.card.form .care-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.care-pick span { display: grid; place-items: center; min-height: 46px; border: 1px solid var(--border); border-radius: 10px; font-weight: 650; }
+.care-pick input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.care-pick input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card.form .care-sum { background: var(--accent-soft); color: var(--text); border-radius: 12px; padding: 14px 16px; margin: 0; }
+.care-sum b { display: block; font-size: 1.3rem; letter-spacing: -.02em; }
+.care-sum span { font-size: .92rem; }
+.card.form [aria-invalid=true] { border-color: #dc2626; }
+@media (prefers-color-scheme: dark) { .care-risk h3 { color: #f87171; } .care-fix b { color: #4ade80; } .care-plan.is-top { border-color: #5eead4; } .care-hero { background: #11172a; } }
+@media (min-width: 760px) { .care-plans, .care-know { grid-template-columns: repeat(3, minmax(0, 1fr)); } .care-plan { padding: 24px 18px; } .care-price { font-size: clamp(1.7rem, 3.2vw, 2.1rem); } }
+@media (min-width: 900px) { .care-hero { padding: 84px 0; } .care-hero .wrap { grid-template-columns: 1.1fr .9fr; } .care-order { grid-template-columns: .8fr 1.2fr; } }

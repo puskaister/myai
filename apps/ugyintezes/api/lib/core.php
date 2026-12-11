@@ -16,6 +16,7 @@ require __DIR__ . '/billing.php';
 require __DIR__ . '/licenses.php';
 require __DIR__ . '/hosting.php';
 require __DIR__ . '/downloads.php';
+require __DIR__ . '/care.php';
 
 class AppError extends Exception {
     public int $status;
@@ -68,7 +69,7 @@ function table_prefix(): string {
 }
 
 function sql_tables(string $sql): string {
-    return preg_replace_callback('/\{(settings|admins|customers|payments|reminders|rate_limits|password_resets|portal_resets|licenses|hosting|downloads)\}/', fn ($m) => table_prefix() . $m[1], $sql);
+    return preg_replace_callback('/\{(settings|admins|customers|payments|reminders|rate_limits|password_resets|portal_resets|licenses|hosting|downloads|care)\}/', fn ($m) => table_prefix() . $m[1], $sql);
 }
 
 // Paraméterezett lekérdezés; a típusokat az értékekből állapítja meg.

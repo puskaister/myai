@@ -81,6 +81,15 @@ const APPS = [
         'for'     => 'Informatikus nélküli kiscégek',
         'url'     => '/kiberbiztonsag/#szolgaltatas',
     ],
+    'karbantartas' => [
+        'name'    => 'Weboldal-karbantartás',
+        'short'   => 'Mentjük, frissítjük és figyeljük a weboldaladat, és elvégezzük a kisebb módosításokat. Három csomag, havi vagy éves előfizetéssel.',
+        'badge'   => '20 000 Ft + ÁFA / hó-tól',
+        'tier'    => 'paid',
+        'mockup'  => 'mockup_karbantartas',
+        'for'     => 'Céges weboldal, webshop, foglalós oldal',
+        'url'     => '/karbantartas/',
+    ],
     'gyorsellenorzes' => [
         'name'    => 'Kiberbiztonsági gyorsellenőrzés',
         'short'   => '15 kérdés és a céges domain automatikus vizsgálata. A pontszámot rögtön látod, a részletes teendőlistát e-mailben küldjük.',

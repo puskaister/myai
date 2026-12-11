@@ -205,6 +205,13 @@ const flows = {
     await page.click('#kb-test', { clickCount: 3 });
     await page.type('#kb-test', 'zsiráf');
     await waitText(page, 'Új téma ebből a kérdésből');
+    await clickText(page, '.tabs button', 'Karbantartás');
+    await waitText(page, 'futó karbantartás');
+    await page.click('.list .item');
+    await page.waitForSelector('.modal select[name=cycle]');
+    await settle(400);
+    await textOk(page, 'admin: karbantartás adatlap');
+    await page.evaluate(() => document.querySelector('.modal-back')?.remove());
     for (const tab of ['Letöltőkódok', 'Foglalók', 'Letöltések', 'Beállítások', 'Fiók']) {
       await clickText(page, '.tabs button', tab);
       await settle(500);

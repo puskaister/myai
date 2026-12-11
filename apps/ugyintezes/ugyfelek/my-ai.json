@@ -569,6 +569,20 @@
       "answer": "- Minden cég adatai külön kezelve\n- Védett admin belépés, a jelszavakat csak visszafejthetetlen (hash) formában tároljuk\n- Robotok elleni védelem és titkosított (HTTPS) kapcsolat\nElfelejtett jelszó esetén az app belépési oldalán emailben új jelszót kérhetsz."
     },
     {
+      "id": "karbantartas",
+      "title": "Weboldal-karbantartás",
+      "keys": [
+        "karbantart",
+        "weboldal karbantartás",
+        "oldal karbantartás",
+        "biztonsági mentés",
+        "weboldal frissítés",
+        "karbantartási csomag"
+      ],
+      "answer": "Havi vagy éves előfizetéssel rendben tartjuk a weboldaladat:\n- Alap: 20 000 Ft + ÁFA / hó, havi 1 óra módosítással\n- Üzlet: 35 000 Ft + ÁFA / hó, havi 2 óra módosítással\n- Prémium: 60 000 Ft + ÁFA / hó, havi 5 óra módosítással\nAz éves előfizetés 10 havi díjba kerül. A havi a megkezdett hónap végére mondható fel, az éves a 12 hónap lejártáig nem.\nMegrendelés: my-ai.hu/karbantartas",
+      "elsobbseg": 1
+    },
+    {
       "id": "koszon",
       "title": "Köszönöm",
       "keys": [

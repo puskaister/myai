@@ -30,12 +30,12 @@ const LICENSES_SQL = "CREATE TABLE IF NOT EXISTS {licenses} (
 // Meglévő telepítés frissítése (az első API-hívásnál, egyszer).
 function migrate_schema(): void {
     $ver = (int) (setting_value('schema_version') ?? 1);
-    if ($ver >= 5) return;
+    if ($ver >= 6) return;
     if ($ver < 2) migrate_v2();
-    foreach ([LICENSES_SQL, HOSTING_SQL, DOWNLOADS_SQL] as $sql) {
+    foreach ([LICENSES_SQL, HOSTING_SQL, DOWNLOADS_SQL, CARE_SQL] as $sql) {
         if (!db()->query(sql_tables($sql))) throw new AppError('Adatbázis-frissítési hiba: ' . db()->error, 500);
     }
-    set_setting_value('schema_version', '5');
+    set_setting_value('schema_version', '6');
 }
 
 function migrate_v2(): void {
@@ -110,6 +110,7 @@ function schema_statements(): array {
         LICENSES_SQL,
         HOSTING_SQL,
         DOWNLOADS_SQL,
+        CARE_SQL,
 
         "CREATE TABLE IF NOT EXISTS {rate_limits} (
             id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

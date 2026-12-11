@@ -103,6 +103,39 @@ r=$(ppost portal/login '{"email":"anna@kovacs.hu","password":"ugyfel123"}'); che
 : > "$MAIL_LOG"
 r=$(ppost portal/forgot '{"email":"anna@kovacs.hu"}'); check "elfelejtett jelszó: link emailben" '[ "$(status "$r")" = 200 ] && grep -q "1 óráig érvényes" "$MAIL_LOG"'
 
+echo "== Weboldal-karbantartás (előfizetés)"
+care() { post care/order "{\"plan\":\"$1\",\"cycle\":\"$2\",\"company\":\"$3\",\"contact_name\":\"Karb Anna\",\"email\":\"karb@example.com\",\"website\":\"https://karb.hu\",\"billing_address\":\"1111 Budapest, Fő u. 1.\",\"accept\":${4:-true}}"; }
+mysql -h127.0.0.1 -uidopont -p"$DB_PASS" idopont -e "DELETE FROM seged_rate_limits WHERE k LIKE 'order:%'" 2>/dev/null
+r=$(care alap monthly "Karb Kft." false); check "karbantartás: ÁSZF nélkül 422" '[ "$(status "$r")" = 422 ]'
+r=$(care nincs monthly "Karb Kft."); check "karbantartás: ismeretlen csomag 422" '[ "$(status "$r")" = 422 ]'
+mysql -h127.0.0.1 -uidopont -p"$DB_PASS" idopont -e "DELETE FROM seged_rate_limits WHERE k LIKE 'order:%'" 2>/dev/null
+: > "$MAIL_LOG"
+r=$(care alap monthly "Havi Kft."); check "havi megrendelés: visszaigazolás és értesítés" '[ "$(status "$r")" = 200 ] && grep -q "To: karb@example.com" "$MAIL_LOG" && grep -q "To: admin@example.com" "$MAIL_LOG" && grep -q "20 000 Ft + ÁFA / hó (bruttó 25 400 Ft)" "$MAIL_LOG" && grep -q "megkezdett hónap" "$MAIL_LOG"'
+: > "$MAIL_LOG"
+r=$(care uzlet yearly "Éves Kft."); check "éves megrendelés: 10 havi díj" '[ "$(status "$r")" = 200 ] && grep -q "350 000 Ft + ÁFA / év (bruttó 444 500 Ft)" "$MAIL_LOG"'
+r=$(care premium monthly "Prémium Kft."); check "prémium megrendelés" '[ "$(status "$r")" = 200 ]'
+check "belépés nélkül a lista tiltott" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$BASE/api/?r=admin/care")" = 401 ]'
+crow() { get admin/care | jq -c ".rows[] | select(.name == \"$1\")"; }
+check "három új megrendelés, bevétel még nincs" 'get admin/care | jq -e "(.rows | length) == 3 and .mrr_net == 0 and ([.rows[].status] | unique) == [\"pending\"]" >/dev/null'
+M=$(crow "Havi Kft." | jq .id); Y=$(crow "Éves Kft." | jq .id); P=$(crow "Prémium Kft." | jq .id)
+r=$(post admin/care/pay "{\"id\":$M}"); MU=$(body "$r" | jq -r .paid_until)
+check "havi befizetés: kb. egy hónap" '[ "$(status "$r")" = 200 ] && crow "Havi Kft." | jq -e ".status == \"active\" and .days_left >= 26 and .days_left <= 30" >/dev/null'
+r=$(post admin/care/pay "{\"id\":$Y}"); YU=$(body "$r" | jq -r .paid_until)
+check "éves befizetés: 12 hónap" 'crow "Éves Kft." | jq -e ".days_left >= 363 and .days_left <= 365" >/dev/null'
+check "havi bevétel: 20 000 + 350 000 / 12" 'get admin/care | jq -e ".mrr_net == 49167" >/dev/null'
+ccron() { curl -s "$BASE/cron.php?key=$KEY&date=$(TZ=Europe/Budapest date -d "$1" +%F)" | jq -c .care; }
+: > "$MAIL_LOG"
+check "havi: 7 nappal előtte emlékeztető, csak egyszer" 'ccron "$MU -7 days" | jq -e ".reminders == 1 and .failed == 0" >/dev/null && grep -q "karbantartása" "$MAIL_LOG" && ccron "$MU -7 days" | jq -e ".reminders == 0" >/dev/null'
+: > "$MAIL_LOG"
+r=$(post admin/care/cancel "{\"id\":$M}")
+check "havi felmondás: a kifizetett hónap végén, visszaigazolással" '[ "$(body "$r" | jq -r .ends)" = "$MU" ] && crow "Havi Kft." | jq -e ".status == \"cancelled\" and .running == true" >/dev/null && grep -q "To: karb@example.com" "$MAIL_LOG"'
+check "felmondás után nincs lejárati levél" 'ccron "$MU +1 day" | jq -e ".reminders == 0 and .expired == 0" >/dev/null'
+check "éves: 30 nappal előtte emlékeztető" 'ccron "$YU -30 days" | jq -e ".reminders == 1" >/dev/null'
+check "éves: lejárt értesítés egyszer" 'ccron "$YU +1 day" | jq -e ".expired == 1" >/dev/null && ccron "$YU +1 day" | jq -e ".expired == 0" >/dev/null'
+r=$(post admin/care/save "{\"id\":$P,\"plan\":\"alap\",\"cycle\":\"yearly\",\"status\":\"pending\",\"email\":\"karb@example.com\",\"paid_until\":\"\"}")
+check "csomagváltás: az új csomag ára" '[ "$(status "$r")" = 200 ] && crow "Prémium Kft." | jq -e ".price_net == 200000 and .paid_until == null" >/dev/null'
+r=$(post admin/care/delete "{\"id\":$P}"); check "törlés" '[ "$(status "$r")" = 200 ] && get admin/care | jq -e "(.rows | length) == 2" >/dev/null'
+
 echo "== Letöltőkódok (önálló időpontfoglaló)"
 check "kód nélkül: űrlap" 'curl -s "$BASE/letoltes.php" | grep -q "Letöltés kóddal"'
 check "érvénytelen kód: 404" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$BASE/letoltes.php?kod=IDO-AAAA-BBBB-CCCC")" = 404 ]'

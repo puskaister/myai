@@ -23,7 +23,7 @@ $provider = [
     'email'    => 'info@my-ai.hu',
     'phone'    => '+36 30 584 5937',
 ];
-$updated = '2026. november 20.';
+$updated = '2026. december 11.';
 
 $e = fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $v = fn (string $s): string => $s !== '' ? $e($s) : '<mark>[kitöltendő]</mark>';
@@ -72,9 +72,9 @@ header('Content-Type: text/html; charset=utf-8');
 
 <main class="wrap">
   <h1>Általános Szerződési Feltételek</h1>
-  <p class="muted">Tanítható chatbot · online időpontfoglaló · Hatályos: <?= $e($updated) ?></p>
+  <p class="muted">Tanítható chatbot · online időpontfoglaló · weboldal-karbantartás · Hatályos: <?= $e($updated) ?></p>
 
-  <p>Ez az Általános Szerződési Feltételek (a továbbiakban: ÁSZF) tartalmazza a my-ai.hu weboldalon megrendelhető Tanítható chatbot szolgáltatás igénybevételének, az önálló időpontfoglaló szoftvercsomag megvásárlásának és használatának (13. pont), valamint a Szolgáltató által üzemeltetett online időpontfoglaló havidíjas szolgáltatásnak (14. pont) a feltételeit. A 3–7. pont a Tanítható chatbotra vonatkozik; a többi pont minden szolgáltatásra. A megrendeléssel a Megrendelő elfogadja az ÁSZF-et.</p>
+  <p>Ez az Általános Szerződési Feltételek (a továbbiakban: ÁSZF) tartalmazza a my-ai.hu weboldalon megrendelhető Tanítható chatbot szolgáltatás igénybevételének, az önálló időpontfoglaló szoftvercsomag megvásárlásának és használatának (13. pont), valamint a Szolgáltató által üzemeltetett online időpontfoglaló havidíjas szolgáltatásnak (14. pont) és a weboldal-karbantartásnak (15. pont) a feltételeit. A 3–7. pont a Tanítható chatbotra vonatkozik; a többi pont minden szolgáltatásra. A megrendeléssel a Megrendelő elfogadja az ÁSZF-et.</p>
 
   <h2>1. A szolgáltató</h2>
   <table>
@@ -168,6 +168,26 @@ header('Content-Type: text/html; charset=utf-8');
   <p>14.7. A szerződés megszűnésekor a Megrendelő kérésére a Szolgáltató a foglalási adatokat átadja, majd 30 nap elteltével törli.</p>
   <p>14.8. A foglalásokban szereplő személyes adatok (az ügyfelek neve, elérhetősége, a foglalás adatai) adatkezelője a Megrendelő; a Szolgáltató ezeket a Megrendelő megbízásából, adatfeldolgozóként, kizárólag a szolgáltatás nyújtásához kezeli.</p>
   <p>14.9. A Szolgáltató a folyamatos elérhetőségre törekszik, de nem garantálja a megszakítás nélküli működést; a 3.4. pont ennél a szolgáltatásnál is irányadó. A szolgáltatás nem használható jogszabályba ütköző vagy harmadik személy jogait sértő célra.</p>
+
+  <h2 id="karbantartas">15. Weboldal-karbantartás (előfizetés)</h2>
+  <p>15.1. A Szolgáltató a Megrendelő megrendelésben megjelölt weboldalát a választott csomag szerint karbantartja. A csomagok tartalmát a <a href="/karbantartas/">weboldal-karbantartás oldala</a> írja le; a szerződésre a megrendeléskor ott szereplő tartalom az irányadó. Egy előfizetés egy weboldalra szól.</p>
+  <p>15.2. Díjak, kivéve, ha a megrendeléskor a termékoldalon más díj szerepelt:</p>
+  <table>
+    <tr><th>Alap</th><td><strong>20 000 Ft + ÁFA / hó</strong> (bruttó 25 400 Ft), vagy <strong>200 000 Ft + ÁFA / év</strong> (bruttó 254 000 Ft)</td></tr>
+    <tr><th>Üzlet</th><td><strong>35 000 Ft + ÁFA / hó</strong> (bruttó 44 450 Ft), vagy <strong>350 000 Ft + ÁFA / év</strong> (bruttó 444 500 Ft)</td></tr>
+    <tr><th>Prémium</th><td><strong>60 000 Ft + ÁFA / hó</strong> (bruttó 76 200 Ft), vagy <strong>600 000 Ft + ÁFA / év</strong> (bruttó 762 000 Ft)</td></tr>
+  </table>
+  <p>Az éves díj 10 havi díjnak felel meg, és 12 hónap szolgáltatást tartalmaz.</p>
+  <p>15.3. A megrendelés a <a href="/karbantartas/#megrendeles">megrendelő űrlapon</a> történik. A szerződés akkor jön létre, amikor a Szolgáltató a megrendelést emailben elfogadja, vagy elküldi az első díjbekérőt. A Szolgáltató a megrendelést indoklás nélkül elutasíthatja, például ha a weboldal műszaki állapota miatt a karbantartás nem vállalható.</p>
+  <p>15.4. A díj előre fizetendő, a Szolgáltató díjbekérője alapján, banki átutalással: havi előfizetésnél havonta, éves előfizetésnél az egész évre egy összegben. A karbantartás az első díj beérkezése és a szükséges hozzáférések átadása után indul; az első időszak a befizetés napján kezdődik. Ha a következő időszak díja a lejáratig nem érkezik meg, a karbantartás a befizetésig szünetel.</p>
+  <p>15.5. Havi előfizetés: határozatlan időre szól, és a Megrendelő bármikor, indoklás nélkül felmondhatja emailben (<?= $mail ?>). A felmondási idő a megkezdett hónap: a szerződés a már megkezdett előfizetési hónap végén szűnik meg, és a megkezdett hónap díja nem jár vissza.</p>
+  <p>15.6. Éves előfizetés: 12 hónapos határozott időre szól, amely alatt a Megrendelő rendes felmondással nem szüntetheti meg. Az előfizetés magától nem újul meg: a lejáratkor a Megrendelő a következő év díjának befizetésével folytathatja, havi előfizetésre válthat, vagy a szerződés a lejárattal megszűnik.</p>
+  <p>15.7. A Szolgáltató 30 napos határidővel, emailben felmondhat; ilyenkor, valamint ha a szerződés a Szolgáltató súlyos szerződésszegése miatt szűnik meg, a hátralévő időre jutó, előre kifizetett díjat visszatéríti. A súlyos szerződésszegés miatti azonnali felmondás joga mindkét felet megilleti.</p>
+  <p>15.8. A csomagban szereplő havi módosítási időkeret az adott előfizetési hónapban használható fel; a fel nem használt idő elvész, nem vihető át és nem váltható pénzre. Éves előfizetésnél is havonta nyílik új időkeret. Az időkereten felüli munkát és a nagyobb fejlesztést a Szolgáltató csak előzetesen elfogadott, külön árajánlat alapján végzi.</p>
+  <p>15.9. A válaszidő a bejelentés visszaigazolását és a munka megkezdését jelenti, nem a hiba kijavításának határidejét. Munkaóra: munkanapokon 9 és 17 óra között. A díj nem tartalmazza a tárhely, a domain és a fizetős bővítmények díját.</p>
+  <p>15.10. A Megrendelő biztosítja a szükséges hozzáféréseket (tárhely, adatbázis, adminisztrációs felület), és szól, ha a weboldalon más is dolgozik. A hozzáférés hiánya vagy más által végzett módosítás miatti hibáért a Szolgáltató nem felel.</p>
+  <p>15.11. A karbantartás csökkenti a leállás, az adatvesztés és a feltörés kockázatát, de nem zárja ki. A Szolgáltató felelősségére a 8.2. pont irányadó azzal, hogy az összeghatár a kár bekövetkezését megelőző 3 hónapra jutó karbantartási díj.</p>
+  <p>15.12. A weboldalon tárolt és a mentésekben szereplő személyes adatok adatkezelője a Megrendelő; a Szolgáltató ezekhez a Megrendelő megbízásából, adatfeldolgozóként, kizárólag a karbantartáshoz fér hozzá. A szerződés megszűnésekor a Szolgáltató a legutóbbi mentést kérésre átadja, majd a mentéseket és a hozzáféréseket 30 napon belül törli.</p>
 </main>
 
 <footer><div class="wrap">© <?= date('Y') ?> my-ai.hu · <a href="/">Főoldal</a> · <a href="/adatkezeles/">Adatkezelési tájékoztató</a> · <a href="/rolunk/">Rólunk és impresszum</a> · <a href="https://www.linkedin.com/company/immobilis-p/" rel="noopener" target="_blank">LinkedIn</a> · <button type="button" class="link" onclick="window.myaiConsent && myaiConsent.open()">Süti-beállítások</button></div></footer>

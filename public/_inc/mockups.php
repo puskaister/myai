@@ -219,6 +219,21 @@ function mockup_kiberbeallitas(): void { ?>
 </div>
 <?php }
 
+// Weboldal-karbantartás: a hónap elvégzett feladatai.
+function mockup_karbantartas(): void { ?>
+<div aria-hidden="true">
+  <div class="browser">
+    <div class="browser-bar"><i></i><i></i><i></i><span>Havi jelentés · cegem.hu</span></div>
+    <div class="dash-top">Minden rendben<small>A weboldalad ebben a hónapban</small></div>
+    <div class="dash-body" style="font-size:.76rem;gap:8px">
+      <?php foreach (['Biztonsági mentések elkészültek', 'Frissítések telepítve', 'Űrlap és rendelés kipróbálva', 'Tanúsítvány és domain érvényes', '2 óra módosítás elvégezve'] as $t): ?>
+      <p style="margin:0;display:flex;gap:8px;align-items:center;background:#fff;color:#111827;border-radius:8px;padding:7px 9px"><b style="width:16px;height:16px;border-radius:50%;background:#4f46e5;color:#fff;display:grid;place-items:center;font-size:.6rem;flex:none">✓</b><?= $t ?></p>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</div>
+<?php }
+
 // Hamis számla figyelő: egy figyelmeztető eredmény.
 function mockup_szamla(): void { ?>
 <div aria-hidden="true">

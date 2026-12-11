@@ -8,6 +8,7 @@
 //        admin/customer/invite: belépési link az ügyfélnek,
 //        admin/licenses, admin/license/create|toggle|send: letöltőkódok a fizetős csomagokhoz
 //        admin/hosting, admin/hosting/save|pay: a nálunk üzemeltetett foglalók havi díja, felfüggesztés
+//        admin/care, admin/care/save|pay|cancel|delete: weboldal-karbantartási előfizetések (megrendelés: care/order)
 //        admin/downloads: letöltésszámláló (melyik appot hányszor töltötték le)
 // Ügyfél (fiok/): portal/login, logout, me, forgot, password, kb, kb/save — csak a saját chatbotja
 declare(strict_types=1);
@@ -104,7 +105,7 @@ try {
     if (strpos($route, 'portal/') === 0 && !in_array($route, ['portal/login', 'portal/logout', 'portal/me', 'portal/forgot', 'portal/password'], true) && !current_customer()) {
         throw new AppError('Bejelentkezés szükséges.', 401);
     }
-    $getOnly = ['price', 'me', 'admin/customers', 'admin/customer', 'admin/settings', 'admin/kb', 'admin/licenses', 'admin/hosting', 'admin/downloads', 'portal/me', 'portal/kb'];
+    $getOnly = ['price', 'me', 'admin/customers', 'admin/customer', 'admin/settings', 'admin/kb', 'admin/licenses', 'admin/hosting', 'admin/downloads', 'admin/care', 'portal/me', 'portal/kb'];
     if (!in_array($route, $getOnly, true) && !$isPost) throw new AppError('Method not allowed', 405);
 
     switch ($route) {
@@ -143,6 +144,50 @@ try {
                 . "Hamarosan felvesszük Önnel a kapcsolatot: egyeztetjük a chatbot témáit és válaszait, és elküldjük a díjbekérőt.\n"
                 . 'A chatbot az első befizetés után indul, és a beépítést is mi végezzük.'
                 . "\nA szerződési feltételek: https://my-ai.hu/aszf/\n\nA megadott adatok:\n$details\n\nKérdés esetén írjon: " . ($o['admin_email'] ?: 'info@my-ai.hu') . "\n\nmy-ai.hu");
+            respond(['ok' => true]);
+        }
+
+        // Weboldal-karbantartás megrendelése (my-ai.hu/karbantartas/)
+        case 'care/order': {
+            $in = input();
+            if (trim((string) ($in['website_url_hp'] ?? '')) !== '') respond(['ok' => true]); // honeypot
+            rate_limit('order:' . client_ip(), 5, 3600);
+            $line = fn (string $k, int $max): string => trim((string) preg_replace('/\s+/u', ' ', str_in($in, $k, $max)));
+            $plan = $line('plan', 20);
+            $cycle = $line('cycle', 10);
+            $name = $line('company', 150);
+            $contact = $line('contact_name', 120);
+            $email = $line('email', 190);
+            $website = $line('website', 255);
+            $errors = [];
+            if (!isset(CARE_PLANS[$plan])) $errors['plan'] = 'Válassz csomagot.';
+            if (!isset(CARE_CYCLES[$cycle])) $errors['cycle'] = 'Válassz havi vagy éves előfizetést.';
+            if (mb_strlen($name) < 2) $errors['company'] = 'Add meg a cég vagy vállalkozás nevét.';
+            if (mb_strlen($contact) < 2) $errors['contact_name'] = 'Add meg a kapcsolattartó nevét.';
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Érvénytelen email cím.';
+            if (mb_strlen($website) < 4) $errors['website'] = 'Add meg a karbantartandó weboldal címét.';
+            if (mb_strlen($line('billing_address', 255)) < 5) $errors['billing_address'] = 'Add meg a számlázási címet.';
+            if (empty($in['accept'])) $errors['accept'] = 'A megrendeléshez fogadd el az ÁSZF-et.';
+            if ($errors) respond(['error' => reset($errors), 'fields' => $errors], 422);
+
+            $net = care_price($plan, $cycle);
+            $billing = $line('billing_name', 150) ?: $name;
+            q_exec('INSERT INTO {care} (plan, cycle, price_net, name, contact_name, email, phone, website, billing_name, billing_address, tax_number, message)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [$plan, $cycle, $net, $name, $contact, $email, $line('phone', 60), $website, $billing, $line('billing_address', 255), $line('tax_number', 40), str_in($in, 'message', 3000)]);
+            $o = get_options();
+            $title = care_title(['plan' => $plan, 'cycle' => $cycle]);
+            $price = care_price_text($net, $cycle);
+            $details = "Csomag: $title\nDíj: $price\nWeboldal: $website\nCég: $name\nKapcsolattartó: $contact\nEmail: $email\nTelefon: " . $line('phone', 60)
+                . "\nSzámlázási név: $billing\nSzámlázási cím: " . $line('billing_address', 255) . "\nAdószám: " . $line('tax_number', 40)
+                . (str_in($in, 'message', 3000) !== '' ? "\n\nÜzenet:\n" . str_in($in, 'message', 3000) : '');
+            notify_admin("Új megrendelés: weboldal-karbantartás ($title) – $name", "Új karbantartási megrendelés érkezett.\n\n$details\n\nAdmin: " . app_base_url() . '/admin/#karbantartas');
+            send_app_email(mail_cfg(), $email, 'Megrendelés visszaigazolása – weboldal-karbantartás',
+                "Kedves $contact!\n\nKöszönjük, megkaptuk a weboldal-karbantartás megrendelését.\n\n$title\nDíj: $price\n\n"
+                . "Mi történik most?\n1. Átnézzük a weboldalt, és elküldjük a díjbekérőt.\n2. A díj beérkezése után egyeztetjük a hozzáféréseket. Jelszót emailben ne küldj.\n3. Elkészítjük az első mentést, és indul a karbantartás.\n\n"
+                . ($cycle === 'yearly' ? 'Az éves előfizetés 12 hónapra szól, 10 havi díjért. A 12 hónap lejárta előtt nem mondható fel, és magától nem újul meg.'
+                                       : 'A havi előfizetés bármikor felmondható, a megkezdett hónap végére.')
+                . "\n\nA szerződési feltételek (15. pont): https://my-ai.hu/aszf/#karbantartas\n\nA megadott adatok:\n$details\n\nKérdés esetén írj: " . ($o['admin_email'] ?: 'info@my-ai.hu') . "\n\nmy-ai.hu");
             respond(['ok' => true]);
         }
 
@@ -339,6 +384,41 @@ try {
             $months = (int) ($in['months'] ?? 1);
             if ($months < 1 || $months > 12) throw new AppError('Érvénytelen időszak.');
             respond(['ok' => true, 'paid_until' => hosting_pay((string) ($in['dir'] ?? ''), $months, date('Y-m-d'))]);
+        }
+
+        // ------------------------------------------------------------- weboldal-karbantartás
+        case 'admin/care': {
+            $rows = array_map('care_row', q_all('SELECT * FROM {care} ORDER BY FIELD(status, ?, ?, ?), paid_until, id DESC', ['pending', 'active', 'cancelled']));
+            $mrr = 0;
+            foreach ($rows as $r) if ($r['running']) $mrr += (int) round((int) $r['price_net'] / ($r['cycle'] === 'yearly' ? 12 : 1));
+            respond(['rows' => $rows, 'mrr_net' => $mrr, 'plans' => CARE_PLANS]);
+        }
+
+        case 'admin/care/save': {
+            $in = input();
+            $c = care_get((int) ($in['id'] ?? 0));
+            $plan = isset(CARE_PLANS[$in['plan'] ?? '']) ? $in['plan'] : $c['plan'];
+            $cycle = isset(CARE_CYCLES[$in['cycle'] ?? '']) ? $in['cycle'] : $c['cycle'];
+            $status = in_array($in['status'] ?? '', ['pending', 'active', 'cancelled'], true) ? $in['status'] : $c['status'];
+            $email = str_in($in, 'email', 190);
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) throw new AppError('Érvénytelen email cím.');
+            $paid = (string) ($in['paid_until'] ?? '');
+            // csomag- vagy időszakváltásnál az új csomag ára, különben a megrendeléskori ár marad
+            $net = $plan !== $c['plan'] || $cycle !== $c['cycle'] ? care_price($plan, $cycle) : (int) $c['price_net'];
+            q_exec('UPDATE {care} SET plan = ?, cycle = ?, price_net = ?, status = ?, email = ?, phone = ?, website = ?, paid_until = ?, admin_note = ? WHERE id = ?',
+                [$plan, $cycle, $net, $status, $email, str_in($in, 'phone', 60), str_in($in, 'website', 255), preg_match('/^\d{4}-\d{2}-\d{2}$/', $paid) ? $paid : null, str_in($in, 'admin_note', 3000), (int) $c['id']]);
+            respond(['ok' => true]);
+        }
+
+        case 'admin/care/pay':
+            respond(['ok' => true, 'paid_until' => care_pay((int) (input()['id'] ?? 0))]);
+
+        case 'admin/care/cancel':
+            respond(['ok' => true, 'ends' => care_cancel((int) (input()['id'] ?? 0))]);
+
+        case 'admin/care/delete': {
+            q_exec('DELETE FROM {care} WHERE id = ?', [(int) care_get((int) (input()['id'] ?? 0))['id']]);
+            respond(['ok' => true]);
         }
 
         case 'admin/customer/invite': {

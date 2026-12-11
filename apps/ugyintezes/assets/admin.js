@@ -5,7 +5,7 @@
 
   const root = document.getElementById('admin');
   const STATUS = { pending: 'Megrendelve', active: 'Aktív', paused: 'Szüneteltetve' };
-  const state = { tab: 'customers', list: null, settings: null, teach: null, licenses: null, hosting: null, downloads: null };
+  const state = { tab: 'customers', list: null, settings: null, teach: null, licenses: null, hosting: null, downloads: null, care: null };
 
   // ---------------------------------------------------------------- segédek (assets/common.js)
   const { el, fill, toast, field, huDate, copy, fail } = window.Ugy;
@@ -74,10 +74,10 @@
   }
 
   // ---------------------------------------------------------------- keret
-  const TABS = [['customers', 'Ügyfelek'], ['teach', 'Tanítás'], ['licenses', 'Letöltőkódok'], ['hosting', 'Foglalók'], ['downloads', 'Letöltések'], ['settings', 'Beállítások'], ['account', 'Fiók']];
+  const TABS = [['customers', 'Ügyfelek'], ['care', 'Karbantartás'], ['teach', 'Tanítás'], ['licenses', 'Letöltőkódok'], ['hosting', 'Foglalók'], ['downloads', 'Letöltések'], ['settings', 'Beállítások'], ['account', 'Fiók']];
   function render() {
     const tabs = el('nav', { class: 'tabs' }, TABS.map(([k, l]) => el('button', { class: state.tab === k ? 'on' : '', type: 'button', onclick: () => go(k) }, l)));
-    fill(root, tabs, { customers: viewCustomers, teach: viewTeach, licenses: viewLicenses, hosting: viewHosting, downloads: viewDownloads, settings: viewSettings, account: viewAccount }[state.tab]());
+    fill(root, tabs, { customers: viewCustomers, care: viewCare, teach: viewTeach, licenses: viewLicenses, hosting: viewHosting, downloads: viewDownloads, settings: viewSettings, account: viewAccount }[state.tab]());
   }
   async function go(tab) {
     if (state.tab === 'teach' && tab !== 'teach' && state.teach?.dirty && !confirm('A tanítás nem mentett változásai elvesznek. Továbblépsz?')) return;
@@ -87,6 +87,7 @@
       if (tab === 'teach' && !state.teach) await loadTeach({ bot: 'my-ai' });
       if (tab === 'settings' || tab === 'account') state.settings = await api('admin/settings');
       if (tab === 'licenses') state.licenses = await api('admin/licenses');
+      if (tab === 'care') state.care = await api('admin/care');
       if (tab === 'hosting') state.hosting = await api('admin/hosting');
       if (tab === 'downloads') state.downloads = await api('admin/downloads');
     } catch (e) { fail(e); }
@@ -335,6 +336,75 @@
     return el('div', {}, info, list);
   }
 
+  // ---------------------------------------------------------------- weboldal-karbantartás (ÁSZF 15.)
+  function careState(c) {
+    if (c.status === 'pending') return ['pending', 'Megrendelve'];
+    if (c.status === 'cancelled') return ['expired', c.running ? 'Felmondva, még fut' : 'Megszűnt'];
+    if (!c.running) return ['expired', 'Lejárt'];
+    return ['active', 'Aktív · ' + (c.days_left === 0 ? 'ma lejár' : 'még ' + c.days_left + ' nap')];
+  }
+
+  function viewCare() {
+    const d = state.care;
+    if (!d) return el('p', { class: 'muted' }, 'Betöltés…');
+    return el('div', {},
+      el('div', { class: 'stat' },
+        el('div', {}, el('b', {}, d.rows.filter((c) => c.running).length), 'futó karbantartás'),
+        el('div', {}, el('b', {}, huf(d.mrr_net)), 'havi bevétel (nettó)'),
+        el('div', {}, el('b', {}, d.rows.filter((c) => c.status === 'pending').length), 'új megrendelés')),
+      el('p', { class: 'muted' }, 'Havi előfizetés: a megkezdett hónap végére mondható fel. Éves: 10 havi díj 12 hónapra, a lejárat előtt nem mondható fel.'),
+      d.rows.length ? el('div', { class: 'list' }, d.rows.map((c) => {
+        const [cls, label] = careState(c);
+        return el('button', { class: 'item', type: 'button', onclick: () => openCare(c), style: 'grid-template-columns:1fr auto' },
+          el('div', {},
+            el('div', { class: 'who' }, c.name + ' · ' + c.website),
+            el('div', { class: 'what' }, c.title + ' · ' + c.price + (c.paid_until ? ' · fizetve eddig: ' + huDate(c.paid_until) : ''))),
+          el('span', { class: 'badge ' + cls }, label));
+      })) : el('p', { class: 'note' }, 'Még nincs karbantartási megrendelés. A my-ai.hu/karbantartas/ oldalról érkeznek.'));
+  }
+
+  function openCare(c) {
+    const [cls, label] = careState(c);
+    const yearly = c.cycle === 'yearly';
+    const act = async (route, done) => { try { toast(done(await api(route, {}, { id: c.id }))); close(); go('care'); } catch (e) { fail(e); } };
+    const top = el('div', { class: 'card form', style: 'margin-bottom:14px' },
+      el('div', { class: 'row between' }, el('h3', { style: 'margin:0' }, c.title), el('span', { class: 'badge ' + cls }, label)),
+      el('p', { style: 'margin:0' }, c.price),
+      el('p', { class: 'muted', style: 'margin:0' }, c.contact_name + ' · ' + c.email + (c.phone ? ' · ' + c.phone : '')),
+      el('p', { class: 'muted', style: 'margin:0' }, 'Számlázás: ' + [c.billing_name, c.billing_address, c.tax_number].filter(Boolean).join(', ')),
+      el('p', { class: 'muted', style: 'margin:0' }, 'Megrendelve: ' + String(c.created_at).slice(0, 16)),
+      c.message ? el('div', { class: 'note' }, el('strong', {}, 'Üzenet: '), c.message) : null,
+      el('div', { class: 'row' },
+        el('button', { class: 'btn small', type: 'button', onclick: () => {
+          if (confirm('Beérkezett a díj: ' + c.price + '?' + (c.status === 'cancelled' ? ' Ezzel a felmondott előfizetés újraindul.' : ''))) act('admin/care/pay', (r) => 'Fizetve eddig: ' + huDate(r.paid_until));
+        } }, 'Befizetés (+ ' + (yearly ? '1 év' : '1 hónap') + ')'),
+        c.status === 'active' ? el('button', { class: 'btn small ghost', type: 'button', onclick: () => {
+          if (confirm('Rögzíted a felmondást? A karbantartás ' + (c.running ? 'eddig tart: ' + huDate(c.paid_until) : 'ma megszűnik') + '. Az ügyfél visszaigazoló emailt kap.')) act('admin/care/cancel', (r) => 'Felmondva, utolsó nap: ' + huDate(r.ends));
+        } }, 'Felmondás rögzítése') : null),
+      c.log ? el('div', { style: 'white-space:pre-wrap;font-size:.88rem' }, c.log) : null);
+    const opts = (pairs, cur) => pairs.map(([v, l]) => el('option', { value: v, selected: cur === v }, l));
+    const f = el('form', { class: 'form' },
+      el('div', { class: 'grid2' },
+        field('Csomag', el('select', { name: 'plan' }, opts(Object.entries(state.care.plans).map(([k, p]) => [k, p.name]), c.plan))),
+        field('Előfizetés', el('select', { name: 'cycle' }, opts([['monthly', 'Havi'], ['yearly', 'Éves (10 havi díj)']], c.cycle))),
+        field('Állapot', el('select', { name: 'status' }, opts([['pending', 'Megrendelve'], ['active', 'Aktív'], ['cancelled', 'Felmondva']], c.status))),
+        field('Fizetve eddig', el('input', { name: 'paid_until', type: 'date', value: c.paid_until || '' })),
+        field('Email', el('input', { name: 'email', type: 'email', required: true, value: c.email })),
+        field('Telefon', el('input', { name: 'phone', value: c.phone }))),
+      field('Weboldal', el('input', { name: 'website', value: c.website })),
+      field('Belső megjegyzés', el('textarea', { name: 'admin_note' }, c.admin_note || '')),
+      el('div', { class: 'row between' },
+        el('button', { class: 'btn ghost', type: 'button', style: 'color:var(--danger)', onclick: () => {
+          if (confirm('Végleg törlöd ' + c.name + ' megrendelését?')) act('admin/care/delete', () => 'Törölve');
+        } }, 'Törlés'),
+        el('button', { class: 'btn', type: 'submit' }, 'Mentés')));
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try { await api('admin/care/save', {}, Object.assign(Object.fromEntries(new FormData(f).entries()), { id: c.id })); toast('Mentve'); close(); go('care'); } catch (err) { fail(err); }
+    });
+    const close = modal(c.name, el('div', {}, top, f));
+  }
+
   // ---------------------------------------------------------------- letöltésszámláló
   function viewDownloads() {
     const d = state.downloads;
@@ -413,7 +483,7 @@
     try {
       const { admin } = await api('me');
       if (!admin) return showLogin();
-      await go('customers');
+      await go(location.hash === '#karbantartas' ? 'care' : 'customers');
       const m = location.hash.match(/^#c(\d+)$/); // email linkből
       if (m) openCustomer(Number(m[1]));
     } catch (e) { fail(e); }

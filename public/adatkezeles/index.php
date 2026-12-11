@@ -22,7 +22,7 @@ $controller = [
     'email'   => 'info@my-ai.hu',
     'phone'   => '+36 30 584 5937',
 ];
-$updated = '2026. november 28.';
+$updated = '2026. december 11.';
 
 $e = fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 $v = fn (string $s): string => $s !== '' ? $e($s) : '<mark>[kitöltendő]</mark>';
@@ -116,7 +116,7 @@ header('Content-Type: text/html; charset=utf-8');
   <h3>2.4. Tanítható chatbot</h3>
   <p>A weboldalon és az ügyfeleink weboldalán működő Tanítható chatbot egy szabályalapú chatbot: a kérdésben szereplő kulcsszavak alapján, előre megírt válaszokból felel. A kérdések feldolgozása a látogató böngészőjében történik — <strong>a beírt kérdéseket nem tároljuk, és nem továbbítjuk sem nekünk, sem harmadik félnek</strong>, mesterséges intelligencia szolgáltatást nem használ. Kérjük, ne adj meg a chatben személyes adatot.</p>
 
-  <h3>2.5. Megrendelés, előfizetés és vásárlás (Tanítható chatbot, önálló időpontfoglaló)</h3>
+  <h3>2.5. Megrendelés, előfizetés és vásárlás (Tanítható chatbot, önálló időpontfoglaló, weboldal-karbantartás)</h3>
   <table>
     <tr><th>Adatok</th><td>Cég / vállalkozás neve, kapcsolattartó neve, email cím, telefonszám, weboldal címe, számlázási név és cím, adószám, a megrendeléskor megadott üzenet, a befizetések és az előfizetés érvényessége, valamint a tanító felület belépési adatai (email cím, a jelszó csak visszafejthetetlen, hash formában) és a chatbot tudásbázisa. Az önálló időpontfoglaló vásárlásakor a vásárló neve, email címe, a letöltőkód és a letöltések száma és ideje.</td></tr>
     <tr><th>Cél</th><td>A megrendelés teljesítése, a szolgáltatás beállítása, díjbekérő és számla kiállítása, a lejárat előtti emlékeztetők küldése.</td></tr>

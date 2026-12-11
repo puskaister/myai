@@ -169,6 +169,7 @@ function page_end(): void { ?>
       <a href="/ingyenes/">Ingyenes</a>
       <a href="/kiberbiztonsag/">Kiberbiztonság</a>
       <a href="/fejlesztes/">Egyedi fejlesztés</a>
+      <a href="/karbantartas/">Weboldal-karbantartás</a>
       <a href="/adatkezeles/">Adatkezelési tájékoztató</a>
       <a href="/aszf/">ÁSZF</a>
       <a href="/rolunk/">Rólunk és impresszum</a>
