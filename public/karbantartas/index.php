@@ -99,7 +99,7 @@ page_start(
         <?php endforeach; ?>
       </div>
       <div class="care-know">
-        <div><h3>Mire jó az óra?</h3><p>Szöveg- és képcsere, új ár vagy nyitvatartás, új termék, új aloldal, kisebb javítás. A fel nem használt idő a hónap végén elvész. A csomagon felüli munka eseti díja 15 000 Ft + ÁFA / megkezdett óra, előre egyeztetett árajánlattal.</p></div>
+        <div><h3>Mire jó az óra?</h3><p>Szöveg- és képcsere, új ár vagy nyitvatartás, új termék, új aloldal, kisebb javítás. A fel nem használt idő a hónap végén elvész. A csomagon felüli munka óradíja 15 000 Ft + ÁFA (bruttó 19 050 Ft), előre egyeztetett árajánlattal.</p></div>
         <div><h3>Felmondás</h3><p>A havi előfizetés bármikor felmondható, a megkezdett hónap végére. Az éves a 12 hónap lejártával ér véget, és magától nem újul meg.</p></div>
         <div><h3>Mi nincs benne?</h3><p>A tárhely, a domain és a fizetős bővítmények díja, valamint a nagyobb fejlesztés. Arra külön árajánlatot adunk.</p></div>
       </div>
@@ -130,7 +130,7 @@ page_start(
           <label><input type="radio" name="cycle" value="monthly" checked><span>Havi</span></label>
           <label><input type="radio" name="cycle" value="yearly"><span>Éves</span></label>
         </fieldset>
-        <p class="care-sum"><span>Eseti díj: 15 000 Ft + ÁFA / megkezdett óra</span></p>
+        <p class="care-sum" aria-live="polite"><b id="sum-price">35 000 Ft + ÁFA / hó</b><span id="sum-note">bruttó 44 450 Ft, havonta előre. Felmondható a megkezdett hónap végére.</span></p>
         <div class="grid two" style="margin-top:0;gap:12px">
           <label>Cég / vállalkozás neve *<input name="company" required maxlength="150" autocomplete="organization"></label>
           <label>Kapcsolattartó neve *<input name="contact_name" required maxlength="120" autocomplete="name"></label>
@@ -177,9 +177,11 @@ page_start(
     // csomag és időszak: a kártyák, a kapcsoló és az űrlap együtt mozognak
     var form = $('care-form'), packs = $('csomagok');
     function sync() {
-      var yearly = form.elements.cycle.value === 'yearly';
+      var yearly = form.elements.cycle.value === 'yearly', net = NET[form.elements.plan.value] * (yearly ? 10 : 1);
       packs.classList.toggle('yearly', yearly);
       packs.querySelectorAll('[data-cycle]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.cycle === 'yearly') === yearly)); });
+      $('sum-price').textContent = ft(net) + ' + ÁFA / ' + (yearly ? 'év' : 'hó');
+      $('sum-note').textContent = 'bruttó ' + ft(net * 1.27) + (yearly ? ', egy évre előre. A 12 hónap lejártáig nem mondható fel.' : ', havonta előre. Felmondható a megkezdett hónap végére.');
     }
     form.addEventListener('change', sync);
     packs.addEventListener('click', function (e) {
