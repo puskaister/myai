@@ -1,7 +1,7 @@
 <?php
 // Tanítható chatbot – részletes oldal (my-ai.hu/appok/tanithato-chatbot/).
 // Fizetős szolgáltatás (havidíj); a megrendelés az /ugyintezes/ app API-jára megy,
-// az előfizetéseket az /ugyintezes/admin/ felületen kezeled. Az élő demó: /ugyintezes/.
+// az előfizetéseket az /admin/ felületen kezeled. Az élő demó: /ugyintezes/.
 // A beépítés módja szándékosan nem szerepel nyilvánosan — a beépítést mi végezzük.
 declare(strict_types=1);
 

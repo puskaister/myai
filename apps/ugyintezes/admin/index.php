@@ -1,11 +1,18 @@
 <?php
-// Tanítható chatbot – admin felület (megrendelések, előfizetések, tudásbázisok).
+// my-ai.hu admin felület (megrendelések, előfizetések, chatbotok, letöltések).
 declare(strict_types=1);
 
 require dirname(__DIR__) . '/api/lib/core.php';
 
+// A my-ai.hu-n a hivatalos cím a rövid /admin/ (public/admin/index.php); a régi ide visz.
+$short = defined('ADMIN_SHORT_URL');
+if (!$short && is_file(dirname(__DIR__, 2) . '/admin/index.php')) {
+    $query = (string) ($_SERVER['QUERY_STRING'] ?? '');
+    header('Location: /admin/' . ($query !== '' ? '?' . $query : ''), true, 302);
+    exit;
+}
 if (!app_installed()) {
-    header('Location: ../install.php');
+    header('Location: ' . ($short ? '/' . basename(dirname(__DIR__)) : '..') . '/install.php');
     exit;
 }
 $v = fn (string $file) => '../' . $file . '?v=' . @filemtime(dirname(__DIR__) . '/' . $file);
@@ -16,9 +23,10 @@ header('Cache-Control: no-store');
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<?php if ($short): ?><base href="/<?= h(basename(dirname(__DIR__))) ?>/admin/">
+<?php endif; ?><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Tanítható chatbot – admin</title>
+<title>my-ai.hu admin</title>
 <meta name="theme-color" content="#17695f">
 <link rel="stylesheet" href="<?= $v('assets/style.css') ?>">
 <style>
@@ -34,11 +42,11 @@ header('Cache-Control: no-store');
 <header class="topbar wide">
   <div class="topbar-inner">
     <div>
-      <div class="brand">Tanítható chatbot</div>
-      <div class="tagline">Megrendelések és előfizetések</div>
+      <div class="brand">my-ai.hu admin</div>
+      <div class="tagline">Megrendelések, előfizetések, chatbotok</div>
     </div>
     <span class="spacer"></span>
-    <a class="btn small ghost" style="color:var(--on-primary);border-color:currentColor" href="../" target="_blank" rel="noopener">Demó ↗</a>
+    <a class="btn small ghost" style="color:var(--on-primary);border-color:currentColor" href="../" target="_blank" rel="noopener">Chatbot demó ↗</a>
   </div>
 </header>
 <main id="admin" class="container wide"></main>

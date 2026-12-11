@@ -178,7 +178,7 @@
     const portal = el('div', { class: 'card form', style: 'margin-bottom:14px' },
       el('div', { class: 'row between' }, el('h3', { style: 'margin:0' }, 'Ügyfél belépése (saját tanítás)'),
         el('span', { class: 'badge' + (c.has_portal ? ' active' : '') }, c.has_portal ? 'Van belépése' : 'Még nincs belépése')),
-      el('p', { class: 'muted', style: 'margin:0' }, 'Az ügyfél a saját email címével lép be a ' + location.origin + location.pathname.replace(/admin\/.*$/, 'fiok/') + ' oldalon, és csak a saját chatbotját látja és tanítja.'),
+      el('p', { class: 'muted', style: 'margin:0' }, 'Az ügyfél a saját email címével lép be a ' + new URL('../fiok/', document.baseURI).href + ' oldalon, és csak a saját chatbotját látja és tanítja.'),
       el('div', { class: 'row' }, el('button', { class: 'btn small', type: 'button', onclick: async () => {
         if (!confirm('Elküldöd a belépési linket ide: ' + c.email + '?')) return;
         try { const r = await api('admin/customer/invite', {}, { id: c.id }); toast('Elküldve: ' + r.email); } catch (e) { fail(e); }
