@@ -99,7 +99,7 @@ page_start(
         <?php endforeach; ?>
       </div>
       <div class="care-know">
-        <div><h3>Mire jó az óra?</h3><p>Szöveg- és képcsere, új ár vagy nyitvatartás, új termék, új aloldal, kisebb javítás. A fel nem használt idő a hónap végén elvész.</p></div>
+        <div><h3>Mire jó az óra?</h3><p>Szöveg- és képcsere, új ár vagy nyitvatartás, új termék, új aloldal, kisebb javítás. A fel nem használt idő a hónap végén elvész. A csomagon felüli munka óradíja 15 000 Ft + ÁFA (bruttó 19 050 Ft), előre egyeztetett árajánlattal.</p></div>
         <div><h3>Felmondás</h3><p>A havi előfizetés bármikor felmondható, a megkezdett hónap végére. Az éves a 12 hónap lejártával ér véget, és magától nem újul meg.</p></div>
         <div><h3>Mi nincs benne?</h3><p>A tárhely, a domain és a fizetős bővítmények díja, valamint a nagyobb fejlesztés. Arra külön árajánlatot adunk.</p></div>
       </div>
