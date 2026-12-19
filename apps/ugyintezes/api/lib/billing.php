@@ -4,9 +4,10 @@ declare(strict_types=1);
 // Előfizetések: ár, érvényesség, befizetés rögzítése, lejárati emlékeztetők.
 // A beépített chatbot csak érvényes előfizetésnél kapja meg a tudásbázist (kb.php).
 
-// A my-ai.hu saját buboréka, a Followup oldalak (followup.my-ai.hu; followup.hu angolul és németül) buboréka,
-// a gumipont.hu (saját oldal) buboréka és a nyilvános demó mindig működik (fájlból, adatbázis nélkül).
-const BUILTIN_KBS = ['minta', 'my-ai', 'followup', 'followup-en', 'followup-de', 'gumipont'];
+// A my-ai.hu saját buboréka, a Followup oldalak (followup.my-ai.hu; followup.hu angolul és németül) buboréka
+// és a nyilvános demó mindig működik (fájlból, adatbázis nélkül). A gumipont.hu (saját oldal) buboréka
+// külön szabály (kb.php): a tudásbázisát élőben, a gumipont.hu saját adatbázisából tölti be.
+const BUILTIN_KBS = ['minta', 'my-ai', 'followup', 'followup-en', 'followup-de'];
 
 function price_gross(): int {
     $o = get_options();

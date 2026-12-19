@@ -23,6 +23,25 @@ if (in_array($id, BUILTIN_KBS, true)) {
     exit;
 }
 
+// A gumipont.hu saját buboréka: a tudásbázisát (témák, kulcsszavak, válaszok) a
+// gumipont.hu saját adatbázisa és admin felülete kezeli, mi csak élőben lekérjük
+// és rövid ideig gyorsítótárazzuk — ha a gumipont.hu épp nem elérhető, egy korábbi
+// gyorsítótárazott vagy a becsomagolt tartalék fájl szolgál ki.
+if ($id === 'gumipont') {
+    $cacheFile = __DIR__ . '/uploads/_kb_cache_gumipont.json';
+    $cacheTtl = 300;
+    if (!is_file($cacheFile) || (time() - filemtime($cacheFile)) >= $cacheTtl) {
+        $ctx = stream_context_create(['http' => ['timeout' => 4, 'ignore_errors' => true]]);
+        $remote = @file_get_contents('https://gumipont.hu/api/chatbot/public_kb.php', false, $ctx);
+        if ($remote !== false && json_decode($remote, true)) {
+            @file_put_contents($cacheFile, $remote);
+        }
+    }
+    if (is_file($cacheFile)) { readfile($cacheFile); exit; }
+    readfile(__DIR__ . '/ugyfelek/gumipont.json');
+    exit;
+}
+
 try {
     $c = app_installed() ? q_one('SELECT name, color, kb_json, status, paid_until FROM {customers} WHERE slug = ?', [$id]) : null;
 } catch (Throwable $e) {

@@ -90,11 +90,17 @@ button.send{font:600 .9rem var(--f);background:var(--accent);color:var(--accent-
     close();return html;
   }
   function add(role,html){var d=document.createElement('div');d.className='msg '+role;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  // Ha a tudásbázis megadja (naplo_url), a meg nem válaszolt kérdéseket elküldjük
+  // oda — az ügyfél így a saját admin felületén láthatja, mire nem talált témát a bot.
+  function logMiss(q){
+    if(typeof cfg.naplo_url!=='string'||!/^https:\/\//.test(cfg.naplo_url))return;
+    try{fetch(cfg.naplo_url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({q:q})}).catch(function(){})}catch(e){}
+  }
   function answer(q){
     add('user',esc(q));
     var res=match(q);
     setTimeout(function(){
-      if(!res.length){add('bot',render(cfg.nem_ertem||t.none));return}
+      if(!res.length){add('bot',render(cfg.nem_ertem||t.none));logMiss(q);return}
       var html='<h3>'+esc(res[0].t.title)+'</h3>'+render(res[0].t.answer);
       var more=res.slice(1,3).filter(function(x){return x.score>=res[0].score-1});
       if(more.length)html+='<p class="meta">'+esc(t.rel)+more.map(function(x){return esc(x.t.title)}).join(' · ')+'</p>';
