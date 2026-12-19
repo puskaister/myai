@@ -1,0 +1,186 @@
+{
+  "_leiras": "Gumipont.hu (gumi- és felniwebshop) tudásbázisa. Beépítő kód: data-ugyfel=\"gumipont\".",
+  "nev": "gumipont.hu – Kérdezz tőlünk",
+  "szin": "#C81E1E",
+  "udvozles": "Szia! Gumit vagy felnit keresel, vagy a rendeléseddel kapcsolatban van kérdésed? Kérdezz bátran, például a méret szerinti keresésről, a szállításról vagy a TPMS-szervizről.",
+  "nem_ertem": "Erre most nem tudok pontos választ. Válassz az alábbi témák közül, vagy nézd meg az Elérhetőségeink oldalt a gumipont.hu-n.",
+  "temak": [
+    {
+      "id": "gumikereses",
+      "title": "Gumi keresése méret alapján",
+      "keys": [
+        "gumi",
+        "gumit keresek",
+        "milyen gumit",
+        "méret",
+        "szélesség",
+        "profil",
+        "205/55",
+        "abroncs"
+      ],
+      "answer": "A gumikat a főoldalon, méret alapján tudod keresni: add meg a szélességet (pl. 205), a profilt (pl. 55) és a felniméretet (pl. R16) — ez a három szám mindig ott van a gumid oldalfalán. A szűrőkkel évszak (nyári/téli/négyévszakos) és jármű típus (személyautó/teherautó) szerint is tovább pontosíthatod a keresést.",
+      "elsobbseg": 1
+    },
+    {
+      "id": "felnikereses",
+      "title": "Felni keresése",
+      "keys": [
+        "felni",
+        "felnit keresek",
+        "alufelni",
+        "furat",
+        "osztókör",
+        "et érték",
+        "felni szélesség"
+      ],
+      "answer": "A felniket a Felni szűrőcsoportban tudod keresni: méret (coll), szélesség, furatok száma, osztókör és ET érték alapján. Ha nem vagy biztos a pontos adatokban, a forgalmi engedélyedben vagy a jelenlegi felnid oldalán megtalálod őket."
+    },
+    {
+      "id": "rendeles",
+      "title": "Rendelés leadása",
+      "keys": [
+        "hogyan rendelek",
+        "rendelés",
+        "rendel",
+        "kosár",
+        "megrendelés",
+        "vásárlás",
+        "vásárol",
+        "cég vagy magánszemély",
+        "cégként"
+      ],
+      "answer": "A kiválasztott termékeket a Kosárba gombbal tudod kosárba tenni, majd a kosárból indíthatod a rendelést. Meg kell adnod a neved, email címed, telefonszámod, és azt, hogy magánszemélyként vagy cégként vásárolsz (cég esetén az adószámot is). A rendelés leadásához el kell fogadnod a vásárlási feltételeket."
+    },
+    {
+      "id": "szallitas",
+      "title": "Szállítás és átvétel",
+      "keys": [
+        "szállítás",
+        "futár",
+        "kiszállítás",
+        "átvétel",
+        "átve",
+        "személyesen",
+        "szállítási díj",
+        "mennyi idő alatt érkezik"
+      ],
+      "answer": "Kétféle módon juthatsz hozzá a megrendelt termékekhez:\n- Futáros kiszállítás: a szállítási díj termékenként eltérő, a kosárban/rendelésnél pontosan látod az összesített díjat.\n- Személyes átvétel: ilyenkor egy egységes, fix átvételi díj érvényes.\nFutáros szállításnál a pontos címedet (irányítószám, város, utca, házszám) is meg kell adnod a rendelésnél."
+    },
+    {
+      "id": "fizetes",
+      "title": "Fizetési módok",
+      "keys": [
+        "fizetés",
+        "fizet",
+        "hogyan fizethetek",
+        "bankkártya",
+        "átutalás",
+        "készpénz",
+        "kártyás fizetés"
+      ],
+      "answer": "Fizethetsz bankkártyával, átutalással vagy készpénzzel. A bankkártyás fizetés jelenleg nem online történik az oldalon — arra a kiszállításkor/átvételkor, vagy előre egyeztetve, telefonon kerül sor."
+    },
+    {
+      "id": "rendelheto",
+      "title": "Ha nincs készleten egy termék",
+      "keys": [
+        "nincs készleten",
+        "elfogyott",
+        "rendelhető",
+        "utánrendelés",
+        "mikor érkezik"
+      ],
+      "answer": "Ha egy termék mellett \"Rendelhető (nincs készleten)\" felirat szerepel, azt is meg tudod rendelni — ez azt jelenti, hogy utánrendeléssel szerezzük be, a Kosárba gomb ilyenkor is aktív. A pontos beérkezési időről a rendelés visszaigazolásakor vagy egyeztetés során kapsz tájékoztatást."
+    },
+    {
+      "id": "tpms",
+      "title": "TPMS rendszerek javítása, programozása",
+      "keys": [
+        "tpms",
+        "gumiabroncs nyomásfigyelő",
+        "szenzor",
+        "nyomásfigyelő rendszer",
+        "programozás"
+      ],
+      "answer": "Vállaljuk a TPMS (gumiabroncs-nyomásfigyelő) rendszerek javítását és programozását. Az általunk forgalmazott, beszerelt szenzorokra 3 év garanciát vállalunk."
+    },
+    {
+      "id": "felnifelujitas",
+      "title": "Felni felújítás, fényezés",
+      "keys": [
+        "felni felújítás",
+        "felújít",
+        "fényezés",
+        "fényez",
+        "felni javítás",
+        "javít",
+        "diamond cutting",
+        "karcos felni",
+        "karcos",
+        "sérült felni",
+        "sérült"
+      ],
+      "answer": "Vállaljuk az alufelnik teljes felújítását: fényezését és felületvisszaállítását Diamond Cutting technológiával — így a karcos, sérült vagy fakult felnik is újra szép kivitelűek lehetnek.",
+      "elsobbseg": 2
+    },
+    {
+      "id": "idopontfoglalas",
+      "title": "Időpontfoglalás szervizre",
+      "keys": [
+        "időpontfoglalás",
+        "időpont",
+        "szerviz időpont",
+        "gumicsere időpont",
+        "foglalás"
+      ],
+      "answer": "Szerviz-időpontot a weboldal menüsorában található piros \"ONLINE Időpontfoglalás\" gombra kattintva tudsz foglalni — ez átvisz a saját időpontfoglaló felületünkre, ahol kiválaszthatod a neked megfelelő időpontot."
+    },
+    {
+      "id": "garanciavisszakuldes",
+      "title": "Garancia, elállás, visszaküldés",
+      "keys": [
+        "garancia",
+        "elállás",
+        "visszaküldés",
+        "visszaküld",
+        "vissza",
+        "reklamáció",
+        "vásárlási feltételek",
+        "jótállás"
+      ],
+      "answer": "A garanciára, az elállási jogra és a visszaküldés menetére vonatkozó részleteket a Vásárlási feltételek oldalon találod (a menüsor \"Egyéb információk\" pontja alatt)."
+    },
+    {
+      "id": "adatkezeles",
+      "title": "Adatkezelés, személyes adatok",
+      "keys": [
+        "adatkezelés",
+        "személyes adat",
+        "adat",
+        "gdpr",
+        "adatvédelem"
+      ],
+      "answer": "Az adataid kezeléséről az Adatkezelés oldalon (a menüsor \"Egyéb információk\" pontja alatt) olvashatsz részletesen."
+    },
+    {
+      "id": "kapcsolat",
+      "title": "Kapcsolat, elérhetőség",
+      "keys": [
+        "kapcsolat",
+        "elérhetőség",
+        "telefon",
+        "email",
+        "e-mail",
+        "hívjalak",
+        "írjak",
+        "ember",
+        "ügyintéző",
+        "nyitvatartás",
+        "hol talál",
+        "talál"
+      ],
+      "answer": "Az aktuális elérhetőségeinket (cím, telefonszám, email) az Elérhetőségeink oldalon találod a menüsorban.",
+      "elsobbseg": 1
+    }
+  ]
+}
