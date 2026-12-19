@@ -31,8 +31,18 @@ if ($id === 'gumipont') {
     $cacheFile = __DIR__ . '/uploads/_kb_cache_gumipont.json';
     $cacheTtl = 300;
     if (!is_file($cacheFile) || (time() - filemtime($cacheFile)) >= $cacheTtl) {
-        $ctx = stream_context_create(['http' => ['timeout' => 4, 'ignore_errors' => true]]);
-        $remote = @file_get_contents('https://gumipont.hu/api/chatbot/public_kb.php', false, $ctx);
+        $remote = false;
+        if (function_exists('curl_init')) {
+            $ch = curl_init('https://gumipont.hu/api/chatbot/public_kb.php');
+            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 4, CURLOPT_FOLLOWLOCATION => true]);
+            $res = curl_exec($ch);
+            if ($res !== false && curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200) $remote = $res;
+            curl_close($ch);
+        }
+        if ($remote === false && ini_get('allow_url_fopen')) {
+            $ctx = stream_context_create(['http' => ['timeout' => 4, 'ignore_errors' => true]]);
+            $remote = @file_get_contents('https://gumipont.hu/api/chatbot/public_kb.php', false, $ctx);
+        }
         if ($remote !== false && json_decode($remote, true)) {
             @file_put_contents($cacheFile, $remote);
         }
