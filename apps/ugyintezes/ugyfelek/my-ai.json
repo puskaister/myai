@@ -25,7 +25,7 @@
         "pénz",
         "forint"
       ],
-      "answer": "Áraink:\n- Online időpontfoglaló nálunk üzemeltetve: 29 990 Ft + ÁFA egyszeri beállítás (bruttó 38 087 Ft) + 2 990 Ft + ÁFA / hó üzemeltetési díj (bruttó 3 797 Ft), és minden üzemeltetési gond a miénk\n- Önálló időpontfoglaló a saját tárhelyedre: egyszeri 29 990 Ft + ÁFA (bruttó 38 087 Ft); igény szerint telepítjük: egyszeri 19 000 Ft + ÁFA\n- Tanítható chatbot: 5 000 Ft + ÁFA / hó (bruttó 6 350 Ft), havonta lemondható\n- Évfordulók, Bevásárlólista, Látogatószámláló: ingyenesen letölthető\n- Egyedi weboldal, app vagy rendszer: a feladattól függ, rövid egyeztetés után pontos árajánlatot adunk\nAjánlatkérés: E-mail: info@my-ai.hu · Telefon: +36 30 584 5937",
+      "answer": "Áraink:\n- Online időpontfoglaló nálunk üzemeltetve: 29 990 Ft + ÁFA egyszeri beállítás (bruttó 38 087 Ft) + 2 990 Ft + ÁFA / hó üzemeltetési díj (bruttó 3 797 Ft), és minden üzemeltetési gond a miénk\n- Önálló időpontfoglaló a saját tárhelyedre: egyszeri 29 990 Ft + ÁFA (bruttó 38 087 Ft); igény szerint telepítjük: egyszeri 19 000 Ft + ÁFA\n- Tanítható chatbot: 5 000 Ft + ÁFA / hó (bruttó 6 350 Ft), havonta lemondható\n- Weboldal-karbantartás: 20 000 Ft + ÁFA / hó-tól\n- Kiberbiztonsági beállítás: 19 900 Ft + ÁFA-tól, csomagban 79 900 Ft + ÁFA\n- Évfordulók, Bevásárlólista, Látogatószámláló: ingyenesen letölthető\n- Egyedi weboldal, app vagy rendszer: a feladattól függ, rövid egyeztetés után pontos árajánlatot adunk\nAjánlatkérés: E-mail: info@my-ai.hu · Telefon: +36 30 584 5937",
       "elsobbseg": 1
     },
     {
@@ -567,6 +567,99 @@
         "hacker"
       ],
       "answer": "- Minden cég adatai külön kezelve\n- Védett admin belépés, a jelszavakat csak visszafejthetetlen (hash) formában tároljuk\n- Robotok elleni védelem és titkosított (HTTPS) kapcsolat\nElfelejtett jelszó esetén az app belépési oldalán emailben új jelszót kérhetsz."
+    },
+    {
+      "id": "kiberbiztonsag",
+      "title": "Kiberbiztonság",
+      "keys": [
+        "kiber",
+        "adathalász",
+        "zsarolóvírus",
+        "vírus",
+        "hekker",
+        "hacker",
+        "csalás",
+        "csaló",
+        "feltörték",
+        "kétlépcsős"
+      ],
+      "answer": "Kiscégeknek segítünk a védelemben, informatikus nélkül is:\n- Ingyenes gyorsellenőrzés: 10 perc, pontszám és teendőlista\n- Ingyenes heti domain-figyelés\n- Ingyenes hamis számla figyelő\n- Beállítjuk helyetted: 19 900 Ft + ÁFA-tól, csomagban 79 900 Ft + ÁFA\nÉrdemes a gyorsellenőrzéssel kezdeni: my-ai.hu/kiberbiztonsag/gyorsellenorzes\nHa már megtörtént a baj, és csalónak utaltál, azonnal hívd a bankodat. Utána hívj minket is: +36 30 584 5937.",
+      "elsobbseg": 2
+    },
+    {
+      "id": "gyorsellenorzes",
+      "title": "Kiberbiztonsági gyorsellenőrzés",
+      "keys": [
+        "gyorsellenőrzés",
+        "gyors ellenőrzés",
+        "mennyire védett",
+        "mennyire vagyok védett",
+        "teendőlista",
+        "pontszám",
+        "biztonsági ellenőrzés",
+        "biztonsági teszt",
+        "biztonsági felmérés",
+        "audit"
+      ],
+      "answer": "Ingyenes, kb. 10 perc, regisztráció és telepítés nélkül:\n1. Megadod a céged domainjét, és nyilvános adatokból megnézzük az e-mail-védelmet (SPF, DKIM, DMARC) és a weboldal titkosítását.\n2. Válaszolsz 15 egyszerű kérdésre. A „nem tudom” is jó válasz.\n3. A 0–100-as pontszámot azonnal látod. A részletes teendőlistát kérésre e-mailben küldjük.\nTájékoztató jellegű, nem helyettesít teljes biztonsági auditot.\nItt indíthatod: my-ai.hu/kiberbiztonsag/gyorsellenorzes",
+      "elsobbseg": 4
+    },
+    {
+      "id": "domain-figyeles",
+      "title": "Heti domain-figyelés",
+      "keys": [
+        "domain figyelés",
+        "domainfigyelés",
+        "domain figyel",
+        "figyelitek a domain",
+        "tanúsítvány",
+        "ssl",
+        "mx rekord",
+        "heti figyelés",
+        "figyelés leállítása"
+      ],
+      "answer": "Hetente megvizsgáljuk a céged domainjét, ingyen. E-mailben szólunk, ha:\n- 21, majd 7 nap múlva lejár a weboldal tanúsítványa, vagy érvénytelen lett\n- megváltozik vagy eltűnik az SPF-, DKIM-, DMARC- vagy MX-rekord\nHa minden rendben, havonta egy rövid összefoglalót küldünk.\nÍgy indítod el:\n1. Vizsgáld meg a domaint a gyorsellenőrzésben.\n2. A teendőlista kérésénél jelöld be az „Ingyenes heti domain-figyelés” mezőt.\n3. Kattints a levélben kapott linkre.\nE-mail-címenként 1 domain figyelhető, és bármikor leállítható.\nRészletek: my-ai.hu/kiberbiztonsag/domain-figyeles",
+      "elsobbseg": 4
+    },
+    {
+      "id": "szamla-figyelo",
+      "title": "Hamis számla figyelő",
+      "keys": [
+        "hamis számla",
+        "számla figyelő",
+        "számlafigyelő",
+        "új bankszámlaszám",
+        "megváltozott a bankszámlaszám",
+        "megváltozott a számlaszám",
+        "bankszámlaszám",
+        "számlaszám",
+        "iban",
+        "gyanús számla",
+        "átverős számla"
+      ],
+      "answer": "Ingyenes eszköz utalás előttre. Húzd be a számla PDF-jét vagy másold be a szövegét, és szól, ha a bankszámlaszám eltér attól, amit a partnernél korábban ellenőriztél.\n- A számla nem hagyja el a gépedet, a partnerlista is a böngésződben marad\n- Regisztráció nem kell\n- Új partnernél nem tudja megmondani, hogy valódi-e a számlaszám\nAranyszabály: új számlaszámra csak azután utalj, hogy felhívtad a partnert egy korábbról ismert számon, nem azon, ami a levélben áll. Ha már utaltál egy csalónak, azonnal hívd a bankodat.\nKipróbálás: my-ai.hu/kiberbiztonsag/szamla-figyelo",
+      "elsobbseg": 3
+    },
+    {
+      "id": "kiber-beallitas",
+      "title": "Kiberbiztonsági beállítás",
+      "keys": [
+        "spf",
+        "dkim",
+        "dmarc",
+        "beállítjátok helyettem",
+        "kiberbiztonsági beállítás",
+        "kiberbiztonsági csomag",
+        "kiberbiztonság ára",
+        "kerül a kiberbiztonság",
+        "kétlépcsős azonosítás",
+        "mentés beállítása",
+        "spamben landol",
+        "nevemben küld",
+        "hamisítják"
+      ],
+      "answer": "Ha nincs informatikusod, elvégezzük a gyorsellenőrzés teendőit:\n- SPF, DKIM és DMARC beállítása: 19 900 Ft / domain\n- Kétlépcsős azonosítás: 4 990 Ft / fiók, legalább 3 fióktól\n- Mentés beállítása és visszaállítási próba: 29 900 Ft, a felhőtárhely díja külön\n- Csomag, a teljes teendőlista legfeljebb 5 főig, távolról: 79 900 Ft, helyszínen +20 000 Ft\nAz árak az ÁFA-t nem tartalmazzák.\nAz SPF, a DKIM és a DMARC azt nehezíti meg, hogy más a céged nevében küldjön levelet.\nAjánlatkérés: info@my-ai.hu vagy +36 30 584 5937",
+      "elsobbseg": 5
     },
     {
       "id": "karbantartas",
