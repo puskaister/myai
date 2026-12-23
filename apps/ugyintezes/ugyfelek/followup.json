@@ -1,7 +1,7 @@
 {
   "nev": "Followup – Kérdezzen tőlünk",
   "szin": "#0f5c63",
-  "udvozles": "Jó napot! A Followup segédje vagyok. Kérdezzen az árakról, az ingyenes 45 napos próbáról, arról, mit tud a program, vagy hogyan kell benne számlát, érdeklődőt rögzíteni.\nA kérdéseit nem tároljuk.",
+  "udvozles": "Jó napot! A Followup segédje vagyok. Kérdezzen az árakról, az ingyenes 10 napos próbáról, arról, mit tud a program, vagy hogyan kell benne számlát, érdeklődőt rögzíteni.\nA kérdéseit nem tároljuk.",
   "nem_ertem": "Erre most nem tudok pontos választ. Próbálja egyszerűbben, például: „mennyibe kerül?”, „hogyan működik a próba?”, vagy válasszon a fenti témák közül.\nEmberrel is beszélhet: info@my-ai.hu · +36 30 584 5937.",
   "temak_utan": "vagy kérdezzen",
   "temak": [
@@ -40,7 +40,7 @@
         "mennyit kell fizetni",
         "befektetés"
       ],
-      "answer": "Followup szoftver: 149 000 Ft + ÁFA egyszeri bevezető ár (tervezett ár: 499 000 Ft + ÁFA), teljes telepítési leírással.\nIgény szerint:\n- Telepítés a saját tárhelyére: 100 000 Ft + ÁFA, egyszeri\n- Karbantartás (technikai karbantartás, frissítés, védelem): 30 000 Ft + ÁFA / hó\n- Üzemeltetés nálunk, karbantartással együtt: 39 000 Ft + ÁFA / hó, így tárhellyel sem kell bajlódnia\n- A 45 napos ingyenes próbából nálunk maradva: 19 000 Ft + ÁFA / hó\nAjánlatkérés: info@my-ai.hu · +36 30 584 5937",
+      "answer": "Decemberi akció: 2026. december 31-ig (és az addig elindított ingyenes próbák végéig) 99 000 Ft + ÁFA a 149 000 Ft helyett, és nálunk üzemeltetve az első 12 hónapban nincs havidíj. Részletek: followup.hu/hu/akcio.php\n\nFollowup szoftver: 149 000 Ft + ÁFA egyszeri bevezető ár (tervezett ár: 499 000 Ft + ÁFA), teljes telepítési leírással, akárhány munkatárssal.\nIgény szerint:\n- Üzemeltetés nálunk, karbantartással együtt: 9 990 Ft + ÁFA / hó, így tárhellyel sem kell bajlódnia\n- A saját tárhelyén nincs havidíj; ha kéri, oda telepítjük vagy átköltöztetjük az adataival: 29 900 Ft + ÁFA, egyszeri\nAjánlatkérés: info@my-ai.hu · +36 30 584 5937",
       "elsobbseg": 1
     },
     {
@@ -52,11 +52,11 @@
         "ingyen",
         "ingyenes",
         "teszt",
-        "45 nap",
+        "10 nap",
         "demó verzió",
         "kockázat"
       ],
-      "answer": "45 napig ingyen kipróbálhatja, bankkártya nélkül.\n1. Regisztrál: cégnév, név, email és jelszó. Emailben aktiváló linket kap.\n2. Kipróbálja: saját, csak Önnek elérhető részt kap, egy kitalált asztalosüzem mintaadataival. A mintát tételenként is törölheti, és rögzítheti a saját számláit.\n3. Dönt: marad nálunk, vagy elviszi a programot az adataival a saját tárhelyére.\nA próba alatt a levelek csak Önhöz érkeznek, a partnereihez nem mennek ki.\nIndítás: followup.my-ai.hu/proba.php",
+      "answer": "10 napig ingyen kipróbálhatja, bankkártya nélkül.\n1. Regisztrál: cégnév, név, email és jelszó. Emailben aktiváló linket kap.\n2. Kipróbálja: saját, csak Önnek elérhető részt kap, egy kitalált asztalosüzem mintaadataival. A mintát tételenként is törölheti, és rögzítheti a saját számláit.\n3. Dönt: marad nálunk, vagy elviszi a programot az adataival a saját tárhelyére.\nA próba alatt a levelek csak Önhöz érkeznek, a partnereihez nem mennek ki.\nIndítás: followup.my-ai.hu/proba.php",
       "elsobbseg": 1
     },
     {
@@ -258,7 +258,7 @@
         "domain",
         "aldomain"
       ],
-      "answer": "Ha nem akar tárhellyel bajlódni, üzemeltetjük Ön helyett: tárhely, adatbázis, https, levelezés, időzítő, mentések, frissítések és karbantartás.\nDíja a szoftver árán (149 000 Ft + ÁFA) felül 39 000 Ft + ÁFA / hó, az ingyenes próbából átlépőknek 19 000 Ft + ÁFA / hó.\nÖnnek csak a beállításokhoz szükséges adatokat kell megadnia. Ha a saját domainjén szeretné elérni, ehhez egyetlen DNS-bejegyzés kell."
+      "answer": "Ha nem akar tárhellyel bajlódni, üzemeltetjük Ön helyett: tárhely, adatbázis, https, levelezés, időzítő, mentések, frissítések és karbantartás.\nDíja a szoftver árán (149 000 Ft + ÁFA) felül 9 990 Ft + ÁFA / hó. A decemberi akcióban (2026. december 31-ig, és az addig elindított próbák végéig) a szoftver 99 000 Ft + ÁFA, és az első 12 hónapban nincs havidíj.\nÖnnek csak a beállításokhoz szükséges adatokat kell megadnia. Ha a saját domainjén szeretné elérni, ehhez egyetlen DNS-bejegyzés kell."
     },
     {
       "id": "telepites",
@@ -311,7 +311,7 @@
       "keys": [
         "próba után",
         "lejár",
-        "45 nap után",
+        "10 nap után",
         "letölt",
         "elvisz",
         "csomag",
@@ -323,7 +323,7 @@
         "utána mi",
         "mi történik"
       ],
-      "answer": "A 45 nap után a próbaverzió zárolódik, magától semmi nem indul el és nem kerül pénzbe. Két lehetőség közül választhat:\n- Marad nálunk, ugyanitt, a meglévő adataival: 149 000 Ft + ÁFA egyszeri, majd 19 000 Ft + ÁFA / hó, karbantartással, frissítéssel, védelemmel. Tárhellyel, domainnal, üzemeltetéssel nem kell bajlódnia.\n- Elviszi a programot az adataival a saját tárhelyére: 149 000 Ft + ÁFA. A telepítést (100 000 Ft + ÁFA) és a karbantartást (30 000 Ft + ÁFA / hó) igény szerint vállaljuk.\nHa nem folytatja, a zárolás után 30 nappal az adatai törlődnek.",
+      "answer": "A 10 nap után a próbaverzió zárolódik, magától semmi nem indul el és nem kerül pénzbe. Két lehetőség közül választhat:\n- Marad nálunk, ugyanitt, a meglévő adataival: 149 000 Ft + ÁFA egyszeri, majd 9 990 Ft + ÁFA / hó, karbantartással, frissítéssel, védelemmel. Tárhellyel, domainnal, üzemeltetéssel nem kell bajlódnia.\n- Elviszi a programot az adataival a saját tárhelyére: 149 000 Ft + ÁFA, további díj nélkül. A költöztetést igény szerint vállaljuk: 29 900 Ft + ÁFA.\nDecemberi akció: ha a próbát 2026. december 31-ig elindította, a próba végéig 99 000 Ft + ÁFA-ért rendelheti meg, és nálunk üzemeltetve az első 12 hónapban nincs havidíj.\nHa nem folytatja, a zárolás után 30 nappal az adatai törlődnek.",
       "elsobbseg": 1
     },
     {

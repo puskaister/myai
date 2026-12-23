@@ -2,7 +2,7 @@
   "nyelv": "de",
   "nev": "Followup – Fragen Sie uns",
   "szin": "#0f5c63",
-  "udvozles": "Guten Tag! Ich bin der Followup-Assistent. Fragen Sie mich nach den Preisen, der kostenlosen 45-Tage-Testversion, was das Programm kann oder wie man darin eine Rechnung oder eine Anfrage erfasst.\nIhre Fragen werden nicht gespeichert.",
+  "udvozles": "Guten Tag! Ich bin der Followup-Assistent. Fragen Sie mich nach den Preisen, der kostenlosen 10-Tage-Testversion, was das Programm kann oder wie man darin eine Rechnung oder eine Anfrage erfasst.\nIhre Fragen werden nicht gespeichert.",
   "nem_ertem": "Darauf habe ich gerade keine genaue Antwort. Versuchen Sie es einfacher, z. B. „Was kostet es?“ oder „Wie funktioniert die Testversion?“, oder wählen Sie eines der Themen oben.\nSie können auch mit einem Menschen sprechen: info@my-ai.hu · +36 30 584 5937.",
   "temak_utan": "oder stellen Sie eine Frage",
   "temak": [
@@ -35,7 +35,7 @@
         "euro",
         "bezahlen"
       ],
-      "answer": "Followup-Software: 399 € zzgl. MwSt. einmaliger Einführungspreis (geplanter Preis: 1.290 € zzgl. MwSt.), mit vollständiger Installationsanleitung.\nOptional:\n- Installation auf Ihrem eigenen Webspace: 269 € zzgl. MwSt., einmalig\n- Wartung (technische Wartung, Aktualisierung, Absicherung): 79 € zzgl. MwSt. / Monat\n- Betrieb bei uns, inklusive Wartung: 99 € zzgl. MwSt. / Monat – ohne Hosting-Aufwand\n- Nach der kostenlosen 45-Tage-Testversion bei uns bleiben: 49 € zzgl. MwSt. / Monat\nAngebote: info@my-ai.hu · +36 30 584 5937",
+      "answer": "Followup-Software: 399 € zzgl. MwSt. einmaliger Einführungspreis (geplanter Preis: 1.290 € zzgl. MwSt.), mit vollständiger Installationsanleitung.\nOptional:\n- Installation auf Ihrem eigenen Webspace: 269 € zzgl. MwSt., einmalig\n- Wartung (technische Wartung, Aktualisierung, Absicherung): 79 € zzgl. MwSt. / Monat\n- Betrieb bei uns, inklusive Wartung: 99 € zzgl. MwSt. / Monat – ohne Hosting-Aufwand\n- Nach der kostenlosen 10-Tage-Testversion bei uns bleiben: 49 € zzgl. MwSt. / Monat\nAngebote: info@my-ai.hu · +36 30 584 5937",
       "elsobbseg": 1
     },
     {
@@ -48,10 +48,10 @@
         "ausprobieren",
         "kostenlos",
         "gratis",
-        "45 tage",
+        "10 tage",
         "risiko"
       ],
-      "answer": "Sie können Followup 45 Tage kostenlos testen, ohne Kreditkarte.\n1. Registrieren: Firmenname, Name, E-Mail und Passwort. Sie erhalten einen Aktivierungslink per E-Mail.\n2. Testen: Sie bekommen einen eigenen Bereich mit den Beispieldaten einer erfundenen Tischlerei. Die Beispiele können Sie einzeln löschen und Ihre eigenen Rechnungen erfassen.\n3. Entscheiden: bei uns bleiben oder das Programm mit Ihren Daten auf Ihren eigenen Webspace mitnehmen.\nWährend der Testphase gehen E-Mails nur an Sie, nie an Ihre Partner.\nStart: auf followup.hu, mit der Schaltfläche „45 Tage kostenlos testen“.",
+      "answer": "Sie können Followup 10 Tage kostenlos testen, ohne Kreditkarte.\n1. Registrieren: Firmenname, Name, E-Mail und Passwort. Sie erhalten einen Aktivierungslink per E-Mail.\n2. Testen: Sie bekommen einen eigenen Bereich mit den Beispieldaten einer erfundenen Tischlerei. Die Beispiele können Sie einzeln löschen und Ihre eigenen Rechnungen erfassen.\n3. Entscheiden: bei uns bleiben oder das Programm mit Ihren Daten auf Ihren eigenen Webspace mitnehmen.\nWährend der Testphase gehen E-Mails nur an Sie, nie an Ihre Partner.\nStart: auf followup.hu, mit der Schaltfläche „10 Tage kostenlos testen“.",
       "elsobbseg": 1
     },
     {
@@ -311,7 +311,7 @@
         "nach der testversion",
         "nach dem test",
         "lauft ab",
-        "nach 45 tagen",
+        "nach 10 tagen",
         "herunterladen",
         "mitnehmen",
         "paket",
@@ -320,7 +320,7 @@
         "geloscht",
         "was passiert"
       ],
-      "answer": "Nach 45 Tagen wird die Testversion gesperrt; nichts startet automatisch und nichts kostet Geld. Sie haben zwei Möglichkeiten:\n- Bei uns bleiben, unter derselben Adresse mit Ihren Daten: 399 € zzgl. MwSt. einmalig, danach 49 € zzgl. MwSt. / Monat, mit Wartung, Aktualisierung und Absicherung. Kein Aufwand mit Hosting, Domain oder Betrieb.\n- Das Programm mit Ihren Daten auf Ihren eigenen Webspace mitnehmen: 399 € zzgl. MwSt. Installation (269 € zzgl. MwSt.) und Wartung (79 € zzgl. MwSt. / Monat) auf Wunsch.\nWenn Sie nicht weitermachen, werden Ihre Daten 30 Tage nach der Sperrung gelöscht.",
+      "answer": "Nach 10 Tagen wird die Testversion gesperrt; nichts startet automatisch und nichts kostet Geld. Sie haben zwei Möglichkeiten:\n- Bei uns bleiben, unter derselben Adresse mit Ihren Daten: 399 € zzgl. MwSt. einmalig, danach 49 € zzgl. MwSt. / Monat, mit Wartung, Aktualisierung und Absicherung. Kein Aufwand mit Hosting, Domain oder Betrieb.\n- Das Programm mit Ihren Daten auf Ihren eigenen Webspace mitnehmen: 399 € zzgl. MwSt. Installation (269 € zzgl. MwSt.) und Wartung (79 € zzgl. MwSt. / Monat) auf Wunsch.\nWenn Sie nicht weitermachen, werden Ihre Daten 30 Tage nach der Sperrung gelöscht.",
       "elsobbseg": 1
     },
     {
