@@ -174,6 +174,7 @@ function page_end(): void { ?>
       <a href="/adatkezeles/">Adatkezelési tájékoztató</a>
       <a href="/aszf/">ÁSZF</a>
       <a href="/rolunk/">Rólunk és impresszum</a>
+      <a href="https://nagyszinezo.hu/" rel="noopener" target="_blank">Nagy színező időseknek</a>
       <a href="<?= e(SITE['linkedin']) ?>" rel="noopener" target="_blank">LinkedIn</a>
       <button type="button" class="footer-btn" onclick="window.myaiConsent && myaiConsent.open()">Süti-beállítások</button>
     </span>
