@@ -38,7 +38,7 @@
         "euro",
         "pay for"
       ],
-      "answer": "Followup software: €399 + VAT one-off introductory price (planned price: €1,290 + VAT), with a full installation guide.\nOptional:\n- Installation on your own web hosting: €269 + VAT, one-off\n- Maintenance (technical maintenance, updates, protection): €79 + VAT / month\n- Hosting by us, maintenance included: €99 + VAT / month – no need to deal with hosting\n- Staying with us after the free 10-day trial: €49 + VAT / month\nQuotes: info@my-ai.hu · +36 30 584 5937",
+      "answer": "Followup software: €399 + VAT one-off introductory price (planned price: €1,290 + VAT), with a full installation guide.\nOptional:\n- Hosting by us, maintenance included: €29 + VAT / month – no need to deal with hosting\n- On your own web hosting there is no monthly fee; on request we install it there or move it with your data: €99 + VAT, one-off\nQuotes: info@my-ai.hu · +36 30 584 5937",
       "elsobbseg": 1
     },
     {
@@ -258,7 +258,7 @@
         "domain",
         "subdomain"
       ],
-      "answer": "If you don't want to deal with hosting, we run it for you: web space, database, https, email, scheduler, backups, updates and maintenance.\nThe fee is €99 + VAT / month on top of the software price (€399 + VAT); after the free trial it is €49 + VAT / month.\nYou only provide the details for the settings. To use your own domain, a single DNS record is all it takes."
+      "answer": "If you don't want to deal with hosting, we run it for you: web space, database, https, email, scheduler, backups, updates and maintenance.\nThe fee is €29 + VAT / month on top of the software price (€399 + VAT).\nYou only provide the details for the settings. To use your own domain, a single DNS record is all it takes."
     },
     {
       "id": "install",
@@ -271,7 +271,7 @@
         "setup",
         "system administrator"
       ],
-      "answer": "You get the program with a full installation guide: your IT person can set it up on your own web hosting.\nNobody to install it? We'll do it: €269 + VAT, one-off.\nOn request we also take care of technical maintenance, updates and protection: €79 + VAT / month."
+      "answer": "You get the program with a full installation guide: your IT person can set it up on your own web hosting.\nNobody to install it? We'll do it, and move your trial data too if you have any: €99 + VAT, one-off.\nThere is no monthly fee on your own hosting."
     },
     {
       "id": "requirements",
@@ -304,7 +304,7 @@
         "if something breaks",
         "broken"
       ],
-      "answer": "Maintenance – technical maintenance, updates and protection of the website – is €79 + VAT / month if you use the program on your own hosting. If we host it, maintenance is included in the hosting fee."
+      "answer": "If we host the program, maintenance (updates, backups, protection) is included in the hosting fee of €29 + VAT / month. If you use it on your own hosting, there is no monthly fee."
     },
     {
       "id": "after_trial",
@@ -321,7 +321,7 @@
         "deleted",
         "what happens"
       ],
-      "answer": "After 10 days the trial is locked; nothing starts automatically and nothing costs money. You can choose:\n- Stay with us, at the same address with your existing data: €399 + VAT one-off, then €49 + VAT / month, with maintenance, updates and protection. No hosting, domain or operation to worry about.\n- Take the program and your data to your own hosting: €399 + VAT. Installation (€269 + VAT) and maintenance (€79 + VAT / month) on request.\nIf you don't continue, your data is deleted 30 days after the trial is locked.",
+      "answer": "After 10 days the trial is locked; nothing starts automatically and nothing costs money. You can choose:\n- Stay with us, at the same address with your existing data: €399 + VAT one-off, then €29 + VAT / month, with maintenance, updates and protection. No hosting, domain or operation to worry about.\n- Take the program and your data to your own hosting: €399 + VAT, with no further fees. We can move it for you on request: €99 + VAT.\nIf you don't continue, your data is deleted 30 days after the trial is locked.",
       "elsobbseg": 1
     },
     {

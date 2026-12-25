@@ -40,7 +40,8 @@
         "mennyit kell fizetni",
         "befektetés"
       ],
-      "answer": "Decemberi akció: 2026. december 31-ig (és az addig elindított ingyenes próbák végéig) 99 000 Ft + ÁFA a 149 000 Ft helyett, és nálunk üzemeltetve az első 12 hónapban nincs havidíj. Részletek: followup.hu/hu/akcio.php\n\nFollowup szoftver: 149 000 Ft + ÁFA egyszeri bevezető ár (tervezett ár: 499 000 Ft + ÁFA), teljes telepítési leírással, akárhány munkatárssal.\nIgény szerint:\n- Üzemeltetés nálunk, karbantartással együtt: 9 990 Ft + ÁFA / hó, így tárhellyel sem kell bajlódnia\n- A saját tárhelyén nincs havidíj; ha kéri, oda telepítjük vagy átköltöztetjük az adataival: 29 900 Ft + ÁFA, egyszeri\nAjánlatkérés: info@my-ai.hu · +36 30 584 5937",
+      "answer": "Followup szoftver: 149 000 Ft + ÁFA egyszeri bevezető ár (tervezett ár: 499 000 Ft + ÁFA), teljes telepítési leírással, akárhány munkatárssal.\nIgény szerint:\n- Üzemeltetés nálunk, karbantartással együtt: 9 990 Ft + ÁFA / hó, így tárhellyel sem kell bajlódnia\n- A saját tárhelyén nincs havidíj; ha kéri, oda telepítjük vagy átköltöztetjük az adataival: 29 900 Ft + ÁFA, egyszeri\nAjánlatkérés: info@my-ai.hu · +36 30 584 5937",
+      "akcio": {"ig": "2026-12-31", "answer": "Decemberi akció: 2026. december 31-ig (és az addig elindított ingyenes próbák végéig) 99 000 Ft + ÁFA a 149 000 Ft helyett, és nálunk üzemeltetve az első 12 hónapban nincs havidíj. Részletek: followup.hu/hu/akcio.php\n\nFollowup szoftver: 149 000 Ft + ÁFA egyszeri bevezető ár (tervezett ár: 499 000 Ft + ÁFA), teljes telepítési leírással, akárhány munkatárssal.\nIgény szerint:\n- Üzemeltetés nálunk, karbantartással együtt: 9 990 Ft + ÁFA / hó, így tárhellyel sem kell bajlódnia\n- A saját tárhelyén nincs havidíj; ha kéri, oda telepítjük vagy átköltöztetjük az adataival: 29 900 Ft + ÁFA, egyszeri\nAjánlatkérés: info@my-ai.hu · +36 30 584 5937"},
       "elsobbseg": 1
     },
     {
@@ -258,7 +259,8 @@
         "domain",
         "aldomain"
       ],
-      "answer": "Ha nem akar tárhellyel bajlódni, üzemeltetjük Ön helyett: tárhely, adatbázis, https, levelezés, időzítő, mentések, frissítések és karbantartás.\nDíja a szoftver árán (149 000 Ft + ÁFA) felül 9 990 Ft + ÁFA / hó. A decemberi akcióban (2026. december 31-ig, és az addig elindított próbák végéig) a szoftver 99 000 Ft + ÁFA, és az első 12 hónapban nincs havidíj.\nÖnnek csak a beállításokhoz szükséges adatokat kell megadnia. Ha a saját domainjén szeretné elérni, ehhez egyetlen DNS-bejegyzés kell."
+      "answer": "Ha nem akar tárhellyel bajlódni, üzemeltetjük Ön helyett: tárhely, adatbázis, https, levelezés, időzítő, mentések, frissítések és karbantartás.\nDíja a szoftver árán (149 000 Ft + ÁFA) felül 9 990 Ft + ÁFA / hó.\nÖnnek csak a beállításokhoz szükséges adatokat kell megadnia. Ha a saját domainjén szeretné elérni, ehhez egyetlen DNS-bejegyzés kell.",
+      "akcio": {"ig": "2026-12-31", "answer": "Ha nem akar tárhellyel bajlódni, üzemeltetjük Ön helyett: tárhely, adatbázis, https, levelezés, időzítő, mentések, frissítések és karbantartás.\nDíja a szoftver árán (149 000 Ft + ÁFA) felül 9 990 Ft + ÁFA / hó. A decemberi akcióban (2026. december 31-ig, és az addig elindított próbák végéig) a szoftver 99 000 Ft + ÁFA, és az első 12 hónapban nincs havidíj.\nÖnnek csak a beállításokhoz szükséges adatokat kell megadnia. Ha a saját domainjén szeretné elérni, ehhez egyetlen DNS-bejegyzés kell."}
     },
     {
       "id": "telepites",
@@ -323,7 +325,8 @@
         "utána mi",
         "mi történik"
       ],
-      "answer": "A 10 nap után a próbaverzió zárolódik, magától semmi nem indul el és nem kerül pénzbe. Két lehetőség közül választhat:\n- Marad nálunk, ugyanitt, a meglévő adataival: 149 000 Ft + ÁFA egyszeri, majd 9 990 Ft + ÁFA / hó, karbantartással, frissítéssel, védelemmel. Tárhellyel, domainnal, üzemeltetéssel nem kell bajlódnia.\n- Elviszi a programot az adataival a saját tárhelyére: 149 000 Ft + ÁFA, további díj nélkül. A költöztetést igény szerint vállaljuk: 29 900 Ft + ÁFA.\nDecemberi akció: ha a próbát 2026. december 31-ig elindította, a próba végéig 99 000 Ft + ÁFA-ért rendelheti meg, és nálunk üzemeltetve az első 12 hónapban nincs havidíj.\nHa nem folytatja, a zárolás után 30 nappal az adatai törlődnek.",
+      "answer": "A 10 nap után a próbaverzió zárolódik, magától semmi nem indul el és nem kerül pénzbe. Két lehetőség közül választhat:\n- Marad nálunk, ugyanitt, a meglévő adataival: 149 000 Ft + ÁFA egyszeri, majd 9 990 Ft + ÁFA / hó, karbantartással, frissítéssel, védelemmel. Tárhellyel, domainnal, üzemeltetéssel nem kell bajlódnia.\n- Elviszi a programot az adataival a saját tárhelyére: 149 000 Ft + ÁFA, további díj nélkül. A költöztetést igény szerint vállaljuk: 29 900 Ft + ÁFA.\nHa nem folytatja, a zárolás után 30 nappal az adatai törlődnek.",
+      "akcio": {"ig": "2027-01-31", "answer": "A 10 nap után a próbaverzió zárolódik, magától semmi nem indul el és nem kerül pénzbe. Két lehetőség közül választhat:\n- Marad nálunk, ugyanitt, a meglévő adataival: 149 000 Ft + ÁFA egyszeri, majd 9 990 Ft + ÁFA / hó, karbantartással, frissítéssel, védelemmel. Tárhellyel, domainnal, üzemeltetéssel nem kell bajlódnia.\n- Elviszi a programot az adataival a saját tárhelyére: 149 000 Ft + ÁFA, további díj nélkül. A költöztetést igény szerint vállaljuk: 29 900 Ft + ÁFA.\nDecemberi akció: ha a próbát 2026. december 31-ig elindította, a próba végéig 99 000 Ft + ÁFA-ért rendelheti meg, és nálunk üzemeltetve az első 12 hónapban nincs havidíj.\nHa nem folytatja, a zárolás után 30 nappal az adatai törlődnek."},
       "elsobbseg": 1
     },
     {

@@ -35,7 +35,7 @@
         "euro",
         "bezahlen"
       ],
-      "answer": "Followup-Software: 399 € zzgl. MwSt. einmaliger Einführungspreis (geplanter Preis: 1.290 € zzgl. MwSt.), mit vollständiger Installationsanleitung.\nOptional:\n- Installation auf Ihrem eigenen Webspace: 269 € zzgl. MwSt., einmalig\n- Wartung (technische Wartung, Aktualisierung, Absicherung): 79 € zzgl. MwSt. / Monat\n- Betrieb bei uns, inklusive Wartung: 99 € zzgl. MwSt. / Monat – ohne Hosting-Aufwand\n- Nach der kostenlosen 10-Tage-Testversion bei uns bleiben: 49 € zzgl. MwSt. / Monat\nAngebote: info@my-ai.hu · +36 30 584 5937",
+      "answer": "Followup-Software: 399 € zzgl. MwSt. einmaliger Einführungspreis (geplanter Preis: 1.290 € zzgl. MwSt.), mit vollständiger Installationsanleitung.\nOptional:\n- Betrieb bei uns, inklusive Wartung: 29 € zzgl. MwSt. / Monat – ohne Hosting-Aufwand\n- Auf Ihrem eigenen Webspace fällt keine Monatsgebühr an; auf Wunsch installieren wir das Programm dort oder ziehen es mit Ihren Daten um: 99 € zzgl. MwSt., einmalig\nAngebote: info@my-ai.hu · +36 30 584 5937",
       "elsobbseg": 1
     },
     {
@@ -254,7 +254,7 @@
         "domain",
         "subdomain"
       ],
-      "answer": "Wenn Sie sich nicht um Hosting kümmern möchten, betreiben wir Followup für Sie: Webspace, Datenbank, https, E-Mail, Zeitsteuerung, Backups, Updates und Wartung.\nDie Gebühr beträgt zusätzlich zum Softwarepreis (399 € zzgl. MwSt.) 99 € zzgl. MwSt. / Monat, nach der kostenlosen Testversion 49 € zzgl. MwSt. / Monat.\nSie geben nur die Daten für die Einstellungen an. Für Ihre eigene Domain genügt ein einziger DNS-Eintrag."
+      "answer": "Wenn Sie sich nicht um Hosting kümmern möchten, betreiben wir Followup für Sie: Webspace, Datenbank, https, E-Mail, Zeitsteuerung, Backups, Updates und Wartung.\nDie Gebühr beträgt zusätzlich zum Softwarepreis (399 € zzgl. MwSt.) 29 € zzgl. MwSt. / Monat.\nSie geben nur die Daten für die Einstellungen an. Für Ihre eigene Domain genügt ein einziger DNS-Eintrag."
     },
     {
       "id": "install",
@@ -267,7 +267,7 @@
         "einrichten",
         "administrator"
       ],
-      "answer": "Sie erhalten das Programm mit vollständiger Installationsanleitung: Ihr IT-Dienstleister kann es damit auf Ihrem Webspace einrichten.\nNiemand, der es installiert? Wir übernehmen das: 269 € zzgl. MwSt., einmalig.\nAuf Wunsch übernehmen wir auch technische Wartung, Aktualisierung und Absicherung: 79 € zzgl. MwSt. / Monat."
+      "answer": "Sie erhalten das Programm mit vollständiger Installationsanleitung: Ihr IT-Dienstleister kann es damit auf Ihrem Webspace einrichten.\nNiemand, der es installiert? Wir übernehmen das und ziehen auf Wunsch auch Ihre Daten aus der Testversion um: 99 € zzgl. MwSt., einmalig.\nAuf Ihrem eigenen Webspace fällt keine Monatsgebühr an."
     },
     {
       "id": "requirements",
@@ -302,7 +302,7 @@
         "wenn etwas kaputt",
         "fehler"
       ],
-      "answer": "Wartung – technische Wartung, Aktualisierung und Absicherung der Website – kostet 79 € zzgl. MwSt. / Monat, wenn Sie das Programm auf Ihrem eigenen Webspace nutzen. Wenn wir es betreiben, ist die Wartung in der Betriebsgebühr enthalten."
+      "answer": "Wenn wir das Programm betreiben, ist die Wartung (Updates, Backups, Absicherung) in der Betriebsgebühr von 29 € zzgl. MwSt. / Monat enthalten. Auf Ihrem eigenen Webspace fällt keine Monatsgebühr an."
     },
     {
       "id": "after_trial",
@@ -320,7 +320,7 @@
         "geloscht",
         "was passiert"
       ],
-      "answer": "Nach 10 Tagen wird die Testversion gesperrt; nichts startet automatisch und nichts kostet Geld. Sie haben zwei Möglichkeiten:\n- Bei uns bleiben, unter derselben Adresse mit Ihren Daten: 399 € zzgl. MwSt. einmalig, danach 49 € zzgl. MwSt. / Monat, mit Wartung, Aktualisierung und Absicherung. Kein Aufwand mit Hosting, Domain oder Betrieb.\n- Das Programm mit Ihren Daten auf Ihren eigenen Webspace mitnehmen: 399 € zzgl. MwSt. Installation (269 € zzgl. MwSt.) und Wartung (79 € zzgl. MwSt. / Monat) auf Wunsch.\nWenn Sie nicht weitermachen, werden Ihre Daten 30 Tage nach der Sperrung gelöscht.",
+      "answer": "Nach 10 Tagen wird die Testversion gesperrt; nichts startet automatisch und nichts kostet Geld. Sie haben zwei Möglichkeiten:\n- Bei uns bleiben, unter derselben Adresse mit Ihren Daten: 399 € zzgl. MwSt. einmalig, danach 29 € zzgl. MwSt. / Monat, mit Wartung, Aktualisierung und Absicherung. Kein Aufwand mit Hosting, Domain oder Betrieb.\n- Das Programm mit Ihren Daten auf Ihren eigenen Webspace mitnehmen: 399 € zzgl. MwSt., ohne weitere Gebühren. Den Umzug übernehmen wir auf Wunsch: 99 € zzgl. MwSt.\nWenn Sie nicht weitermachen, werden Ihre Daten 30 Tage nach der Sperrung gelöscht.",
       "elsobbseg": 1
     },
     {

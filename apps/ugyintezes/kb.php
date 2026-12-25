@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/api/lib/core.php';
+require_once __DIR__ . '/api/lib/kb-datum.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-cache');
@@ -19,7 +20,7 @@ if ($id === OWN_KB) {
     if ($own) { echo $own; exit; }
 }
 if (in_array($id, BUILTIN_KBS, true)) {
-    readfile(__DIR__ . '/ugyfelek/' . $id . '.json');
+    echo kb_for_date((string) file_get_contents(__DIR__ . '/ugyfelek/' . $id . '.json'), (new DateTimeImmutable('now', new DateTimeZone('Europe/Budapest')))->format('Y-m-d'));
     exit;
 }
 

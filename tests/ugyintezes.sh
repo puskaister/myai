@@ -24,6 +24,9 @@ check "a my-ai.hu saját tudásbázisa mindig elérhető" 'curl -s "$BASE/kb.php
 check "a saját válasza már nem „ingyenes”" '! curl -s "$BASE/kb.php?u=my-ai" | grep -q "ingyenes, szabályalapú" && curl -s "$BASE/kb.php?u=my-ai" | grep -q "5 000 Ft + ÁFA"'
 check "a my-ai.hu tudástára: logó, minden ár, cégadatok" 'curl -s "$BASE/kb.php?u=my-ai" | jq -e ".logo == \"/assets/immobilis-logo.svg\" and (.temak | length) >= 30" >/dev/null && curl -s "$BASE/kb.php?u=my-ai" | grep -q "29 990 Ft + ÁFA" && curl -s "$BASE/kb.php?u=my-ai" | grep -q "01-09-684414"'
 check "a Followup oldal tudásbázisa mindig elérhető (árak, próba)" 'curl -s "$BASE/kb.php?u=followup" | jq -e "(.temak | length) >= 25 and .temak[0].title == \"Mi a Followup?\"" >/dev/null && curl -s "$BASE/kb.php?u=followup" | grep -q "149 000 Ft + ÁFA" && curl -s "$BASE/kb.php?u=followup" | grep -q "10 napig ingyen"'
+kbd() { php -r 'require "apps/ugyintezes/api/lib/kb-datum.php"; echo kb_for_date(file_get_contents("apps/ugyintezes/ugyfelek/followup.json"), $argv[1]);' "$1"; }
+check "a decemberi akció magától lejár (dec. 31., jan. 1., febr. 1.)" '[ "$(kbd 2026-12-31 | grep -o "ecemberi akció" | wc -l)" = 3 ] && [ "$(kbd 2027-01-01 | grep -o "ecemberi akció" | wc -l)" = 1 ] && [ "$(kbd 2027-02-01 | grep -o "ecemberi akció" | wc -l)" = 0 ] && kbd 2027-02-01 | grep -q "149 000 Ft"'
+check "euróban az üzemeltetés havi 29 €" 'curl -s "$BASE/kb.php?u=followup-en" | grep -q "€29 + VAT / month" && curl -s "$BASE/kb.php?u=followup-de" | grep -q "29 € zzgl. MwSt. / Monat" && ! curl -s "$BASE/kb.php?u=followup-en" | grep -qE "€(49|79|269) "' 
 check "a chat fejléce logót tud mutatni" 'curl -s "$BASE/chat.html" | grep -q "className=.logo."'
 check "cron telepítés előtt: kihagyva" 'curl -s "$BASE/cron.php" | jq -e ".skipped" >/dev/null'
 
