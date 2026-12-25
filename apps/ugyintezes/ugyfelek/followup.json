@@ -271,7 +271,7 @@
         "üzembe helyez",
         "rendszergazda"
       ],
-      "answer": "A programot teljes telepítési leírással kapja: a cég informatikusa ez alapján üzembe helyezi a saját tárhelyén.\nNincs, aki telepítse? Vállaljuk: 100 000 Ft + ÁFA, egyszeri díj.\nKérésre a technikai karbantartást, frissítést és védelmet is vállaljuk: 30 000 Ft + ÁFA / hó."
+      "answer": "A programot teljes telepítési leírással kapja: a cég informatikusa ez alapján üzembe helyezi a saját tárhelyén.\nNincs, aki telepítse? Vállaljuk, és ha a próbában már rögzített adatokat, azokat is átköltöztetjük: 29 900 Ft + ÁFA, egyszeri díj.\nA saját tárhelyén nincs havidíj."
     },
     {
       "id": "kovetelmeny",
@@ -303,7 +303,7 @@
         "hiba esetén",
         "elromlik"
       ],
-      "answer": "Karbantartás: a weboldal technikai karbantartása, frissítése, védelme 30 000 Ft + ÁFA / hó, ha a programot a saját tárhelyén használja. Ha nálunk üzemeltetjük, a karbantartás benne van az üzemeltetés díjában."
+      "answer": "Ha nálunk üzemeltetjük a programot, a karbantartás (frissítés, mentés, védelem) benne van a havi 9 990 Ft + ÁFA üzemeltetési díjban. Ha a saját tárhelyén használja, nincs havidíj."
     },
     {
       "id": "proba_utan",
