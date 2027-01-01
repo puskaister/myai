@@ -1,6 +1,6 @@
 <?php
 return [
-    'title' => 'Adatvédelmi incidens: mit kell tenni 72 órán belül?',
+    'title' => 'Adatvédelmi incidens: teendők 72 órán belül',
     'description' => 'Rossz címre ment egy ügyféllista, eltűnt egy laptop? Így döntsd el, kell-e bejelenteni a NAIH-nak, és mit írj a kötelező incidens-nyilvántartásba.',
     'date' => '2027-01-12',
     'body' => <<<'HTML'

@@ -1,6 +1,6 @@
 <?php
 return [
-    'title' => 'Feltörték a céges e-mailt? Teendők lépésről lépésre',
+    'title' => 'Feltört céges e-mail: teendők lépésről lépésre',
     'description' => 'Furcsa levelek mentek ki a nevedben, vagy egy partner új számlaszámról kérdez? Így zárd ki a betolakodót, és ezeket nézd át, hogy ne térjen vissza.',
     'date' => '2027-01-05',
     'body' => <<<'HTML'

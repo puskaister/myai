@@ -1,6 +1,6 @@
 <?php
 return [
-    'title' => 'Irodai wifi és router: 7 beállítás egy délután alatt',
+    'title' => 'Irodai wifi és router: 7 beállítás egy délután',
     'description' => 'Az irodai router ritkán kap figyelmet, pedig minden gép rajta lóg. Hét beállítás, amit egy délután alatt megcsinálhatsz, informatikus nélkül is.',
     'date' => '2026-12-29',
     'body' => <<<'HTML'
